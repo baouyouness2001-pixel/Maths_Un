@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="موقع تعليمي لمادة الجبر 1 — ملخصات وتمارين — Youness Baou — FST Errachidia">
+  <title>Algèbre 1 — ملخصات وتمارين — يونس بعو</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="site-header" data-header="home"></header>
+
+  <main class="page">
+
+    <!-- ============ شاشة الدخول بالاسم ============ -->
+    <section id="gate" class="gate" hidden>
+      <div class="gate-card">
+        <img class="gate-logo" src="assets/logo.jpg" alt="Logo Youness Baou">
+        <h1 class="gate-title hand">Bienvenue !</h1>
+        <p class="gate-sub">مرحباً بك في موقع ملخصات مادة <b>Algèbre 1</b></p>
+        <p class="gate-sub2">FST الراشيدية — جامعة مولاي إسماعيل — <span id="gate-year"></span></p>
+        <p class="gate-sub2">اكتب اسمك للبدء — يُحفظ في متصفحك فقط، بدون حساب ولا كلمة سر</p>
+        <input id="name-input" class="gate-input" type="text" maxlength="30"
+               placeholder="اكتب اسمك هنا..." autocomplete="off">
+        <button id="start-btn" class="btn btn-primary btn-big">ابدأ</button>
+      </div>
+    </section>
+
+    <!-- ============ الصفحة الرئيسية ============ -->
+    <section id="home" hidden>
+
+      <div class="hero card">
+        <span class="hero-badge"><span class="dot"></span> <span id="hero-year"></span> — <span id="hero-prof"></span></span>
+        <h1 class="hero-title" id="greeting">أهلاً بك...</h1>
+        <p class="hero-sub">
+          ملخصات الشوابتر الأربعة، تمارين سلاسل TD، اختبارات QCM، بطاقات مراجعة
+          ووضع امتحان — كل شيء في موقع واحد، يعمل حتى بدون إنترنت.
+        </p>
+        <div class="hero-actions">
+          <button id="continue-btn" class="btn btn-primary btn-big">ابدأ الدراسة</button>
+          <a href="contact.html" class="btn btn-ghost btn-big">تواصل معي</a>
+        </div>
+      </div>
+
+      <h2 class="section-title">الشوابتر</h2>
+      <div id="chapters-grid" class="chapters-grid"></div>
+
+      <div class="soon card">
+        <b>أدوات تُضاف بالترتيب في الخطوات القادمة:</b>
+        <span>Exercices corrigés</span>
+        <span>QCM لكل فقرة</span>
+        <span>Flashcards</span>
+        <span>Mode Examen</span>
+        <span>Fiche de révision</span>
+        <span>البحث والطباعة</span>
+        <span class="soon-note">تُبنى بعد إكمال محتوى الشوابتر</span>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="menu-root"></div>
+  <div id="toast" class="toast" hidden></div>
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/contents.js"></script>
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="vendor/katex/contrib/auto-render.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

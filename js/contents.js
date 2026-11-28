@@ -1,0 +1,25 @@
+/* ==========================================================================
+   contents.js — سجل ملفات المحتوى
+   --------------------------------------------------------------------------
+   كيف تضيف فقرة جديدة لاحقاً (خطوات 2 و 3 و 4)؟
+     1) سننشئ ملفاً جديداً في مجلد js/content باسم مثل: chap1-ensembles.js
+     2) تضيف سطراً واحداً هنا بنفس النمط الموجود بالأسفل.
+   ملاحظة مهمة: المفتاح دائماً بالشكل "chapX/secY" والمسار نسبة لمجلد الموقع.
+   ========================================================================== */
+
+const SECTION_FILES = {
+
+  /* ---------- الشابتر 1 : Logique — Ensembles — Applications ---------- */
+  "chap1/raisonnement": "js/content/chap1-raisonnement.js",
+  // "chap1/ensembles":      "js/content/chap1-ensembles.js",      ← خطوة 2
+  // "chap1/demonstrations": "js/content/chap1-demonstrations.js", ← خطوة 2
+  // "chap1/applications":   "js/content/chap1-applications.js",   ← خطوة 2
+  // "chap1/relations":      "js/content/chap1-relations.js",      ← خطوة 2
+
+  /* ---------- الشابتر 2 : Polynômes et fractions rationnelles ---------- */
+  // "chap2/polynomes":      "js/content/chap2-polynomes.js",      ← بعد الشابتر 1
+
+  /* ---------- الشابتر 3 : Espaces vectoriels ---------- */
+
+  /* ---------- الشابتر 4 : Matrices et systèmes linéaires ---------- */
+};

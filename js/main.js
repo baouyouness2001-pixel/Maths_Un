@@ -1,0 +1,308 @@
+/* ==========================================================================
+   main.js — الوظائف المشتركة بين كل صفحات الموقع
+   (الهيدر، الفوتر، القائمة الجانبية، الوضع الداكن، الاختصارات، KaTeX...)
+   ========================================================================== */
+
+"use strict";
+
+/* ---------- أدوات صغيرة ---------- */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $all(sel, root){ return Array.from((root || document).querySelectorAll(sel)); }
+
+function lsGet(key, def){
+  try{ const v = localStorage.getItem(key); return (v === null) ? def : JSON.parse(v); }
+  catch(e){ return def; }
+}
+function lsSet(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+}
+function lsDel(key){
+  try{ localStorage.removeItem(key); }catch(e){}
+}
+
+/* ---------- الاسم (الدخول بدون حساب) ---------- */
+function getMyName(){ return lsGet("yb-name", ""); }
+function saveMyName(name){ lsSet("yb-name", String(name).trim()); }
+
+/* ---------- الوضع الداكن ---------- */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); }
+function currentTheme(){
+  return document.documentElement.getAttribute("data-theme") || "light";
+}
+function initTheme(){
+  const saved = lsGet("yb-theme", "");
+  if(saved === "dark" || saved === "light"){ applyTheme(saved); }
+  else{
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(prefersDark ? "dark" : "light");
+  }
+}
+function toggleTheme(){
+  const t = (currentTheme() === "dark") ? "light" : "dark";
+  applyTheme(t);
+  lsSet("yb-theme", t);
+}
+
+/* ---------- KaTeX: تحويل الصيغ الرياضية داخل عنصر ---------- */
+function ybRenderMath(root){
+  if(!window.renderMathInElement) return; /* إن تعذر تحميل المكتبة يبقى النص كما هو */
+  try{
+    renderMathInElement(root || document.body, {
+      delimiters: [
+        { left: "$$",  right: "$$",  display: true  },
+        { left: "\\[", right: "\\]", display: true  },
+        { left: "\\(", right: "\\)", display: false },
+      ],
+      throwOnError: false,
+    });
+  }catch(e){ /* لا شيء */ }
+}
+
+/* ---------- Toast: رسالة صغيرة أسفل الشاشة ---------- */
+let ybToastTimer = null;
+function showToast(msg){
+  const t = $("#toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.hidden = false;
+  /* إعادة تشغيل الحركة */
+  requestAnimationFrame(() => t.classList.add("show"));
+  clearTimeout(ybToastTimer);
+  ybToastTimer = setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => { t.hidden = true; }, 300);
+  }, 2400);
+}
+
+/* ---------- نسخ نص (يعمل حتى عند الفتح بالنقر المزدوج) ---------- */
+function copyText(txt, okMsg){
+  function fallback(){
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand("copy");
+      showToast(okMsg || "تم النسخ");
+    }catch(e){
+      showToast("تعذر النسخ تلقائياً: " + txt);
+    }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt)
+      .then(() => showToast(okMsg || "تم النسخ"))
+      .catch(fallback);
+  }else{
+    fallback();
+  }
+}
+
+/* ---------- الهيدر ---------- */
+const ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+const ICON_SUN  = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+function buildHeader(){
+  const h = $("#site-header");
+  if(!h) return;
+  h.innerHTML = `
+    <div class="h-inner">
+      <a class="h-brand" href="index.html">
+        <img class="h-logo" src="${CONFIG.logo}" alt="Logo ${CONFIG.ownerFr}"
+             onerror="this.onerror=null;this.src='assets/logo.jpg';">
+        <span class="h-name">
+          <b>${CONFIG.ownerFr}</b>
+          <span>${CONFIG.ownerAr}</span>
+        </span>
+      </a>
+      <div class="h-center" id="h-title"></div>
+      <div class="h-actions">
+        <button class="icon-btn" id="theme-btn" title="الوضع الداكن / الفاتح (D)" aria-label="تبديل الوضع الداكن">${ICON_SUN}${ICON_MOON}</button>
+        <button class="icon-btn" id="menu-btn" title="القائمة (M)" aria-label="فتح القائمة">${ICON_MENU}</button>
+      </div>
+    </div>`;
+  $("#theme-btn").addEventListener("click", toggleTheme);
+  $("#menu-btn").addEventListener("click", toggleMenu);
+}
+
+/* عنوان الفقرة داخل الهيدر (تُستعمل من slides.js) */
+function ybSetHeaderTitle(fr, ar){
+  const el = $("#h-title");
+  if(!el) return;
+  el.innerHTML = `
+    <div class="h-sec-fr">${fr || ""}</div>
+    ${ar ? `<div class="h-sec-ar">${ar}</div>` : ""}`;
+}
+
+/* ---------- الفوتر ---------- */
+const ICON_WA   = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.3 0 .5-.3.7-.7 1-.5 1.3.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.4z"/></svg>';
+const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+const ICON_PHONE= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+const ICON_DOC  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+
+function buildFooter(){
+  const f = $("#site-footer");
+  if(!f) return;
+  f.innerHTML = `
+    <div class="f-inner">
+      <div class="f-top">
+        <div class="f-brand">
+          <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
+          <div class="f-brand-t">
+            <b>${CONFIG.ownerFr} / ${CONFIG.ownerAr}</b>
+            <span>${CONFIG.module} — ${CONFIG.schoolAr} — ${CONFIG.academicYear}</span>
+          </div>
+        </div>
+        <div class="f-contact">
+          <a href="${whatsappLink()}" target="_blank" rel="noopener" title="واتساب">${ICON_WA} ${CONFIG.phoneDisplay}</a>
+          <a href="mailto:${CONFIG.email}" title="بريد إلكتروني">${ICON_MAIL} ${CONFIG.email}</a>
+          <a href="tel:${CONFIG.phoneIntl}" title="اتصال">${ICON_PHONE} اتصال</a>
+          <a href="contact.html" title="صفحة التواصل">صفحة التواصل</a>
+        </div>
+      </div>
+      <div class="f-credit">ملخص أنشأه الطالب ${CONFIG.ownerFr} انطلاقاً من دروس الأستاذ ${CONFIG.courseProf} وسلاسل TD (${CONFIG.tdProf})</div>
+      <div class="f-copy">© ${CONFIG.academicYear} — ${CONFIG.ownerFr} — جميع الحقوق محفوظة</div>
+    </div>`;
+}
+
+/* ---------- القائمة الجانبية (Menu) ---------- */
+function buildMenu(){
+  const root = $("#menu-root");
+  if(!root) return;
+
+  const chaptersHTML = CHAPTERS.map(c => {
+    const secs = c.sections.map(s => `
+      <a href="section.html?chap=${c.id}&sec=${s.id}">
+        <span class="fr">${s.fr}</span>
+        <span class="ar">${s.ar}</span>
+      </a>`).join("");
+    return `
+      <div class="menu-chap" data-chap="${c.id}">
+        <button class="menu-chap-head" type="button">
+          <span class="menu-chap-num">${c.num}</span>
+          <span class="menu-chap-titles">
+            <span class="fr">${c.titleFr}</span>
+            <span class="ar">${c.titleAr}</span>
+          </span>
+          <svg class="menu-chap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="menu-sec-list">
+          ${secs}
+          <a class="menu-pdf" href="${c.pdf}" download>
+            ${ICON_DOC} تحميل ملخص الشابتر PDF
+          </a>
+        </div>
+      </div>`;
+  }).join("");
+
+  root.innerHTML = `
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+    <aside class="menu-panel" id="menu-panel" aria-hidden="true">
+      <div class="menu-head">
+        <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
+        <div class="menu-head-titles">
+          <b>${CONFIG.ownerFr} / ${CONFIG.ownerAr}</b>
+          <span>${CONFIG.module} — ${CONFIG.academicYear}</span>
+        </div>
+        <button class="icon-btn" id="menu-close" aria-label="إغلاق القائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="menu-body">
+        <a class="menu-link" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          الرئيسية
+        </a>
+        <a class="menu-link" href="contact.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          تواصل معي
+        </a>
+        <div class="menu-sep"></div>
+        ${chaptersHTML}
+        <button class="menu-danger" id="menu-reset" type="button">تغيير الاسم / مسح بياناتي</button>
+        <p class="menu-note">بياناتك (الاسم، التقدم، النتائج) محفوظة في متصفحك فقط.</p>
+      </div>
+    </aside>`;
+
+  /* فتح/إغلاق */
+  $("#menu-backdrop").addEventListener("click", closeMenu);
+  $("#menu-close").addEventListener("click", closeMenu);
+
+  /* أكورديون الشوابتر */
+  $all(".menu-chap-head").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".menu-chap");
+      const wasOpen = item.classList.contains("open");
+      /* أغلق البقية لتبقى القائمة مرتبة */
+      $all(".menu-chap.open").forEach(x => x.classList.remove("open"));
+      if(!wasOpen) item.classList.add("open");
+    });
+  });
+
+  /* مسح البيانات */
+  $("#menu-reset").addEventListener("click", resetMyData);
+
+  /* كل رابط داخل القائمة يغلق القائمة */
+  $all("#menu-panel a").forEach(a => a.addEventListener("click", closeMenu));
+}
+
+function openMenu(){
+  const p = $("#menu-panel"), b = $("#menu-backdrop");
+  if(!p) return;
+  p.classList.add("show");
+  b.classList.add("show");
+  p.setAttribute("aria-hidden", "false");
+}
+function closeMenu(){
+  const p = $("#menu-panel"), b = $("#menu-backdrop");
+  if(!p) return;
+  p.classList.remove("show");
+  b.classList.remove("show");
+  p.setAttribute("aria-hidden", "true");
+}
+function toggleMenu(){
+  ($("#menu-panel") && $("#menu-panel").classList.contains("show")) ? closeMenu() : openMenu();
+}
+
+/* ---------- مسح البيانات الشخصية ---------- */
+function resetMyData(){
+  const ok = confirm("سيتم مسح اسمك وتقدمك ونتائجك وملاحظاتك من هذا المتصفح.\nالوضع الداكن يبقى كما هو.\nمتابعة؟");
+  if(!ok) return;
+  const keys = [];
+  for(let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if(k && k.indexOf("yb-") === 0 && k !== "yb-theme") keys.push(k);
+  }
+  keys.forEach(lsDel);
+  showToast("تم مسح بياناتك");
+  setTimeout(() => { location.href = "index.html"; }, 600);
+}
+
+/* ---------- اختصارات لوحة المفاتيح ----------
+   M : القائمة   |   D : الوضع الداكن   |   / : البحث (خطوة لاحقة)
+   الأسهم ← → : التنقل بين الشرائح (تُدار في slides.js داخل صفحات الفقرات)
+--------------------------------------------------------------- */
+document.addEventListener("keydown", (e) => {
+  const t = e.target;
+  const tag = (t.tagName || "").toLowerCase();
+  if(tag === "input" || tag === "textarea" || t.isContentEditable) return;
+
+  if(e.key === "m" || e.key === "M"){ toggleMenu(); }
+  else if(e.key === "d" || e.key === "D"){ toggleTheme(); }
+  else if(e.key === "/"){
+    e.preventDefault();
+    showToast("البحث داخل الموقع يُفعَّل في الخطوة 5 حسب الخطة");
+  }
+});
+
+/* ---------- التشغيل الأولي ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  buildHeader();
+  buildFooter();
+  buildMenu();
+  ybRenderMath(document.body); /* في حال وجود صيغ في صفحات ثابتة */
+});
