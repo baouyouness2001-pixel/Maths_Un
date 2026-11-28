@@ -337,3 +337,26 @@ body.no-scroll{ overflow:hidden; }
   .ring-text{ font-size:.66rem; }
   .lock-inline{ flex-direction:column; }
 }
+
+/* ---------- 31) صناديق التمارين والتصحيح (الخطوة 3) ----------
+   تُستعمل في قسم Exercices corrigés — إضافة خالصة، لا تمس الأنواع الأخرى. */
+:root{
+  --exr:#be123c;   --exr-bg:#fdeef3;
+  --sol:#4f46e5;   --sol-bg:#eef0ff;
+}
+[data-theme="dark"]{
+  --exr:#ff7aa8;   --exr-bg:#2e1523;
+  --sol:#9aa8ff;   --sol-bg:#1e2447;
+}
+.box-exercice{ border-inline-start-color:var(--exr); background:var(--exr-bg); }
+.box-exercice .box-name, .box-exercice .box-name-ar{ color:var(--exr); }
+.box-exercice .box-name-ar{
+  background:color-mix(in srgb, var(--exr) 12%, transparent);
+  border-color:color-mix(in srgb, var(--exr) 30%, transparent);
+}
+.box-solution{ border-inline-start-color:var(--sol); background:var(--sol-bg); }
+.box-solution .box-name, .box-solution .box-name-ar{ color:var(--sol); }
+.box-solution .box-name-ar{
+  background:color-mix(in srgb, var(--sol) 12%, transparent);
+  border-color:color-mix(in srgb, var(--sol) 30%, transparent);
+}
