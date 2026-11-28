@@ -32,6 +32,8 @@
     attention  : { fr: "Attention",           ar: "انتباه" },
     erreur     : { fr: "Erreurs fréquentes",  ar: "أخطاء شائعة" },
     astuce     : { fr: "Astuces",             ar: "نصائح وحيل" },
+    exercice   : { fr: "Exercice",            ar: "تمرين" },
+    solution   : { fr: "Correction",          ar: "الحل" },
   };
 
   /* ---------- أيقونة القفل (تُستعمل في الشاشات المقفولة) ---------- */
@@ -157,8 +159,15 @@
     $("#done-btn").addEventListener("click", toggleDone);
     $("#sum-btn").addEventListener("click", () =>
       showToast("صفحة الملخص (Fiche) تأتي مع اكتمال محتوى هذا الشابتر في الخطوات القادمة"));
-    $("#ex-btn").addEventListener("click", () =>
-      showToast("تمارين الفقرات تُضاف في خطوة التمارين — بعد المصادقة على نصوصها"));
+    $("#ex-btn").addEventListener("click", () => {
+      /* إذا كان الشابتر يملك قسماً للتمارين المصححة، ننتقل إليه مباشرة */
+      const exRegistered = (typeof SECTION_FILES !== "undefined") && !!SECTION_FILES[chapId + "/exercices"];
+      if(exRegistered){
+        location.href = "section.html?chap=" + chapId + "&sec=exercices";
+      }else{
+        showToast("تمارين هذا الشابتر لم تُضف بعد — سنشتغل عليها لاحقاً");
+      }
+    });
     $("#qcm-btn").addEventListener("click", () =>
       showToast("QCM هذه الفقرة يُضاف في خطوة QCM"));
   }
@@ -280,6 +289,16 @@
     document.head.appendChild(s);
   }
 
+  /* تحميل عدة ملفات بالتتابع — للفقرات المقسمة على أكثر من ملف */
+  function loadContentFiles(list, onOk, onErr){
+    let i = 0;
+    const next = () => {
+      if(i >= list.length){ onOk(); return; }
+      loadContentFile(list[i++], next, onErr);
+    };
+    next();
+  }
+
   /* ---------- 11) الإقلاع ---------- */
   document.addEventListener("DOMContentLoaded", () => {
 
@@ -297,13 +316,14 @@
       return;
     }
 
-    const file = (typeof SECTION_FILES !== "undefined") ? SECTION_FILES[chapId + "/" + secId] : null;
-    if(!file){
+    const entry = (typeof SECTION_FILES !== "undefined") ? SECTION_FILES[chapId + "/" + secId] : null;
+    const files = Array.isArray(entry) ? entry : (entry ? [entry] : null);
+    if(!files){
       placeholder();
       return;
     }
 
-    loadContentFile(file,
+    loadContentFiles(files,
       /* نجاح التحميل */
       () => {
         const C = window.SECTION_CONTENT;
@@ -325,7 +345,7 @@
         render();
       },
       /* فشل التحميل */
-      () => placeholder("تعذر تحميل ملف المحتوى: " + file)
+      () => placeholder("تعذر تحميل ملفات المحتوى: " + files.join(" + "))
     );
   });
 
