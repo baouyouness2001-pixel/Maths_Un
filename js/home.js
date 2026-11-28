@@ -156,7 +156,7 @@
           <span class="chap-count">${c.sections.length} فقرات</span>
           ${locked
             ? `<span class="chap-locked-badge">${ICON_LOCK} يُفتح برمز</span>`
-            : ringHTML(p)}
+            : ringHTML(p.pct)}
         </div>
         <div class="chap-foot">
           ${c.pdfReady

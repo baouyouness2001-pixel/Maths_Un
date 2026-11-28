@@ -15,6 +15,12 @@ const SECTION_FILES = {
   "chap1/demonstrations": "js/content/chap1-demonstrations.js", // ← خطوة 2
   "chap1/applications":   "js/content/chap1-applications.js",   // ← خطوة 2
   "chap1/relations":      "js/content/chap1-relations.js",      // ← خطوة 2
+  "chap1/exercices": [
+    "js/content/chap1-exercices-1.js",
+    "js/content/chap1-exercices-2.js",
+    "js/content/chap1-exercices-3.js",
+    "js/content/chap1-exercices-4.js",
+  ],                                    // ← خطوة 3 (ملف مقسم إلى 4 أجزاء)
 
   /* ---------- الشابتر 2 : Polynômes et fractions rationnelles ---------- */
   // "chap2/polynomes":      "js/content/chap2-polynomes.js",      ← بعد الشابتر 1

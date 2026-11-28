@@ -25,6 +25,7 @@ const CHAPTERS = [
       { id: "demonstrations",fr: "Grands types de démonstrations",    ar: "الأنواع الكبرى للبراهين" },
       { id: "applications",  fr: "Applications",                      ar: "التطبيقات" },
       { id: "relations",     fr: "Relations binaires",                ar: "العلاقات الثنائية" },
+      { id: "exercices",     fr: "Exercices corrigés (40)",           ar: "تمارين مصححة" },
     ],
   },
 
