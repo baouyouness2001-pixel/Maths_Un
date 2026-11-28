@@ -10,11 +10,11 @@
 const SECTION_FILES = {
 
   /* ---------- الشابتر 1 : Logique — Ensembles — Applications ---------- */
-  "chap1/raisonnement": "js/content/chap1-raisonnement.js",
-  // "chap1/ensembles":      "js/content/chap1-ensembles.js",      ← خطوة 2
-  // "chap1/demonstrations": "js/content/chap1-demonstrations.js", ← خطوة 2
-  // "chap1/applications":   "js/content/chap1-applications.js",   ← خطوة 2
-  // "chap1/relations":      "js/content/chap1-relations.js",      ← خطوة 2
+  "chap1/raisonnement":   "js/content/chap1-raisonnement.js",
+  "chap1/ensembles":      "js/content/chap1-ensembles.js",      // ← خطوة 2
+  "chap1/demonstrations": "js/content/chap1-demonstrations.js", // ← خطوة 2
+  "chap1/applications":   "js/content/chap1-applications.js",   // ← خطوة 2
+  "chap1/relations":      "js/content/chap1-relations.js",      // ← خطوة 2
 
   /* ---------- الشابتر 2 : Polynômes et fractions rationnelles ---------- */
   // "chap2/polynomes":      "js/content/chap2-polynomes.js",      ← بعد الشابتر 1
