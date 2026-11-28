@@ -1,8 +1,11 @@
 /* ==========================================================================
    slides.js — محرك السلايدات داخل صفحة الفقرة (section.html)
-   يقرأ ?chap=chapX&sec=secY من الرابط، يحمّل ملف المحتوى، ثم يعرض الشرائح
-   واحدة واحدة مع: أزرار السابق/التالي، السحب بالهاتف، أسهم الحاسوب،
-   شريط التقدم، عداد الشرائح، وزر «مكتمل ✓».
+   يقرأ ?chap=chapX&sec=secY من الرابط، يتحقق أولاً من قفل الشابتر،
+   ثم يحمّل ملف المحتوى ويعرض الشرائح واحدة واحدة مع:
+     - أزرار السابق/التالي + نقاط تقدم قابلة للنقر
+     - السحب بالهاتف + أسهم الحاسوب
+     - انتقالات سلسة بالاتجاه (slide + fade + عمق خفيف) — CSS خالص
+     - شريط تقدم، عداد الشرائح، زر «مكتمل ✓»
    ========================================================================== */
 
 "use strict";
@@ -31,12 +34,16 @@
     astuce     : { fr: "Astuces",             ar: "نصائح وحيل" },
   };
 
+  /* ---------- أيقونة القفل (تُستعمل في الشاشات المقفولة) ---------- */
+  const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
   /* ---------- 3) حالة المحرك ---------- */
   const posKey  = "yb-pos:" + chapId + "/" + secId;   /* آخر شريحة تمت قراءتها */
   const doneMap = lsGet("yb-done", {});               /* الفقرات المكتملة */
   const doneKey = chapId + "/" + secId;
   let slides = [];
   let cur = 0;
+  let lastDir = "";   /* اتجاه آخر انتقال: next أو prev (للحركة) */
 
   /* ---------- 4) بناء HTML لصندوق واحد ---------- */
   function pairHTML(fr, ar, arClass){
@@ -75,8 +82,9 @@
     const s = slides[cur];
     const c = $("#slide-container");
 
+    /* انتقال سلس بالاتجاه: الشريحة التالية تدخل من اليسار في القراءة العربية */
     c.innerHTML = `
-      <article class="slide">
+      <article class="slide ${lastDir ? "dir-" + lastDir : ""}">
         <div class="slide-top">
           <span class="slide-num">${cur + 1} / ${slides.length}</span>
           <h2 class="slide-title hand">${s.title || ""}</h2>
@@ -93,6 +101,9 @@
     $("#slide-counter").textContent = (cur + 1) + " / " + slides.length;
     $("#prev-btn").disabled = (cur === 0);
     $("#next-btn").disabled = (cur === slides.length - 1);
+
+    /* نقاط التقدم */
+    $all("#dots .dot-nav").forEach((d, i) => d.classList.toggle("active", i === cur));
 
     /* حالة زر مكتمل */
     updateDoneBtn();
@@ -114,14 +125,15 @@
     window.scrollTo({ top: (track ? track.offsetTop : 0), behavior: "smooth" });
   }
 
-  function goTo(i){
+  function goTo(i, dir){
     const n = Math.max(0, Math.min(slides.length - 1, i));
     if(n === cur) { render(); return; }
+    lastDir = dir || (n > cur ? "next" : "prev");
     cur = n;
     render();
   }
-  function next(){ goTo(cur + 1); }
-  function prev(){ goTo(cur - 1); }
+  function next(){ goTo(cur + 1, "next"); }
+  function prev(){ goTo(cur - 1, "prev"); }
 
   /* ---------- 6) زر «مكتمل ✓» ---------- */
   function updateDoneBtn(){
@@ -151,7 +163,7 @@
       showToast("QCM هذه الفقرة يُضاف في خطوة QCM"));
   }
 
-  /* ---------- 8) التنقل: أزرار + أسهم + سحب ---------- */
+  /* ---------- 8) التنقل: أزرار + أسهم + سحب + نقاط ---------- */
   function wireNav(){
     $("#next-btn").addEventListener("click", next);
     $("#prev-btn").addEventListener("click", prev);
@@ -178,10 +190,14 @@
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
       if(Math.abs(dx) < 55 || Math.abs(dy) > Math.abs(dx)) return;
-      /* RTL: سحب لليمين يكشف ما بعدها؟ لا — في القراءة العربية
-         المحتوى ينساب من اليمين لليسار، فالسحب لليسار = التالي */
+      /* RTL: السحب لليسار = التالي */
       if(dx < 0) next(); else prev();
     }, { passive: true });
+
+    /* نقاط التقدم: نقر للانتقال المباشر */
+    $all("#dots .dot-nav").forEach(d => {
+      d.addEventListener("click", () => goTo(parseInt(d.dataset.i, 10)));
+    });
   }
 
   /* ---------- 9) فقرة بدون محتوى بعد ---------- */
@@ -196,8 +212,63 @@
       </div>`;
     $("#progress-bar").style.width = "0%";
     $("#nav-row").style.display = "none";
+    $("#dots").style.display = "none";
     $("#section-actions").style.display = "none";
     $("#slide-counter").textContent = "— / —";
+  }
+
+  /* ---------- 9-ب) شابتر مقفول: حجب المحتوى كلياً ----------
+     حتى لو كتب الزائر الرابط المباشر للفقرة، لا يظهر أي محتوى:
+     نعرض شاشة القفل مع زر واتساب وحقل الرمز فقط. */
+  function renderLockedSection(){
+    $("#slide-container").innerHTML = `
+      <div class="card ph-card locked-page">
+        <span class="lock-icon-lg">${ICON_LOCK}</span>
+        <span class="ph-badge">مقفول برمز</span>
+        <h2 class="hand">${section ? section.fr : "Shapitre"}</h2>
+        ${section ? `<p class="slide-title-ar">${section.ar}</p>` : ""}
+        <p>الشابتر ${chapter.num} مقفول. أرسل لي رسالة واتساب لأعطيك رمز الفتح، أو أدخل الرمز إن كان لديك:</p>
+        <a class="btn btn-wa btn-big" id="lock-page-wa" target="_blank" rel="noopener">طلب الرمز على واتساب</a>
+        <div class="lock-inline">
+          <input id="lock-page-input" class="lock-input" type="text"
+                 placeholder="أدخل رمز الفتح" autocomplete="off" spellcheck="false">
+          <button id="lock-page-open" class="btn btn-primary" type="button">افتح</button>
+        </div>
+        <p class="lock-error" id="lock-page-error"></p>
+        <a class="btn btn-ghost" href="index.html">العودة للرئيسية</a>
+      </div>`;
+    $("#progress-bar").style.width = "0%";
+    $("#nav-row").style.display = "none";
+    $("#dots").style.display = "none";
+    $("#section-actions").style.display = "none";
+    $("#slide-counter").textContent = "— / —";
+
+    $("#lock-page-wa").href = whatsappLink(lockUnlockMsg(chapter.num));
+
+    const input = $("#lock-page-input");
+    const errEl = $("#lock-page-error");
+
+    function tryOpen(){
+      if(LockSys.checkCode(chapId, input.value)){
+        /* نفس منطق النافذة: حفظ الفتح ثم إعادة تحميل الصفحة لعرض المحتوى */
+        const m = lsGet("yb-unlocked", {});
+        m[chapId] = true;
+        lsSet("yb-unlocked", m);
+        showToast("أحسنت! تم فتح الشابتر " + chapter.num);
+        setTimeout(() => location.reload(), 800);
+      }else{
+        errEl.textContent = "رمز غير صحيح";
+        setTimeout(() => { errEl.textContent = ""; }, 2600);
+        input.focus();
+        input.select();
+      }
+    }
+
+    $("#lock-page-open").addEventListener("click", tryOpen);
+    input.addEventListener("keydown", (e) => {
+      if(e.key === "Enter"){ e.preventDefault(); tryOpen(); }
+    });
+    setTimeout(() => input.focus(), 300);
   }
 
   /* ---------- 10) تحميل ملف المحتوى ---------- */
@@ -220,6 +291,12 @@
     document.title = "Chapitre " + chapter.num + " — " + section.fr + " — " + CONFIG.ownerFr;
     ybSetHeaderTitle(section.fr, section.ar);
 
+    /* القفل أولاً: قبل أي محتوى، ومن الرابط المباشر أيضاً */
+    if((typeof LockSys !== "undefined") && LockSys.isLocked(chapId)){
+      renderLockedSection();
+      return;
+    }
+
     const file = (typeof SECTION_FILES !== "undefined") ? SECTION_FILES[chapId + "/" + secId] : null;
     if(!file){
       placeholder();
@@ -235,6 +312,13 @@
           return;
         }
         slides = C.slides;
+
+        /* بناء نقاط التقدم (نقطة لكل شريحة) */
+        const dots = $("#dots");
+        dots.innerHTML = slides.map((_, i) =>
+          `<button class="dot-nav" data-i="${i}" aria-label="شريحة ${i + 1}" title="شريحة ${i + 1}"></button>`
+        ).join("");
+
         cur = Math.min(Math.max(0, lsGet(posKey, 0)), slides.length - 1);
         wireNav();
         wireActions();

@@ -1,6 +1,7 @@
 /* ==========================================================================
    main.js — الوظائف المشتركة بين كل صفحات الموقع
-   (الهيدر، الفوتر، القائمة الجانبية، الوضع الداكن، الاختصارات، KaTeX...)
+   (الهيدر، الفوتر، القائمة الجانبية، الوضع الداكن، زر واتساب الثابت،
+    الاختصارات، KaTeX...)
    ========================================================================== */
 
 "use strict";
@@ -100,28 +101,35 @@ function copyText(txt, okMsg){
   }
 }
 
-/* ---------- الهيدر ---------- */
+/* ---------- أيقونات SVG مشتركة ---------- */
 const ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const ICON_SUN  = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
+const ICON_WA   = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.3 0 .5-.3.7-.7 1-.5 1.3.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.4z"/></svg>';
+const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+const ICON_PHONE= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+const ICON_DOC  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+
+/* ---------- الهيدر (اسم الموقع Uness + اسم صاحب الموقع) ---------- */
 function buildHeader(){
   const h = $("#site-header");
   if(!h) return;
   h.innerHTML = `
     <div class="h-inner">
       <a class="h-brand" href="index.html">
-        <img class="h-logo" src="${CONFIG.logo}" alt="Logo ${CONFIG.ownerFr}"
+        <img class="h-logo" src="${CONFIG.logo}" alt="Logo ${CONFIG.siteName}"
              onerror="this.onerror=null;this.src='assets/logo.jpg';">
         <span class="h-name">
-          <b>${CONFIG.ownerFr}</b>
-          <span>${CONFIG.ownerAr}</span>
+          <b>${CONFIG.siteName}</b>
+          <span>${CONFIG.ownerFr} / ${CONFIG.ownerAr}</span>
         </span>
       </a>
       <div class="h-center" id="h-title"></div>
       <div class="h-actions">
         <button class="icon-btn" id="theme-btn" title="الوضع الداكن / الفاتح (D)" aria-label="تبديل الوضع الداكن">${ICON_SUN}${ICON_MOON}</button>
-        <button class="icon-btn" id="menu-btn" title="القائمة (M)" aria-label="فتح القائمة">${ICON_MENU}</button>
+        <button class="icon-btn" id="menu-btn" title="القائمة والإعدادات (M)" aria-label="فتح القائمة والإعدادات">${ICON_MENU}</button>
       </div>
     </div>`;
   $("#theme-btn").addEventListener("click", toggleTheme);
@@ -138,11 +146,6 @@ function ybSetHeaderTitle(fr, ar){
 }
 
 /* ---------- الفوتر ---------- */
-const ICON_WA   = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.3 0 .5-.3.7-.7 1-.5 1.3.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.4z"/></svg>';
-const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
-const ICON_PHONE= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
-const ICON_DOC  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
-
 function buildFooter(){
   const f = $("#site-footer");
   if(!f) return;
@@ -152,7 +155,7 @@ function buildFooter(){
         <div class="f-brand">
           <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
           <div class="f-brand-t">
-            <b>${CONFIG.ownerFr} / ${CONFIG.ownerAr}</b>
+            <b>${CONFIG.siteName} — ${CONFIG.ownerFr} / ${CONFIG.ownerAr}</b>
             <span>${CONFIG.module} — ${CONFIG.schoolAr} — ${CONFIG.academicYear}</span>
           </div>
         </div>
@@ -164,37 +167,57 @@ function buildFooter(){
         </div>
       </div>
       <div class="f-credit">ملخص أنشأه الطالب ${CONFIG.ownerFr} انطلاقاً من دروس الأستاذ ${CONFIG.courseProf} وسلاسل TD (${CONFIG.tdProf})</div>
-      <div class="f-copy">© ${CONFIG.academicYear} — ${CONFIG.ownerFr} — جميع الحقوق محفوظة</div>
+      <div class="f-copy">© ${CONFIG.academicYear} — ${CONFIG.siteName} — ${CONFIG.ownerFr} — جميع الحقوق محفوظة</div>
     </div>`;
 }
 
-/* ---------- القائمة الجانبية (Menu) ---------- */
+/* ---------- زر واتساب ثابت أنيق (يظهر في كل الصفحات) ---------- */
+function buildFab(){
+  const root = $("#fab-root");
+  if(!root) return;
+  root.innerHTML = `
+    <a class="fab" id="wa-fab" href="${whatsappLink()}" target="_blank" rel="noopener"
+       aria-label="راسلني على واتساب" title="راسلني على واتساب">
+      ${ICON_WA}
+      <span class="fab-tip">راسلني على واتساب</span>
+    </a>`;
+}
+
+/* ---------- القائمة الجانبية (Menu drawer) — تحترم أقفال الشوابتر ---------- */
 function buildMenu(){
   const root = $("#menu-root");
   if(!root) return;
 
   const chaptersHTML = CHAPTERS.map(c => {
-    const secs = c.sections.map(s => `
-      <a href="section.html?chap=${c.id}&sec=${s.id}">
-        <span class="fr">${s.fr}</span>
-        <span class="ar">${s.ar}</span>
-      </a>`).join("");
+    const locked = (typeof LockSys !== "undefined") && LockSys.isLocked(c.id);
+
+    /* فقرات الشابتر: إن كان مقفولاً نعرض ملاحظة بدل روابط الفقرات */
+    const secsHTML = locked
+      ? `<p class="menu-locked-note">${ICON_LOCK} هذا الشابتر مقفول برمز — اضغط على عنوانه لطلب رمز الفتح.</p>`
+      : (
+          c.sections.map(s => `
+            <a href="section.html?chap=${c.id}&sec=${s.id}">
+              <span class="fr">${s.fr}</span>
+              <span class="ar">${s.ar}</span>
+            </a>`).join("") +
+          (c.pdfReady
+            ? `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} تحميل ملخص الشابتر PDF</a>`
+            : "")
+        );
+
     return `
-      <div class="menu-chap" data-chap="${c.id}">
-        <button class="menu-chap-head" type="button">
+      <div class="menu-chap ${locked ? "is-locked" : ""}" data-chap="${c.id}">
+        <button class="menu-chap-head" type="button" data-locked="${locked ? "1" : "0"}" aria-expanded="false">
           <span class="menu-chap-num">${c.num}</span>
           <span class="menu-chap-titles">
             <span class="fr">${c.titleFr}</span>
             <span class="ar">${c.titleAr}</span>
           </span>
-          <svg class="menu-chap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          ${locked
+            ? `<span class="menu-lock">${ICON_LOCK}</span>`
+            : `<svg class="menu-chap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>`}
         </button>
-        <div class="menu-sec-list">
-          ${secs}
-          <a class="menu-pdf" href="${c.pdf}" download>
-            ${ICON_DOC} تحميل ملخص الشابتر PDF
-          </a>
-        </div>
+        <div class="menu-sec-list">${secsHTML}</div>
       </div>`;
   }).join("");
 
@@ -204,7 +227,7 @@ function buildMenu(){
       <div class="menu-head">
         <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
         <div class="menu-head-titles">
-          <b>${CONFIG.ownerFr} / ${CONFIG.ownerAr}</b>
+          <b>${CONFIG.siteName} — ${CONFIG.ownerFr}</b>
           <span>${CONFIG.module} — ${CONFIG.academicYear}</span>
         </div>
         <button class="icon-btn" id="menu-close" aria-label="إغلاق القائمة">
@@ -223,7 +246,7 @@ function buildMenu(){
         <div class="menu-sep"></div>
         ${chaptersHTML}
         <button class="menu-danger" id="menu-reset" type="button">تغيير الاسم / مسح بياناتي</button>
-        <p class="menu-note">بياناتك (الاسم، التقدم، النتائج) محفوظة في متصفحك فقط.</p>
+        <p class="menu-note">بياناتك (الاسم، التقدم، النتائج، فتح الشوابتر) محفوظة في متصفحك فقط.</p>
       </div>
     </aside>`;
 
@@ -231,14 +254,20 @@ function buildMenu(){
   $("#menu-backdrop").addEventListener("click", closeMenu);
   $("#menu-close").addEventListener("click", closeMenu);
 
-  /* أكورديون الشوابتر */
+  /* رؤوس الشوابتر: مقفول → نافذة القفل، مفتوح → أكورديون */
   $all(".menu-chap-head").forEach(btn => {
     btn.addEventListener("click", () => {
+      if(btn.dataset.locked === "1"){
+        const item = btn.closest(".menu-chap");
+        LockSys.openModal(item.dataset.chap, { onSuccess: () => location.reload() });
+        return;
+      }
       const item = btn.closest(".menu-chap");
       const wasOpen = item.classList.contains("open");
       /* أغلق البقية لتبقى القائمة مرتبة */
       $all(".menu-chap.open").forEach(x => x.classList.remove("open"));
       if(!wasOpen) item.classList.add("open");
+      btn.setAttribute("aria-expanded", wasOpen ? "false" : "true");
     });
   });
 
@@ -269,7 +298,7 @@ function toggleMenu(){
 
 /* ---------- مسح البيانات الشخصية ---------- */
 function resetMyData(){
-  const ok = confirm("سيتم مسح اسمك وتقدمك ونتائجك وملاحظاتك من هذا المتصفح.\nالوضع الداكن يبقى كما هو.\nمتابعة؟");
+  const ok = confirm("سيتم مسح اسمك وتقدمك ونتائجك وملاحظاتك وأي فتح للشوابتر المقفولة من هذا المتصفح.\nالوضع الداكن يبقى كما هو.\nمتابعة؟");
   if(!ok) return;
   const keys = [];
   for(let i = 0; i < localStorage.length; i++){
@@ -290,11 +319,15 @@ document.addEventListener("keydown", (e) => {
   const tag = (t.tagName || "").toLowerCase();
   if(tag === "input" || tag === "textarea" || t.isContentEditable) return;
 
+  /* أثناء شاشة الترحيب لا نتفاعل مع الاختصارات */
+  const w = document.getElementById("welcome");
+  if(w && !w.hidden) return;
+
   if(e.key === "m" || e.key === "M"){ toggleMenu(); }
   else if(e.key === "d" || e.key === "D"){ toggleTheme(); }
   else if(e.key === "/"){
     e.preventDefault();
-    showToast("البحث داخل الموقع يُفعَّل في الخطوة 5 حسب الخطة");
+    showToast("البحث داخل الموقع يُفعَّل في الخطوة 6 حسب الخطة");
   }
 });
 
@@ -304,5 +337,6 @@ document.addEventListener("DOMContentLoaded", () => {
   buildHeader();
   buildFooter();
   buildMenu();
+  buildFab();
   ybRenderMath(document.body); /* في حال وجود صيغ في صفحات ثابتة */
 });
