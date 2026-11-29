@@ -4,7 +4,9 @@
      2) حركة الترحيب «مرحباً [الاسم]» ثم الانتقال التلقائي للدروس (~2 ثانية)
      3) للزائر العائد: «مرحباً بعودتك [الاسم]» قصيرة ثم الدروس
      4) بطاقات الشوابتر بحركة دخول متتالية (stagger) + حلقة تقدم دائرية
-     5) الشابتر 3 و4 مقفولان: بطاقة رمادية + نافذة القفل برمز واتساب
+     5) صف أدوات داخل كل بطاقة: TD / Flashcards / QCM / Fiche (الخطوة 4)
+     6) زر ملخص في أسفل البطاقة: PDF مباشر أو صفحة ملخص أو «قريباً»
+     7) الشابتر 3 و4 مقفولان: بطاقة رمادية + نافذة القفل برمز واتساب
    الاسم يُحفظ في localStorage — بدون حساب ولا كلمة سر.
    ========================================================================== */
 
@@ -118,6 +120,23 @@
       </div>`;
   }
 
+  /* ---------- بطاقة أدوات الشابتر (الخطوة 4) ----------
+     صف أدوات صغير داخل كل بطاقة: TD / Flashcards / QCM / Fiche —
+     كل أداة تظهر نشطة فقط إذا كانت متوفرة فعلاً في data.js. */
+  function toolBtnHTML(c, key, labelFr, labelAr, href, icon, locked){
+    const ok = !locked && toolAvailable(c.id, key);
+    return ok
+      ? `<a class="tool-btn" href="${href}" title="${labelAr}">${icon}<span class="tb-fr">${labelFr}</span><span class="tb-ar">${labelAr}</span></a>`
+      : `<span class="tool-btn tool-soon" title="يُضاف لاحقاً">${icon}<span class="tb-fr">${labelFr}</span><span class="tb-ar">قريباً</span></span>`;
+  }
+
+  const T_ICONS = {
+    td: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    fc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h14v12"/></svg>',
+    qcm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+    fich: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+  };
+
   /* ---------- بطاقة شابتر واحدة ---------- */
   function chapterCardHTML(c, i){
     const locked = (typeof LockSys !== "undefined") && LockSys.isLocked(c.id);
@@ -141,6 +160,22 @@
                </span>`;
         }).join("");
 
+    /* صف الأدوات: TD / Flashcards / QCM / Fiche (الخطوة 4) */
+    const toolsRow = `
+      <div class="tool-row">
+        ${toolBtnHTML(c, "td",         "TD",           "تمارين مصححة", `section.html?chap=${c.id}&sec=exercices`, T_ICONS.td, locked)}
+        ${toolBtnHTML(c, "flashcards", "Flashcards",   "بطاقات مراجعة", `flashcards.html?chap=${c.id}`,            T_ICONS.fc, locked)}
+        ${toolBtnHTML(c, "qcm",        "QCM",          "اختبار سريع",   `qcm.html?chap=${c.id}`,                   T_ICONS.qcm, locked)}
+        ${toolBtnHTML(c, "fiche",      "Fiche",        "ملخص مراجعة",   `fiche.html?chap=${c.id}`,                 T_ICONS.fich, locked)}
+      </div>`;
+
+    /* زر الملخص في أسفل البطاقة: PDF مباشر أو صفحة ملخص أو «قريباً» */
+    const resumeBtn = c.pdfReady
+      ? `<a class="btn btn-soft" href="${c.pdf}" download>تحميل ملخص الشابتر PDF</a>`
+      : (c.resume
+          ? `<a class="btn btn-soft" href="${c.resume}">فتح ملخص الشابتر</a>`
+          : `<span class="pdf-soon">ملخص — قريباً</span>`);
+
     return `
       <div class="chap-card ${locked ? "is-locked" : ""}" data-chap="${c.id}" style="--i:${i}">
         ${locked ? `<span class="chap-lock" title="هذا الشابتر مقفول برمز">${ICON_LOCK}</span>` : ""}
@@ -152,6 +187,7 @@
           </div>
         </div>
         <div class="chip-list">${chips}</div>
+        ${toolsRow}
         <div class="chap-meta">
           <span class="chap-count">${c.sections.length} فقرات</span>
           ${locked
@@ -159,9 +195,7 @@
             : ringHTML(p.pct)}
         </div>
         <div class="chap-foot">
-          ${c.pdfReady
-            ? `<a class="btn btn-soft" href="${c.pdf}" download>تحميل ملخص الشابتر PDF</a>`
-            : `<span class="pdf-soon">ملخص PDF — قريباً</span>`}
+          ${resumeBtn}
         </div>
       </div>`;
   }
