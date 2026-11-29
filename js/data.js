@@ -1,13 +1,31 @@
 /* ==========================================================================
-   data.js — بيانات الشوابتر والفقرات (القائمة الرئيسية للموقع)
+   data.js — بيانات الشوابتر والفقرات والأدوات (القلب المعلوماتي للموقع)
    العناوين مقروءة من ملفات PDF نفسها (Plan في أول صفحة من كل شابتر).
    عندما نضيف محتوى فقرة جديدة في الخطوات القادمة، لا نغيّر هذا الملف إلا
    نادراً — إضافة المحتوى تتم في مجلد js/content فقط.
 
-   pdfReady : هل ملف ملخص الشابتر PDF موجود فعلاً في assets/pdf؟
-              true  → يظهر زر «تحميل ملخص الشابتر PDF»
-              false → يظهر «ملخص PDF — قريباً» بدل الزر
-              عندما تضع ملف PDF جديد: ضعه باسمه الصحيح ثم غيّر false إلى true هنا.
+   -----------------------------------------------------------------------
+   حقول كل شابتر:
+     id, num, titleFr, titleAr : كما كانت.
+     sections : فقرات الدرس (تظهر في القائمة والبطاقات).
+     tools    : الأدوات المتوفرة فعلاً لهذا الشابتر:
+                  td         → سلسلة تمارين مصححة (قسم exercices في contents.js)
+                  flashcards → بطاقات مراجعة (ملف في js/content + صفحة flashcards.html)
+                  qcm        → اختبار QCM        (ملف في js/content + صفحة qcm.html)
+                  fiche      → فشيت مراجعة/ملخص (ملف في js/content + صفحة fiche.html)
+                true  → يظهر زر الأداة ويعمل
+                false → يظهر «قريباً» بدون رابط
+     ---------------------------------------------------------------------
+     ملخص الشابتر (زر «الملخص» في البطاقة) — أول واحد صحيح يفوز:
+       pdf    → تحميل ملف PDF مباشر (مثل الشابتر 2) عندما pdfReady: true
+       resume → فتح صفحة ملخص داخل الموقع (مثل الشابتر 1: fiche.html)
+       لا شيء → يظهر «ملخص — قريباً»
+
+     كيف تضيف ملف PDF حقيقي لشابتر (مثل الشابتر 2)?
+       1) ارفع الملف إلى مجلد assets/pdf بالاسم الصحيح
+          (مثال: Resume_Chap1_Youness_Baou.pdf — انظر assets/pdf/README.txt)
+       2) غيّر pdfReady إلى true في هذا الملف.
+       3) انتهى — الزر يتحول تلقائياً إلى «تحميل ملخص الشابتر PDF».
    ========================================================================== */
 
 const CHAPTERS = [
@@ -18,7 +36,9 @@ const CHAPTERS = [
     titleFr: "Logique — Ensembles — Applications",
     titleAr: "المنطق، المجموعات والتطبيقات",
     pdf: "assets/pdf/Resume_Chap1_Youness_Baou.pdf",
-    pdfReady: false,
+    pdfReady: false,               /* ← عندما ترفع ملف PDF حقيقي: غيّرها إلى true */
+    resume: "fiche.html?chap=chap1", /* ملخص داخل الموقع (فشيت مراجعة قابلة للطباعة PDF) */
+    tools: { td: true, flashcards: true, qcm: true, fiche: true },
     sections: [
       { id: "raisonnement",  fr: "Raisonnement",                      ar: "الاستدلال المنطقي" },
       { id: "ensembles",     fr: "Opérations sur les ensembles",      ar: "العمليات على المجموعات" },
@@ -36,6 +56,8 @@ const CHAPTERS = [
     titleAr: "المتعددات الحدودية والكسور النسبية",
     pdf: "assets/pdf/Resume_Chap2_Youness_Baou.pdf",
     pdfReady: true,
+    resume: "",
+    tools: { td: false, flashcards: false, qcm: false, fiche: false },
     sections: [
       { id: "polynomes",    fr: "Polynômes à une indéterminée",       ar: "المتعددات الحدودية" },
       { id: "factorisation",fr: "Factorisation irréductible sur R/C", ar: "التحليل إلى عوامل لا تقبل التحليل" },
@@ -51,6 +73,8 @@ const CHAPTERS = [
     titleAr: "الفضاءات الاتجاهية",
     pdf: "assets/pdf/Resume_Chap3_Youness_Baou.pdf",
     pdfReady: false,
+    resume: "",
+    tools: { td: false, flashcards: false, qcm: false, fiche: false },
     sections: [
       { id: "structure",     fr: "Structure d'espace vectoriel",      ar: "بنية الفضاء الاتجاهي" },
       { id: "sous-espaces",  fr: "Sous-espaces vectoriels",           ar: "الفضاءات الاتجاهية الجزئية" },
@@ -67,6 +91,8 @@ const CHAPTERS = [
     titleAr: "المصفوفات والأنظمة الخطية",
     pdf: "assets/pdf/Resume_Chap4_Youness_Baou.pdf",
     pdfReady: false,
+    resume: "",
+    tools: { td: false, flashcards: false, qcm: false, fiche: false },
     sections: [
       { id: "systemes", fr: "Systèmes linéaires",                    ar: "الأنظمة الخطية" },
       { id: "matrices", fr: "Matrices",                              ar: "المصفوفات" },
@@ -82,4 +108,14 @@ function getSection(chapId, secId){
   const c = getChapter(chapId);
   if(!c) return null;
   return c.sections.find(s => s.id === secId) || null;
+}
+/* هل أداة معينة متوفرة لشابتر معين؟ (تُستعمل في home.js و slides.js) */
+function toolAvailable(chapId, tool){
+  const c = getChapter(chapId);
+  return !!(c && c.tools && c.tools[tool]);
+}
+/* رابط ملخص شابتر (PDF أو صفحة) — نص فارغ إن لم يوجد شيء بعد */
+function resumeLink(c){
+  if(c.pdfReady) return c.pdf;
+  return c.resume || "";
 }

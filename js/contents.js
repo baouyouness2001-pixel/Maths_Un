@@ -22,6 +22,11 @@ const SECTION_FILES = {
     "js/content/chap1-exercices-4.js",
   ],                                    // ← خطوة 3 (ملف مقسم إلى 4 أجزاء)
 
+  /* أدوات الشابتر 1 (الخطوة 4): بطاقات مراجعة + QCM + فشيت/ملخص */
+  "chap1/flashcards": "js/content/chap1-flashcards.js",
+  "chap1/qcm":        "js/content/chap1-qcm.js",
+  "chap1/fiche":      "js/content/chap1-fiche.js",
+
   /* ---------- الشابتر 2 : Polynômes et fractions rationnelles ---------- */
   // "chap2/polynomes":      "js/content/chap2-polynomes.js",      ← بعد الشابتر 1
 
