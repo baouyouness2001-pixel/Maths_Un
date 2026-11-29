@@ -184,8 +184,18 @@
   /* ---------- 7) أزرار أسفل الفقرة (ملخص / Exercices / QCM) ---------- */
   function wireActions(){
     $("#done-btn").addEventListener("click", toggleDone);
-    $("#sum-btn").addEventListener("click", () =>
-      showToast("صفحة الملخص (Fiche) تأتي مع اكتمال محتوى هذا الشابتر في الخطوات القادمة"));
+
+    /* زر الملخص: يفتح فشيت المراجعة للشابتر إن وُجدت (الخطوة 4) */
+    $("#sum-btn").addEventListener("click", () => {
+      const c = getChapter(chapId);
+      const hasFiche = (typeof SECTION_FILES !== "undefined") && !!SECTION_FILES[chapId + "/fiche"];
+      if(hasFiche && c){
+        location.href = "fiche.html?chap=" + c.id;
+      }else{
+        showToast("فشيت المراجعة لهذا الشابتر تأتي مع اكتمال محتواه في الخطوات القادمة");
+      }
+    });
+
     $("#ex-btn").addEventListener("click", () => {
       /* إذا كان الشابتر يملك قسماً للتمارين المصححة، ننتقل إليه مباشرة */
       const exRegistered = (typeof SECTION_FILES !== "undefined") && !!SECTION_FILES[chapId + "/exercices"];
@@ -195,8 +205,16 @@
         showToast("تمارين هذا الشابتر لم تُضف بعد — سنشتغل عليها لاحقاً");
       }
     });
-    $("#qcm-btn").addEventListener("click", () =>
-      showToast("QCM هذه الفقرة يُضاف في خطوة QCM"));
+
+    /* زر QCM: يفتح اختبار الشابتر إن وُجد (الخطوة 4) */
+    $("#qcm-btn").addEventListener("click", () => {
+      const hasQcm = (typeof SECTION_FILES !== "undefined") && !!SECTION_FILES[chapId + "/qcm"];
+      if(hasQcm){
+        location.href = "qcm.html?chap=" + chapId;
+      }else{
+        showToast("اختبار QCM لهذا الشابتر يُضاف مع اكتمال محتواه");
+      }
+    });
   }
 
   /* ---------- 8) التنقل: أزرار + أسهم + سحب + نقاط ---------- */
