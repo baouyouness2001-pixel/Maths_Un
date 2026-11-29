@@ -1,7 +1,7 @@
 /* ==========================================================================
    main.js — الوظائف المشتركة بين كل صفحات الموقع
    (الهيدر، الفوتر، القائمة الجانبية، الوضع الداكن، زر واتساب الثابت،
-    الاختصارات، KaTeX...)
+    شريط التنقل السفلي، الاختصارات، KaTeX...)
    ========================================================================== */
 
 "use strict";
@@ -106,11 +106,60 @@ const ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const ICON_SUN  = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-
 const ICON_WA   = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.3 0 .5-.3.7-.7 1-.5 1.3.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.4z"/></svg>';
 const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 const ICON_PHONE= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
 const ICON_DOC  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+const ICON_HOME2= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>';
+const ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+const ICON_TOOLS= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>';
+
+/* ---------- شريط التنقل السفلي للهاتف (الخطوة 3) ----------
+   يُبنى تلقائياً في كل الصفحات، ويظهر فقط على الشاشات الصغيرة (CSS).
+   العناصر: الرئيسية — الدروس (يفتح القائمة) — الأدوات — عن الموقع */
+function buildBottomNav(){
+  const nav = document.getElementById("bottom-nav");
+  if(!nav) return;
+
+  const page = location.pathname.split("/").pop() || "index.html";
+  const onHome = (page === "index.html" || page === "");
+
+  const items = [
+    { id:"home",  label:"الرئيسية", icon:ICON_HOME2, active:onHome,
+      href:"index.html" },
+    { id:"lessons",label:"الدروس",   icon:ICON_MENU,  active:false,
+      href:null },   /* فتح القائمة الجانبية */
+    { id:"tools",  label:"الأدوات",  icon:ICON_TOOLS, active:false,
+      href: onHome ? "#chapters-grid" : "index.html#chapters-grid" },
+    { id:"about",  label:"عن الموقع", icon:ICON_INFO,  active:(page === "about.html"),
+      href:"about.html" },
+  ];
+
+  nav.innerHTML = items.map(it => `
+    <a class="bn-item ${it.active ? "active" : ""}" ${it.href ? `href="${it.href}"` : "href=\"#\""} data-bn="${it.id}"
+       aria-label="${it.label}">
+      ${it.icon}
+      <span>${it.label}</span>
+    </a>`).join("");
+
+  /* زر «الدروس» يفتح القائمة الجانبية بدل الانتقال لصفحة */
+  const lessons = nav.querySelector('[data-bn="lessons"]');
+  if(lessons){
+    lessons.addEventListener("click", (e) => {
+      e.preventDefault();
+      toggleMenu();
+    });
+  }
+
+  /* عند فتح القائمة نعلّم زر الدروس بأنه نشط */
+  const p = document.getElementById("menu-panel");
+  if(p){
+    new MutationObserver(() => {
+      const open = p.classList.contains("show");
+      lessons.classList.toggle("active", open && !items.some(i => i.active));
+    }).observe(p, { attributes:true, attributeFilter:["class"] });
+  }
+}
 
 /* ---------- الهيدر (اسم الموقع Uness + اسم صاحب الموقع) ---------- */
 function buildHeader(){
@@ -163,6 +212,7 @@ function buildFooter(){
           <a href="${whatsappLink()}" target="_blank" rel="noopener" title="واتساب">${ICON_WA} ${CONFIG.phoneDisplay}</a>
           <a href="mailto:${CONFIG.email}" title="بريد إلكتروني">${ICON_MAIL} ${CONFIG.email}</a>
           <a href="tel:${CONFIG.phoneIntl}" title="اتصال">${ICON_PHONE} اتصال</a>
+          <a href="about.html" title="عن الموقع">عن الموقع</a>
           <a href="contact.html" title="صفحة التواصل">صفحة التواصل</a>
         </div>
       </div>
@@ -239,6 +289,10 @@ function buildMenu(){
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
           الرئيسية
         </a>
+        <a class="menu-link" href="about.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          عن الموقع
+        </a>
         <a class="menu-link" href="contact.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
           تواصل معي
@@ -311,7 +365,7 @@ function resetMyData(){
 }
 
 /* ---------- اختصارات لوحة المفاتيح ----------
-   M : القائمة   |   D : الوضع الداكن   |   / : البحث (خطوة لاحقة)
+   M : القائمة   |   D : الوضع الداكن
    الأسهم ← → : التنقل بين الشرائح (تُدار في slides.js داخل صفحات الفقرات)
 --------------------------------------------------------------- */
 document.addEventListener("keydown", (e) => {
@@ -325,10 +379,6 @@ document.addEventListener("keydown", (e) => {
 
   if(e.key === "m" || e.key === "M"){ toggleMenu(); }
   else if(e.key === "d" || e.key === "D"){ toggleTheme(); }
-  else if(e.key === "/"){
-    e.preventDefault();
-    showToast("البحث داخل الموقع يُفعَّل في الخطوة 6 حسب الخطة");
-  }
 });
 
 /* ---------- التشغيل الأولي ---------- */
@@ -338,5 +388,6 @@ document.addEventListener("DOMContentLoaded", () => {
   buildFooter();
   buildMenu();
   buildFab();
+  buildBottomNav();
   ybRenderMath(document.body); /* في حال وجود صيغ في صفحات ثابتة */
 });
