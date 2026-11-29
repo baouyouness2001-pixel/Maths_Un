@@ -6,6 +6,7 @@
      - السحب بالهاتف + أسهم الحاسوب
      - انتقالات سلسة بالاتجاه (slide + fade + عمق خفيف) — CSS خالص
      - شريط تقدم، عداد الشرائح، زر «مكتمل ✓»
+     - حلول التمارين مخفية خلف زر «عرض الحل» (يفتحه الزائر بنفسه)
    ========================================================================== */
 
 "use strict";
@@ -39,6 +40,10 @@
   /* ---------- أيقونة القفل (تُستعمل في الشاشات المقفولة) ---------- */
   const ICON_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
+  /* ---------- أيقونات زر «عرض الحل» (عين + سهم لأسفل) ---------- */
+  const ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
   /* ---------- 3) حالة المحرك ---------- */
   const posKey  = "yb-pos:" + chapId + "/" + secId;   /* آخر شريحة تمت قراءتها */
   const doneMap = lsGet("yb-done", {});               /* الفقرات المكتملة */
@@ -67,6 +72,28 @@
       }).join("") + `</ul>`;
     }else{
       inner = pairHTML(b.fr, b.ar);
+    }
+
+    /* صندوق الحل (Correction): مخفي افتراضياً خلف زر «عرض الحل».
+       الزائر يحاول التمرين على الورق أولاً، ثم يفتح الحل بنفسه عند الحاجة.
+       الصيغ الرياضية تُرسم عادي داخل الحل المخفي (KaTeX لا يحتاج عنصراً ظاهراً). */
+    if(b.type === "solution"){
+      return `
+      <div class="sol-wrap">
+        <button type="button" class="sol-toggle" aria-expanded="false">
+          <span class="sol-toggle-icon" aria-hidden="true">${ICON_EYE}</span>
+          <span class="sol-toggle-txt">عرض الحل</span>
+          <span class="sol-toggle-fr">Correction</span>
+          <span class="sol-toggle-chev" aria-hidden="true">${ICON_CHEV}</span>
+        </button>
+        <div class="box box-solution sol-panel" hidden>
+          <div class="box-head">
+            <span class="box-name hand">${meta.fr}</span>
+            <span class="box-name-ar">${meta.ar}</span>
+          </div>
+          <div class="box-body">${inner}</div>
+        </div>
+      </div>`;
     }
 
     return `
@@ -309,6 +336,24 @@
 
     document.title = "Chapitre " + chapter.num + " — " + section.fr + " — " + CONFIG.ownerFr;
     ybSetHeaderTitle(section.fr, section.ar);
+
+    /* ---------- فتح/إغلاق الحلول ----------
+       تفويض الأحداث على الحاوية: يعمل مع كل التمارين في كل الشرائح،
+       حتى بعد إعادة رسم الشريحة عند كل تنقل. */
+    $("#slide-container").addEventListener("click", (e) => {
+      const btn = e.target.closest(".sol-toggle");
+      if(!btn) return;
+      const wrap  = btn.closest(".sol-wrap");
+      const panel = wrap ? wrap.querySelector(".sol-panel") : null;
+      if(!panel) return;
+      const willOpen = panel.hidden;           /* الحالة الجديدة بعد النقر */
+      panel.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      btn.classList.toggle("open", willOpen);
+      wrap.classList.toggle("open", willOpen);
+      const txt = btn.querySelector(".sol-toggle-txt");
+      if(txt) txt.textContent = willOpen ? "إخفاء الحل" : "عرض الحل";
+    });
 
     /* القفل أولاً: قبل أي محتوى، ومن الرابط المباشر أيضاً */
     if((typeof LockSys !== "undefined") && LockSys.isLocked(chapId)){
