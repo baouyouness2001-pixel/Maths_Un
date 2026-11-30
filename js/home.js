@@ -176,7 +176,7 @@
     const resumeBtn = (!locked && c.pdfReady)
       ? `<a class="btn btn-soft" href="${c.pdf}" download>تحميل ملخص الشابتر PDF</a>`
       : (!locked && c.resume
-          ? `<a class="btn btn-soft" href="${c.resume}">فتح ملخص الشابتر</a>`
+          ? `<a class="btn btn-soft" data-resume-btn="${c.id}" href="${c.resume}">فتح ملخص الشابتر</a>`
           : `<span class="pdf-soon">ملخص — قريباً</span>`);
 
     return `
@@ -220,6 +220,23 @@
     $all("#chapters-grid .chap-card.is-locked").forEach(card => {
       card.addEventListener("click", () => {
         LockSys.openModal(card.dataset.chap, { onSuccess: () => renderCards() });
+      });
+    });
+
+    /* Task 2: ترقية زر «الملخص» إلى «تحميل ملخص الشابتر PDF» تلقائياً
+       عندما يُرفع ملف الـPDF إلى assets/pdf (فحص pdfOnServer في js/data.js).
+       الشابتر المقفول لا يُفحص — لا طلب شبكة ولا تسريب للمسار. */
+    CHAPTERS.filter(c => !c.pdfReady && c.pdf).forEach(c => {
+      pdfOnServer(c).then(ok => {
+        if(!ok) return;
+        const cur = document.querySelector(`[data-resume-btn="${c.id}"]`);
+        if(!cur) return;
+        const a = document.createElement("a");
+        a.className = "btn btn-soft";
+        a.href = c.pdf;
+        a.setAttribute("download", "");
+        a.textContent = "تحميل ملخص الشابتر PDF";
+        cur.replaceWith(a);
       });
     });
   }
