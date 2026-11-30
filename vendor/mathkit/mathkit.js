@@ -3,11 +3,11 @@
    كُتبت خصيصاً لموقع Uness لتعمل offline داخل وضع «الأدوات».
    الاسم: MathKit — واجهتها العامة:
      MathKit.Sci.eval(expr, {angle})            → الوضع العلمي (double + دقيق عند الإمكان)
-     MathKit.Fractional.eval(expr)              → كسور دقيقة (BigInt rationals)
+     MathKit.Exact.eval(expr)                   → كسور دقيقة (BigInt rationals)
      MathKit.Cx.eval(expr)                      → أعداد عقدية (i أو j)
      MathKit.Cx.nthRoots(z, n)                  → الجذور n-ية
      MathKit.Poly.parse / add / sub / mul / divmod / gcd / derivative / roots
-     Poly.divmod و Poly.gcd تُرجعان خطوات العملية خطوة بخطوة (KaTeX).
+     MathKit.Poly.divmod و Poly.gcd تُرجعان خطوات العملية خطوة بخطوة (KaTeX).
    لا تعتمد على أي ملف خارجي؛ الأخطاء ترمَى كـ Error برسائل عربية واضحة.
    ========================================================================== */
 (function (root, factory) {
@@ -60,7 +60,7 @@
       v = String(v);
     }
     var s = String(v).trim();
-    var m = /^([+-]?)(\\d*)(?:\\.(\\d+))?$/.exec(s);
+    var m = /^([+-]?)(\d*)(?:\.(\d+))?$/.exec(s);
     if (!m || (!m[2] && !m[3])) fail("BAD_NUMBER");
     var sign = m[1] === "-" ? -1n : 1n;
     var intPart = m[2] || "0", decPart = m[3] || "";
@@ -108,7 +108,7 @@
     var toks = [], i = 0;
     while (i < src.length) {
       var c = src[i];
-      if (c === " " || c === "\\t" || c === "\\n") { i++; continue; }
+      if (c === " " || c === "\t" || c === "\n") { i++; continue; }
       if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) {
         var j = i, seenDot = false;
         while (j < src.length && (/[0-9]/.test(src[j]) || (src[j] === "." && !seenDot))) { if (src[j] === ".") seenDot = true; j++; }
@@ -238,7 +238,7 @@
   /* ================= 4) الوضع العلمي (doubles + دقيق عند الإمكان) ================= */
   var Sci = {};
   Sci.isPureRational = function (src) {
-    return /^[0-9+\-*/^!().\\s]+$/.test(String(src)) && /[0-9]/.test(String(src));
+    return /^[0-9+\-*/^!().\s]+$/.test(String(src)) && /[0-9]/.test(String(src));
   };
   Sci.evalNode = function (n, ctx) {
     var ang = ctx.angle === "deg";
