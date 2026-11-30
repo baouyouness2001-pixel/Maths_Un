@@ -52,7 +52,7 @@ window.FC_CONTENT = {
     {
       sec: "polynomes", tag: "Dérivation",
       q: "Comment dérive-t-on un polynôme \\(P = \\sum a_k X^k\\) ?",
-      a: "\\(P' = \\sum_{k \\geq 1} k\\, a_k X^{k-1}\\). Propriétés : \\(\\deg(P^{(n)}) = \\deg P - n\\) si \\(n \\leq \\deg P\\) (sinon \\(P^{(n)} = 0\\)) ; \\(\\(PQ\\)' = P'Q + PQ'\\) et la formule de Leibniz : \\(\\(PQ\\)^{(n)} = \\sum_{k=0}^{n} \\binom{n}{k} P^{(k)} Q^{(n-k)}\\).\nبالعربية: نشتق حداً حداً بالقاعدة \\(k a_k X^{k-1}\\)؛ ودرجة المشتقة \\(n\\)-ية \\(\\deg P - n\\)، والجداء بقاعدة لايبنتس. (ش 14-15 · §1.6)"
+      a: "\\(P' = \\sum_{k \\geq 1} k\\, a_k X^{k-1}\\). Propriétés : \\(\\deg(P^{(n)}) = \\deg P - n\\) si \\(n \\leq \\deg P\\) (sinon \\(P^{(n)} = 0\\)) ; \\((PQ)' = P'Q + PQ'\\) et la formule de Leibniz : \\((PQ)^{(n)} = \\sum_{k=0}^{n} \\binom{n}{k} P^{(k)} Q^{(n-k)}\\).\nبالعربية: نشتق حداً حداً بالقاعدة \\(k a_k X^{k-1}\\)؛ ودرجة المشتقة \\(n\\)-ية \\(\\deg P - n\\)، والجداء بقاعدة لايبنتس. (ش 14-15 · §1.6)"
     },
     {
       sec: "polynomes", tag: "Formule de Taylor",
@@ -131,7 +131,7 @@ window.FC_CONTENT = {
     {
       sec: "fractions", tag: "K(X) — Construction",
       q: "Qu'est-ce que le corps des fractions rationnelles \\(K(X)\\) ?",
-      a: "\\(K(X)\\) est le corps des fractions de l'anneau intègre \\(K[X]\\) : les couples \\((P,Q)\\) avec \\(Q \\neq 0\\), quotientés par \\(\\(P,Q\\) \\sim \\(P_1,Q_1\\) \\iff PQ_1 = P_1Q\\). On écrit \\(F = P/Q\\).\nبالعربية: لأن \\(K[X]\\) ليس جسماً، نبني فوقه جسم الكسور بالأزواج (بسط، مقام غير معدوم) مع التكافؤ «التقاطع = تساوي الجداءين المتقابلين». (ش 54-55 · §3.1)"
+      a: "\\(K(X)\\) est le corps des fractions de l'anneau intègre \\(K[X]\\) : les couples \\((P,Q)\\) avec \\(Q \\neq 0\\), quotientés par \\((P,Q) \\sim (P_1,Q_1) \\iff PQ_1 = P_1Q\\). On écrit \\(F = P/Q\\).\nبالعربية: لأن \\(K[X]\\) ليس جسماً، نبني فوقه جسم الكسور بالأزواج (بسط، مقام غير معدوم) مع التكافؤ «التقاطع = تساوي الجداءين المتقابلين». (ش 54-55 · §3.1)"
     },
     {
       sec: "fractions", tag: "Forme irréductible",
