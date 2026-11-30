@@ -620,9 +620,12 @@
               var r0 = Frac.div(Frac.neg(b), twoA);
               exact.push({ root: Poly.numToLatex(r0), mult: 2, val: r0 });
             } else {
-              var sqL = Frac.mul(Frac.from(2), sq);
-              exact.push({ root: "\\frac{" + Frac.toLatex(Frac.neg(b)) + " + " + Frac.toLatex(sqL) + "}{" + Frac.toLatex(twoA) + "}", mult: 1 });
-              exact.push({ root: "\\frac{" + Frac.toLatex(Frac.neg(b)) + " - " + Frac.toLatex(sqL) + "}{" + Frac.toLatex(twoA) + "}", mult: 1 });
+              /* الصيغة: (-b ± √Δ) / (2a) — نحسب القيمتين ونُبسّطهما */
+              var sqL = sq;
+              var rA = Frac.div(Frac.add(Frac.neg(b), sqL), twoA);
+              var rB = Frac.div(Frac.sub(Frac.neg(b), sqL), twoA);
+              exact.push({ root: Poly.numToLatex(rA), mult: 1, val: rA });
+              exact.push({ root: Poly.numToLatex(rB), mult: 1, val: rB });
             }
           } else {
             var sqrtD = Math.sqrt(Frac.toNumber(Δ));
