@@ -39,7 +39,7 @@ const CHAPTERS = [
     num: 1,
     titleFr: "Logique — Ensembles — Applications",
     titleAr: "المنطق، المجموعات والتطبيقات",
-    teacher: "الدرس: Jawad SALHI · TD: O. Oukdach",
+    teacher: "",   /* أسماء المدرّسين: تُعتمد لاحقاً فقط إن أردتها في بطاقة الشابتر */
     pdf: "assets/pdf/Resume_Chap1_Youness_Baou.pdf",
     pdfReady: false,               /* ⚠️ الملف Resume_Chap1_Youness_Baou.pdf غير مرفوع بعد في assets/pdf
                                       حتى يُرفع الملف: يظهر «الملخص» كصفحة داخلية (فشيت) بدل زر 404.
@@ -61,7 +61,7 @@ const CHAPTERS = [
     num: 2,
     titleFr: "Polynômes et fractions rationnelles",
     titleAr: "المتعددات الحدودية والكسور النسبية",
-    teacher: "الدرس: Jawad SALHI",
+    teacher: "",   /* أسماء المدرّسين: تُعتمد لاحقاً فقط إن أردتها في بطاقة الشابتر */
     pdf: "assets/pdf/Resume_Chap2_Youness_Baou.pdf",
     pdfReady: true,
     resume: "",
@@ -88,7 +88,7 @@ const CHAPTERS = [
     sections: [
       { id: "structure",     fr: "Structure d'espace vectoriel",      ar: "بنية الفضاء الاتجاهي" },
       { id: "sous-espaces",  fr: "Sous-espaces vectoriels",           ar: "الفضاءات الاتجاهية الجزئية" },
-      { id: "familles",      fr: "Familles libres et génératrices",   ar: "العائلات الحرة والمولِّدة" },
+      { id: "familles",      fr: "Familles libres et génératrices",   ar: "العائلات الحرة والمولّدة" },
       { id: "bases",         fr: "Bases et dimension",                ar: "الأسس والبعد" },
       { id: "sommes",        fr: "Sommes directes et supplémentaires",ar: "المجاميع المباشرة والمتكاملة" },
     ],
