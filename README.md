@@ -45,7 +45,7 @@
 |---|---|---|
 | اللوغو | `assets/logo.jpg` | لوغوك الحقيقي موضوع بالفعل |
 | ملخص الشابتر 2 (PDF) | `assets/pdf/Resume_Chap2_Youness_Baou.pdf` | موجود بالفعل — زر تحميل مباشر |
-| ملخص الشابتر 1 (PDF) | `assets/pdf/Resume_Chap1_Youness_Baou.pdf` | **مطلوب**: ارفع الملف بهذا الاسم بالضبط ثم يشتغل زر التحميل تلقائياً (`pdfReady: true` مضبوط في `js/data.js`) |
+| ملخص الشابتر 1 (PDF) | `assets/pdf/Resume_Chap1_Youness_Baou.pdf` | **مطلوب**: ارفع الملف بهذا الاسم بالضبط ثم يشتغل زر التحميل تلقائياً — فحص `pdfOnServer` في `js/data.js` يكتشف الملف ويحوّل الزر بدون تعديل أي كود |
 | ملخص الشابتر 3 و 4 | `assets/pdf/Resume_Chap3...` و `Resume_Chap4...` | عند جاهزيتها |
 | تغيير رقم الهاتف/البريد | `js/config.js` | كل الإعدادات في ملف واحد |
 
