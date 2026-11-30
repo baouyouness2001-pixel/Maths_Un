@@ -330,6 +330,22 @@ function buildMenu(){
 
   /* كل رابط داخل القائمة يغلق القائمة */
   $all("#menu-panel a").forEach(a => a.addEventListener("click", closeMenu));
+
+  /* Task 2: إظهار «تحميل ملخص الشابتر PDF» في القائمة الجانبية تلقائياً
+     بمجرد رفع الملف إلى assets/pdf (فحص pdfOnServer في js/data.js).
+     الشابتر المقفول لا يُفحص — لا طلب شبكة ولا تسريب للمسار. */
+  CHAPTERS.filter(c => !c.pdfReady && c.pdf).forEach(c => {
+    pdfOnServer(c).then(ok => {
+      if(!ok) return;
+      const list = document.querySelector(`.menu-chap[data-chap="${c.id}"] .menu-sec-list`);
+      if(list && !list.querySelector(".menu-pdf")){
+        list.insertAdjacentHTML("beforeend",
+          `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} تحميل ملخص الشابتر PDF</a>`);
+        const a = list.querySelector(".menu-pdf:last-child");
+        if(a) a.addEventListener("click", closeMenu);
+      }
+    });
+  });
 }
 
 function openMenu(){
