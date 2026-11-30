@@ -19,7 +19,7 @@
      والشريطين المصغّرين — مرسومة هنا بألوان الموقع.
    • أماكن الظهور:
        1) بطاقة كاملة في الرئيسية: بعد بطاقة «قريباً» وقبل الفوتر.
-       2) شريط مصغر في صفحة «تواصل» قبل ملاحظة الأسفل.
+       2) بطاقة كاملة في صفحة «تواصل» قبل ملاحظة الأسفل.
        3) شريط مصغر أسفل القائمة الجانبية في كل الصفحات.
      الشريط المصغر له زر «×» للإخفاء — والإخفاء محفوظ في localStorage.
    • اسم الزائر يُقرأ من localStorage (نفس دخول الموقع) ويوضع في بداية
@@ -58,7 +58,7 @@
 
   /* ---------- 2) أيقونات SVG (مرسومة هنا — بدون صور خارجية) ---------- */
   var IC_WA = (typeof ICON_WA !== "undefined") ? ICON_WA :
-    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.3 0 .5-.3.7-.7 1-.5 1.3.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.4z"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.3 0 .5-.3.7-.7 1-.5 1.3.7 1.2 1.6 2 2.7 2.6.3.2.5.1.7-.1l1-1.2c.2.3.4.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .2 0 .7-.2 1.4z"/></svg>';
 
   var IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   var IC_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
@@ -314,8 +314,7 @@
   }
 
   /* ---------- 6) ظهور البطاقة عند التمرير ---------- */
-  function initReveal(){
-    var card = document.getElementById("ad-card");
+  function initReveal(card){
     if(!card) return;
     if(!("IntersectionObserver" in window)){
       card.classList.add("ad-in");
@@ -341,16 +340,18 @@
     var soon = home && home.querySelector(".soon");
     if (home && soon && !document.getElementById("ad-card")){
       soon.insertAdjacentHTML("afterend", bigCardHTML());
-      initReveal();
+      initReveal(document.getElementById("ad-card"));
       var v = document.querySelector("[data-ad-video]");
       if (v) bindVideo(v);
     }
 
-    /* 2) شريط مصغر في صفحة «تواصل» قبل الملاحظة السفلية */
+    /* 2) بطاقة كاملة في صفحة «تواصل» قبل الملاحظة السفلية */
     var note = document.querySelector("main .contact-note");
-    if (note && !miniHidden() && !document.querySelector("main [data-ad-mini]")){
-      note.insertAdjacentHTML("beforebegin", miniBarHTML());
-      bindMini(document.querySelector("main [data-ad-mini]"));
+    if (note && !document.getElementById("ad-card-contact")){
+      note.insertAdjacentHTML("beforebegin", bigCardHTML().replace('id="ad-card"', 'id="ad-card-contact"'));
+      initReveal(document.getElementById("ad-card-contact"));
+      var vc = document.querySelector("[data-ad-video]");
+      if (vc) bindVideo(vc);
     }
 
     /* 3) شريط مصغر أسفل القائمة الجانبية (كل الصفحات) */
