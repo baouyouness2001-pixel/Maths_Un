@@ -169,10 +169,11 @@
         ${toolBtnHTML(c, "fiche",      "Fiche",        "ملخص مراجعة",   `fiche.html?chap=${c.id}`,                 T_ICONS.fich, locked)}
       </div>`;
 
-    /* زر الملخص في أسفل البطاقة: PDF مباشر أو صفحة ملخص أو «قريباً» */
-    const resumeBtn = c.pdfReady
+    /* زر الملخص في أسفل البطاقة: PDF مباشر أو صفحة ملخص أو «قريباً»
+       الشابتر المقفول يبقى مقفولاً: لا يظهر له زر ملخص ولا يُسرّب مسار الـPDF */
+    const resumeBtn = (!locked && c.pdfReady)
       ? `<a class="btn btn-soft" href="${c.pdf}" download>تحميل ملخص الشابتر PDF</a>`
-      : (c.resume
+      : (!locked && c.resume
           ? `<a class="btn btn-soft" href="${c.resume}">فتح ملخص الشابتر</a>`
           : `<span class="pdf-soon">ملخص — قريباً</span>`);
 
