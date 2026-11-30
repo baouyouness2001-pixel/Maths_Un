@@ -49,9 +49,9 @@
 
     /* ---------- السجل ---------- */
     function loadHist(){ return lsGet(HIST_KEY, []); }
-    function pushHist(mode, expr, resLatex){
+    function pushHist(mode, expr, resLatex, plain){
       const h = loadHist();
-      h.unshift({ m: mode, e: expr, r: resLatex, t: Date.now() });
+      h.unshift({ m: mode, e: expr, r: resLatex, p: plain || "", t: Date.now() });
       while (h.length > 6) h.pop();
       lsSet(HIST_KEY, h);
       paintHist();
@@ -155,8 +155,8 @@
           if (kind === "clear"){ input.value = ""; clearErr(); input.focus(); return; }
           if (kind === "eq"){ run(mode); return; }
           if (kind === "ans"){
-            const last = loadHist().find(it => it.m === mode);
-            if (last && last.plain) input.value += last.plain;
+            const last = loadHist().find(it => it.m === mode && it.p);
+            if (last){ input.value += last.p; input.focus(); }
             else showToast("لا نتيجة سابقة بعد");
             return;
           }
@@ -199,7 +199,7 @@
       const box = $("#sci-result");
       box.hidden = false;
       tex(box, html);
-      pushHist("sci", src, `\\(${MK.fmt(r.value, 8)}\\)`);
+      pushHist("sci", src, `\\(${MK.fmt(r.value, 8)}\\)`, String(r.value));
     }
 
     /* ---------- 2) الوضع العقدي ---------- */
@@ -222,7 +222,7 @@
       box.hidden = false;
       tex(box, html);
       box.dataset.plain = alg;
-      pushHist("cx", src, `\\(${alg}\\)`);
+      pushHist("cx", src, `\\(${alg}\\)`, alg);
     }
 
     /* الجذور n-ية */
@@ -319,12 +319,19 @@
       });
     });
 
-    /* تقييم عند نقطة */
+    /* تقييم عند نقطة — يدخل الرقم عادياً أو كسراً مثل 2/3 (التحويل هنا في الواجهة
+       لأن MathKit.Frac.from يقبل الأعداد والكسور العشرية فقط) */
+    function parsePoint(src){
+      const s = String(src || "").trim();
+      const fm = /^([+-]?[\d.]+)\s*\/\s*([+-]?[\d.]+)$/.exec(s);
+      if (fm) return MK.Frac.div(MK.Frac.from(fm[1]), MK.Frac.from(fm[2]));
+      return MK.Frac.from(s);
+    }
     $("#poly-eval-btn").addEventListener("click", () => {
       try{
         clearErr();
         const A = MK.Poly.parse($("#poly-a").value);
-        const x = MK.Frac.from($("#poly-eval-x").value);
+        const x = parsePoint($("#poly-eval-x").value);
         const v = MK.Poly.eval(A, x);
         const box = $("#poly-result");
         box.hidden = false;
@@ -333,6 +340,7 @@
     });
 
     /* ---------- 4) الكسور ---------- */
+    function FracPlain(f){ return (f.d === 1n) ? String(f.n) : (f.n + "/" + f.d); }
     function runFrac(){
       const src = $("#frac-input").value;
       const r = MK.fracEval(src);
@@ -342,7 +350,7 @@
       tex(box,
         `<span class="calc-r-line"><span class="lbl">بالضبط</span>\\(${r.latex}\\)</span>` +
         `<span class="calc-r-line"><span class="lbl">عشرياً</span>\\(${dec}\\)</span>`);
-      pushHist("frac", src, `\\(${r.latex}\\)`);
+      pushHist("frac", src, `\\(${r.latex}\\)`, FracPlain(r.frac));
     }
 
     /* ---------- المُشغّل العام ---------- */
