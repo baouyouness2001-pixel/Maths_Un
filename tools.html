@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الأدوات — حاسبة علمية وعقدية ومتعددات الحدود والكسور — الجبر 1 — Uness">
+  <title>الأدوات — الحاسبة — Uness</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style-step1.css">
+  <link rel="stylesheet" href="css/style-paper.css">
+  <link rel="stylesheet" href="css/style-mobile.css">
+  <link rel="stylesheet" href="css/style-tools.css">
+  <link rel="stylesheet" href="css/ad.css">
+  <link rel="stylesheet" href="css/calculator.css">
+</head>
+<body>
+
+  <header id="site-header" data-header="tools"></header>
+
+  <main class="page section-page">
+
+    <div class="tool-topbar">
+      <h1 class="hand" id="t-title">الأدوات</h1>
+      <span class="tt-ar" id="t-title-ar">حاسبة الجبر: علمية · عقدية · متعددات حدود · كسور</span>
+      <div class="tt-actions">
+        <span class="tool-counter" id="calc-angle-label">rad</span>
+      </div>
+    </div>
+
+    <div class="calc-card card">
+
+      <!-- أزرار الأنماط الأربعة -->
+      <div class="calc-modes" role="tablist" aria-label="أنماط الحاسبة">
+        <button class="calc-mode active" data-mode="sci" role="tab" aria-selected="true">علمية</button>
+        <button class="calc-mode" data-mode="cx" role="tab" aria-selected="false">عقدية</button>
+        <button class="calc-mode" data-mode="poly" role="tab" aria-selected="false">متعددات حدود</button>
+        <button class="calc-mode" data-mode="frac" role="tab" aria-selected="false">كسور</button>
+      </div>
+
+      <!-- ===== الوضع العلمي ===== -->
+      <section class="calc-panel" id="panel-sci">
+        <div class="calc-input-row">
+          <input id="sci-input" class="calc-input" type="text" inputmode="text"
+                 placeholder="مثال: sin(30) + 2^10 أو 5! أو sqrt(144)" autocomplete="off" spellcheck="false">
+          <button id="sci-eq" class="btn btn-primary calc-eq">=</button>
+        </div>
+        <div class="calc-toggle-row">
+          <span class="calc-mini-label">الزاوية:</span>
+          <div class="calc-toggle" id="sci-angle">
+            <button class="calc-toggle-btn" data-angle="rad">راديان rad</button>
+            <button class="calc-toggle-btn" data-angle="deg">درجة deg</button>
+          </div>
+          <span class="calc-hint">يعمل بدون إنترنت — النتيجة دقيقة كسراً عندما تكون العملية كسرية</span>
+        </div>
+        <div class="calc-pad" id="sci-pad"></div>
+        <div class="calc-result" id="sci-result" hidden></div>
+      </section>
+
+      <!-- ===== الوضع العقدي ===== -->
+      <section class="calc-panel" id="panel-cx" hidden>
+        <div class="calc-input-row">
+          <input id="cx-input" class="calc-input" type="text" inputmode="text"
+                 placeholder="مثال: (1+2i)*(3-i) أو 1/(1+i) أو i^3" autocomplete="off" spellcheck="false">
+          <button id="cx-eq" class="btn btn-primary calc-eq">=</button>
+        </div>
+        <div class="calc-toggle-row">
+          <span class="calc-mini-label">الزاوية:</span>
+          <div class="calc-toggle" id="cx-angle">
+            <button class="calc-toggle-btn" data-angle="rad">راديان rad</button>
+            <button class="calc-toggle-btn" data-angle="deg">درجة deg</button>
+          </div>
+          <span class="calc-hint">الحرف i أو j كلاهما يعمل — j̄ = j² (الملحق §4.2)</span>
+        </div>
+        <div class="calc-pad" id="cx-pad"></div>
+        <div class="calc-result" id="cx-result" hidden></div>
+        <div class="calc-sub" id="cx-roots">
+          <h3 class="calc-sub-title">الجذور n-ية للناتج</h3>
+          <div class="calc-roots-row">
+            <label class="calc-mini-label" for="cx-n">n =</label>
+            <input id="cx-n" class="calc-input calc-input-n" type="number" min="1" max="64" value="3">
+            <button id="cx-roots-btn" class="btn btn-soft">احسب الجذور</button>
+          </div>
+          <div class="calc-result calc-result-sub" id="cx-roots-result" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===== الوضع: متعددات الحدود ===== -->
+      <section class="calc-panel" id="panel-poly" hidden>
+        <div class="calc-poly-inputs">
+          <div class="calc-poly-field">
+            <label class="calc-mini-label" for="poly-a">A(x)</label>
+            <input id="poly-a" class="calc-input" type="text"
+                   placeholder="مثال: x^3 - 1" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="calc-poly-field">
+            <label class="calc-mini-label" for="poly-b">B(x)</label>
+            <input id="poly-b" class="calc-input" type="text"
+                   placeholder="مثال: x - 1" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="calc-poly-actions">
+          <button class="btn btn-soft" data-poly-op="add">A + B</button>
+          <button class="btn btn-soft" data-poly-op="sub">A − B</button>
+          <button class="btn btn-soft" data-poly-op="mul">A × B</button>
+          <button class="btn btn-primary" data-poly-op="div">A ÷ B مع الخطوات</button>
+          <button class="btn btn-primary" data-poly-op="gcd">PGCD مع الخطوات</button>
+          <button class="btn btn-soft" data-poly-op="roots">الجذور وتعّددها</button>
+          <button class="btn btn-soft" data-poly-op="eval">قيّم A عند نقطة</button>
+        </div>
+        <div class="calc-eval-row" id="poly-eval-row" hidden>
+          <label class="calc-mini-label" for="poly-eval-x">عند x =</label>
+          <input id="poly-eval-x" class="calc-input calc-input-n" type="text" placeholder="مثال: 2/3">
+          <button id="poly-eval-btn" class="btn btn-soft">احسب</button>
+        </div>
+        <div class="calc-result" id="poly-result" hidden></div>
+        <div class="calc-steps" id="poly-steps" hidden></div>
+      </section>
+
+      <!-- ===== الوضع: كسور دقيقة ===== -->
+      <section class="calc-panel" id="panel-frac" hidden>
+        <div class="calc-input-row">
+          <input id="frac-input" class="calc-input" type="text" inputmode="decimal"
+                 placeholder="مثال: 1/3 + 1/6 أو 0.1 + 0.2" autocomplete="off" spellcheck="false">
+          <button id="frac-eq" class="btn btn-primary calc-eq">=</button>
+        </div>
+        <div class="calc-toggle-row">
+          <span class="calc-hint">حساب كسري دقيق (بدون أخطاء الفواصل العشرية) — الأس عدد صحيح فقط</span>
+        </div>
+        <div class="calc-pad" id="frac-pad"></div>
+        <div class="calc-result" id="frac-result" hidden></div>
+      </section>
+
+      <!-- أخطاء واضحة بالعربية -->
+      <div class="calc-error" id="calc-error" hidden></div>
+
+      <!-- سجل العمليات -->
+      <div class="calc-history" id="calc-history" hidden>
+        <h3 class="calc-sub-title">آخر العمليات</h3>
+        <ul id="calc-history-list"></ul>
+      </div>
+
+    </div>
+
+  </main>
+
+  <nav id="bottom-nav" aria-label="التنقل السريع"></nav>
+  <div id="menu-root"></div>
+  <div id="fab-root"></div>
+  <div id="toast" class="toast" hidden></div>
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/contents.js"></script>
+  <script src="js/sha256.js"></script>
+  <script src="js/lock.js"></script>
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="vendor/katex/contrib/auto-render.min.js" defer></script>
+  <script src="vendor/mathkit/mathkit.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/ad.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</body>
+</html>
