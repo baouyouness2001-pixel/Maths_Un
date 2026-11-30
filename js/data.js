@@ -41,7 +41,9 @@ const CHAPTERS = [
     titleAr: "المنطق، المجموعات والتطبيقات",
     teacher: "الدرس: Jawad SALHI · TD: O. Oukdach",
     pdf: "assets/pdf/Resume_Chap1_Youness_Baou.pdf",
-    pdfReady: true,                /* ملف PDF مرفوع في assets/pdf — زر التحميل شغّال */
+    pdfReady: false,               /* ⚠️ الملف Resume_Chap1_Youness_Baou.pdf غير مرفوع بعد في assets/pdf
+                                      حتى يُرفع الملف: يظهر «الملخص» كصفحة داخلية (فشيت) بدل زر 404.
+                                      لتفعيل زر «تحميل ملخص الشابتر PDF»: ارفع الملف ثم غيّر false → true */
     resume: "fiche.html?chap=chap1", /* ملخص داخل الموقع (فشيت مراجعة قابلة للطباعة PDF) */
     tools: { td: true, flashcards: true, qcm: true, fiche: true },
     sections: [
