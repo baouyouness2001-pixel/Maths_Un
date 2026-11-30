@@ -28,8 +28,9 @@
      كيف تضيف ملف PDF حقيقي لشابتر (مثل الشابتر 2)?
        1) ارفع الملف إلى مجلد assets/pdf بالاسم الصحيح
           (مثال: Resume_Chap1_Youness_Baou.pdf — انظر assets/pdf/README.txt)
-       2) غيّر pdfReady إلى true في هذا الملف.
-       3) انتهى — الزر يتحول تلقائياً إلى «تحميل ملخص الشابتر PDF».
+       2) انتهى (على GitHub Pages): الزر يتحول تلقائياً إلى «تحميل ملخص
+          الشابتر PDF» بعد إعادة تحميل الصفحة — فحص pdfOnServer أسفل الملف.
+       3) اختياري للاستخدام المحلي file:// فقط: غيّر pdfReady إلى true.
    ========================================================================== */
 
 const CHAPTERS = [
@@ -41,9 +42,11 @@ const CHAPTERS = [
     titleAr: "المنطق، المجموعات والتطبيقات",
     teacher: "",   /* أسماء المدرّسين: تُعتمد لاحقاً فقط إن أردتها في بطاقة الشابتر */
     pdf: "assets/pdf/Resume_Chap1_Youness_Baou.pdf",
-    pdfReady: false,               /* ⚠️ الملف Resume_Chap1_Youness_Baou.pdf غير مرفوع بعد في assets/pdf
-                                      حتى يُرفع الملف: يظهر «الملخص» كصفحة داخلية (فشيت) بدل زر 404.
-                                      لتفعيل زر «تحميل ملخص الشابتر PDF»: ارفع الملف ثم غيّر false → true */
+    pdfReady: false,               /* الملف يُنتظر رفعه في assets/pdf — بمجرد رفعه (سحب وإفلات
+                                      في GitHub مثلاً) يتحول زر «الملخص» تلقائياً إلى
+                                      «تحميل ملخص الشابتر PDF» بفضل فحص pdfOnServer أسفل
+                                      الملف: لا زر 404 أبداً ولا تسريب للمسار في الشابتر المقفول.
+                                      pdfReady:true يبقى خياراً يدوياً للاستخدام المحلي file:// */
     resume: "fiche.html?chap=chap1", /* ملخص داخل الموقع (فشيت مراجعة قابلة للطباعة PDF) */
     tools: { td: true, flashcards: true, qcm: true, fiche: true },
     sections: [
@@ -129,4 +132,40 @@ function toolAvailable(chapId, tool){
 function resumeLink(c){
   if(c.pdfReady) return c.pdf;
   return c.resume || "";
+}
+
+/* --------------------------------------------------------------------------
+   تفعيل زر «تحميل ملخص الشابتر PDF» تلقائياً بمجرد رفع الملف (Task 2)
+   -------------------------------------------------------------------------
+   هل ملف ملخص الشابتر موجود فعلاً على الخادم؟ فحص HEAD صامت واحد.
+   - بمجرد رفع الملف إلى assets/pdf (سحب وإفلات في GitHub مثلاً) يتحول زر
+     «الملخص» إلى زر تحميل الـPDF في البطاقة وفي القائمة الجانبية — بدون
+     تعديل أي كود (المسار مأخوذ من هنا فقط: حقل pdf في الشابتر).
+   - يعمل فقط عبر http(s): عند فتح الموقع محلياً (file:) يُتجاهل الفحص
+     ويبقى العلم اليدوي pdfReady هو المتحكم.
+   - الشابتر المقفول لا يُفحص إطلاقاً: لا طلب شبكة ولا أي تسريب للمسار.
+   - النتيجة الإيجابية فقط تُحفظ في sessionStorage؛ السالب يُعاد فحصه في كل
+     صفحة (طلب HEAD واحد خفيف على خادم ثابت — وقد يظهر سطر 404 مؤقت في
+     Console قبل رفع الملف: أمر طبيعي ومتوقع).
+   ------------------------------------------------------------------------- */
+function pdfOnServer(chap){
+  if(!chap || !chap.pdf) return Promise.resolve(false);
+  if(chap.pdfReady) return Promise.resolve(true);
+  if(typeof LockSys !== "undefined" && LockSys.isLocked && LockSys.isLocked(chap.id)){
+    return Promise.resolve(false);
+  }
+  try{
+    if(location.protocol === "file:") return Promise.resolve(false);
+    const KEY = "yb-pdf200:" + chap.id;
+    try{ if(sessionStorage.getItem(KEY) === "1") return Promise.resolve(true); }catch(e){}
+    return fetch(chap.pdf, { method: "HEAD" })
+      .then(r => {
+        const ok = !!r && r.ok;
+        if(ok){ try{ sessionStorage.setItem(KEY, "1"); }catch(e){} }
+        return ok;
+      })
+      .catch(() => false);
+  }catch(e){
+    return Promise.resolve(false);
+  }
 }
