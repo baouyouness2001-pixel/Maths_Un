@@ -346,7 +346,7 @@ function buildMenu(){
       const list = document.querySelector(`.menu-chap[data-chap="${c.id}"] .menu-sec-list`);
       if(list && !list.querySelector(".menu-pdf")){
         list.insertAdjacentHTML("beforeend",
-          `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} تحميل ملخص الشابتر PDF</a>`);
+          `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} ${isFrench ? "Télécharger le résumé du chapitre (PDF)" : "تحميل ملخص الشابتر PDF"}</a>`);
         const a = list.querySelector(".menu-pdf:last-child");
         if(a) a.addEventListener("click", closeMenu);
       }
