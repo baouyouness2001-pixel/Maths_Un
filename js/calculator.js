@@ -317,7 +317,7 @@
           tex(resBox, html);
           const expr = `${$("#poly-a").value} [${op}] ${$("#poly-b").value}`;
           const plain = resBox.textContent || "نتيجة متعددة الحدود";
-          pushHist("poly", expr, plain, plain);
+          pushHist("poly", $("#poly-a").value, plain, plain);
         }catch(e){ showErr(e.message); }
       });
     });
@@ -339,6 +339,8 @@
         const box = $("#poly-result");
         box.hidden = false;
         tex(box, `<span class="calc-r-line"><span class="lbl">القيمة</span>\\(${polyLatex(A)}\\ \\text{عند}\\ x = ${MK.Frac.toLatex(x)} \\Rightarrow ${MK.Frac.toLatex(v)}\\)</span>`);
+        const plain = `${polyLatex(A)} at x=${MK.Frac.toLatex(x)} = ${MK.Frac.toLatex(v)}`;
+        pushHist("poly", $("#poly-a").value, plain, plain);
       }catch(e){ showErr(e.message); }
     });
 
