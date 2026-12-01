@@ -305,8 +305,7 @@ function buildMenu(){
         </a>
         <div class="menu-sep"></div>
         ${chaptersHTML}
-        <button class="menu-link" id="menu-change-name" type="button">${isFrench ? "Changer mon nom" : "تغيير اسمي"}</button>
-        <button class="menu-danger" id="menu-reset" type="button">${isFrench ? "Effacer toutes mes données" : "مسح جميع بياناتي"}</button>
+        <button class="menu-danger" id="menu-reset" type="button">${isFrench ? "Modifier mon nom / Effacer mes données" : "تغيير الاسم / مسح بياناتي"}</button>
         <p class="menu-note">${isFrench ? "Vos données (nom, progression, résultats et chapitres déverrouillés) sont enregistrées uniquement dans votre navigateur." : "بياناتك (الاسم، التقدم، النتائج، فتح الشوابتر) محفوظة في متصفحك فقط."}</p>
       </div>
     </aside>`;
@@ -332,10 +331,7 @@ function buildMenu(){
     });
   });
 
-  /* تغيير الاسم فقط مع الحفاظ على التقدم والنتائج */
-  $("#menu-change-name").addEventListener("click", changeMyName);
-
-  /* مسح جميع البيانات */
+  /* مسح البيانات */
   $("#menu-reset").addEventListener("click", resetMyData);
 
   /* كل رابط داخل القائمة يغلق القائمة */
@@ -374,17 +370,6 @@ function closeMenu(){
 }
 function toggleMenu(){
   ($("#menu-panel") && $("#menu-panel").classList.contains("show")) ? closeMenu() : openMenu();
-}
-
-/* ---------- تغيير الاسم دون حذف التقدم ---------- */
-function changeMyName(){
-  const isFrench = document.documentElement.lang === "fr";
-  const ok = confirm(isFrench
-    ? "Voulez-vous changer votre nom ? Votre progression et vos résultats seront conservés."
-    : "واش بغيتي تبدل الاسم؟ التقدم والنتائج ديالك غادي يبقاو محفوظين.");
-  if(!ok) return;
-  lsDel("yb-name");
-  location.href = "index.html";
 }
 
 /* ---------- مسح البيانات الشخصية ---------- */
