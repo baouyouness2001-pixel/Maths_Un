@@ -152,12 +152,12 @@
         <div class="card ph-card">
           <span class="ph-badge">رابط غير صحيح</span>
           <h2 class="hand">Ce chapitre n’existe pas</h2>
-          <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+          <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
         </div>`;
       return;
     }
 
-    document.title = "بطاقات " + chapter.titleFr + " — " + CONFIG.siteName;
+    document.title = "Flashcards — " + chapter.titleFr + " — " + CONFIG.siteName;
     ybSetHeaderTitle("Flashcards — Chapitre " + chapter.num, "Cartes de révision");
     $("#t-title").textContent = "Flashcards — Chapitre " + chapter.num;
     $("#t-title-ar").textContent = "Cartes de révision — Chapitre " + chapter.num;
@@ -166,7 +166,7 @@
     if((typeof LockSys !== "undefined") && LockSys.isLocked(chapId)){
       $("#fc-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">مقفول برمز</span>
+          <span class="ph-badge">Accès verrouillé</span>
           <h2 class="hand">Chapitre ${chapter.num} verrouillé</h2>
           <p>Déverrouillez d’abord le chapitre depuis la page d’accueil avec le code d’accès.</p>
           <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
@@ -183,7 +183,7 @@
     if(!src){
       $("#fc-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">قريبًا</span>
+          <span class="ph-badge">Bientôt disponible</span>
           <h2 class="hand">Les cartes de ce chapitre ne sont pas encore disponibles</h2>
           <p>Les cartes seront ajoutées lorsque le contenu du chapitre sera terminé.</p>
           <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
@@ -200,7 +200,7 @@
     s.onload = () => {
       const data = window.FC_CONTENT;
       if(!data || !data.cards || !data.cards.length){
-        $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">فارغ</span><h2>Le fichier de cartes est vide</h2></div>`;
+        $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">Vide</span><h2>Le fichier de cartes est vide</h2></div>`;
         return;
       }
       /* نحفظ الترتيب الأصلي في _fileIndex حتى تعمل الحفظيات بعد الخلط */
@@ -209,7 +209,7 @@
       render();
     };
     s.onerror = () => {
-      $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">خطأ</span><h2>Impossible de charger les cartes</h2></div>`;
+      $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">Erreur</span><h2>Impossible de charger les cartes</h2></div>`;
     };
     document.head.appendChild(s);
 
