@@ -257,7 +257,7 @@
         const items = rs.map((zz, k) => {
           const alg = MK.Cx.toLatex(zz, 6);
           return `\\(\\zeta_{${k + 1}} = ${alg}\\)`;
-        }).join("،&nbsp; ");
+        }).join(",&nbsp; ");
         const note = (r > 0)
           ? `<span class="calc-note">Formule : \\(\\zeta_k = \\sqrt[${n}]{${MK.fmt(r, 8)}}\\,e^{i\\left(${MK.fmt(th, 6)}/ ${n} + 2k\\pi/${n}\\right)}\\) — Annexe §4.1</span>`
           : `<span class="calc-note">Zéro possède une seule racine : lui-même.</span>`;
@@ -358,7 +358,7 @@
         const box = $("#poly-result");
         box.hidden = false;
         tex(box, `<span class="calc-r-line"><span class="lbl">Valeur</span>\\(${polyLatex(A)}\\ \\text{عند}\\ x = ${MK.Frac.toLatex(x)} \\Rightarrow ${MK.Frac.toLatex(v)}\\)</span>`);
-        const plain = `${polyLatex(A)} at x=${MK.Frac.toLatex(x)} = ${MK.Frac.toLatex(v)}`;
+        const plain = `${polyLatex(A)} pour x=${MK.Frac.toLatex(x)} = ${MK.Frac.toLatex(v)}`;
         pushHist("poly", $("#poly-a").value, plain, plain);
       }catch(e){ showErr(e.message); }
     });
