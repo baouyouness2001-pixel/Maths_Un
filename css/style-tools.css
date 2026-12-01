@@ -211,6 +211,8 @@
   animation:solIn .3s ease both;
 }
 .qcm-explain b{ color:var(--atten); }
+.qcm-explain-label{direction:rtl;text-align:right;font-weight:800;margin-bottom:6px;color:var(--ex);}
+.qcm-explain-ar{direction:rtl;text-align:right;}
 .qcm-next{ margin-top:16px; width:100%; }
 
 /* شاشة النتيجة */
