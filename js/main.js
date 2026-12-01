@@ -245,7 +245,7 @@ function buildMenu(){
 
     /* فقرات الشابتر: إن كان مقفولاً نعرض ملاحظة بدل روابط الفقرات */
     const secsHTML = locked
-      ? `<p class="menu-locked-note">${ICON_LOCK} Ce chapitre est verrouillé. Cliquez sur son titre pour demander le code d’accès.</p>`
+      ? `<p class="menu-locked-note">${ICON_LOCK} ${isFrench ? "Ce chapitre est verrouillé. Cliquez sur son titre pour demander le code d’accès." : "هذا الشابتر مقفول برمز — اضغط على عنوانه لطلب رمز الفتح."}</p>`
       : (
           c.sections.map(s => `
             <a href="section.html?chap=${c.id}&sec=${s.id}">
@@ -282,7 +282,7 @@ function buildMenu(){
           <b>${CONFIG.siteName}</b>
           
         </div>
-        <button class="icon-btn" id="menu-close" aria-label="Fermer le menu">
+        <button class="icon-btn" id="menu-close" aria-label="${isFrench ? "Fermer le menu" : "إغلاق القائمة"}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -305,8 +305,8 @@ function buildMenu(){
         </a>
         <div class="menu-sep"></div>
         ${chaptersHTML}
-        <button class="menu-danger" id="menu-reset" type="button">Modifier mon nom / Effacer mes données</button>
-        <p class="menu-note">Vos données (nom, progression, résultats et chapitres déverrouillés) sont enregistrées uniquement dans votre navigateur.</p>
+        <button class="menu-danger" id="menu-reset" type="button">${isFrench ? "Modifier mon nom / Effacer mes données" : "تغيير الاسم / مسح بياناتي"}</button>
+        <p class="menu-note">${isFrench ? "Vos données (nom, progression, résultats et chapitres déverrouillés) sont enregistrées uniquement dans votre navigateur." : "بياناتك (الاسم، التقدم، النتائج، فتح الشوابتر) محفوظة في متصفحك فقط."}</p>
       </div>
     </aside>`;
 
