@@ -118,7 +118,7 @@
 
         /* الشرح */
         const ex = $("#qcm-explain");
-        ex.innerHTML = (ok ? "<b>Bonne réponse !</b> " : "<b>Mauvaise réponse.</b> ") + `<div class="qcm-explain-label" dir="rtl">الشرح بالعربية :</div><div dir="rtl" class="qcm-explain-ar">${Q.why || ""}</div>`;
+        ex.innerHTML = (ok ? "<b>Bonne réponse !</b> " : "<b>Mauvaise réponse.</b> ") + `<div class="qcm-explain-label" dir="rtl">Explication en arabe :</div><div dir="rtl" class="qcm-explain-ar">${Q.why || ""}</div>`;
         ex.hidden = false;
         $("#qcm-next").hidden = false;
         $("#t-fill").style.width = ((cur + 1) / questions.length * 100) + "%";
