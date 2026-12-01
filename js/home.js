@@ -16,7 +16,9 @@
 
   /* ---------- ملء المعلومات الثابتة ---------- */
   function fillStatic(){
-    $("#gate-year").textContent = CONFIG.academicYear;
+    /* #gate-year قد لا يوجد بعد إزالة سطرَي العنوان الفرعي من شاشة الاسم */
+    const gy = $("#gate-year");
+    if(gy) gy.textContent = CONFIG.academicYear;
     $("#hero-year").textContent = CONFIG.academicYear;
   }
 
