@@ -150,7 +150,7 @@
     if(!chapter){
       $("#fc-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">رابط غير صحيح</span>
+          <span class="ph-badge">Lien invalide</span>
           <h2 class="hand">Ce chapitre n’existe pas</h2>
           <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
         </div>`;

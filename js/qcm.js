@@ -84,12 +84,12 @@
     const Q = questions[cur];
     stage.innerHTML = `
       <div class="qcm-card">
-        <div class="qcm-q">${Q.q}</div>
+        <div class="qcm-q" dir="auto">${Q.q}</div>
         <div class="qcm-choices">
           ${Q.choices.map((c, i) => `
             <button type="button" class="qcm-choice" data-i="${i}">
               <span class="q-letter">${LETTERS[i] || (i + 1)}</span>
-              <span class="q-choice-txt">${c}</span>
+              <span class="q-choice-txt" dir="auto">${c}</span>
             </button>`).join("")}
         </div>
         <div class="qcm-explain" id="qcm-explain" hidden></div>
@@ -144,7 +144,7 @@
     if(!chapter){
       $("#qcm-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">رابط غير صحيح</span>
+          <span class="ph-badge">Lien invalide</span>
           <h2 class="hand">Ce chapitre n’existe pas</h2>
           <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
         </div>`;
