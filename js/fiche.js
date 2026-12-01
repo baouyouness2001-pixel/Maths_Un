@@ -56,8 +56,8 @@
         <h1 class="hand">${data.titleFr}</h1>
         <div class="fh-ar">${data.titleAr}</div>
         <div class="fh-meta">
-          ${CONFIG.siteName} — ${CONFIG.module} — ${CONFIG.ownerFr} / ${CONFIG.ownerAr}<br>
-          ${CONFIG.schoolAr} — ${CONFIG.academicYear} — من دروس الأستاذ ${CONFIG.courseProf}
+          ${CONFIG.siteName} — ${CONFIG.module} — ${CONFIG.schoolAr}<br>
+          ${CONFIG.academicYear}
         </div>
       </div>
 
@@ -72,8 +72,7 @@
         </section>`).join("")}
 
       <div class="fiche-foot">
-        فشيت مراجعة أنشأها الطالب ${CONFIG.ownerFr} (${CONFIG.ownerAr}) انطلاقاً من درس الأستاذ ${CONFIG.courseProf}
-        وسلاسل TD — ${CONFIG.module} — ${CONFIG.academicYear}<br>
+        فشيت مراجعة — ${CONFIG.module} — ${CONFIG.academicYear}<br>
         تواصل: واتساب ${CONFIG.phoneDisplay} — ${CONFIG.email}
       </div>`;
 
