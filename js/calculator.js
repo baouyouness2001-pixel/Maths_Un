@@ -63,7 +63,7 @@
       histLst.innerHTML = h.map((it, i) => `
         <li>
           <span class="h-expr">${escapeHTML(it.e)}</span>
-          <span class="h-res">${it.r}</span>
+          <span class="h-res">${escapeHTML(it.r)}</span>
           <button class="h-reuse" data-h="${i}" title="إعادة استخدام">استعمل</button>
         </li>`).join("");
       $all("#calc-history-list .h-reuse").forEach(btn => {
@@ -75,7 +75,7 @@
           if (inp){ inp.value = it.e; inp.focus(); }
         });
       });
-      ybRenderMath(histLst);
+      /* History is escaped plain text: localStorage is user-editable and must not inject HTML. */
     }
     function escapeHTML(s){
       return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -315,6 +315,9 @@
           }
           resBox.hidden = false;
           tex(resBox, html);
+          const expr = `${$("#poly-a").value} [${op}] ${$("#poly-b").value}`;
+          const plain = resBox.textContent || "نتيجة متعددة الحدود";
+          pushHist("poly", expr, plain, plain);
         }catch(e){ showErr(e.message); }
       });
     });
