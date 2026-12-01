@@ -1,12 +1,12 @@
 /* ==========================================================================
-   calculator.js — صفحة «الأدوات»: حاسبة بـ4 أنماط فوق مكتبة MathKit المحلية
+   calculator.js — Page « Calculatrice » : quatre modes utilisant la bibliothèque locale MathKit
    (vendor/mathkit/mathkit.js — بدون CDN، تعمل offline)
      1) علمية   : ^ ! الجذور المثلثية log/ln القوسان + دقة كسرية عند الإمكان + deg/rad
      2) عقدية   : i أو j، الصورة الجبرية والأُسية، النموذج، الأرج، المرافق، الجذور n-ية
      3) متعددات حدود : تقييم، جمع/طرح/ضرب، قسمة إقليدية بالخطوات، PGCD بالخطوات،
                   الجذور مع التعّدد (دقيقة عند الإمكان + تقريبية مُعلنة)
      4) كسور    : كسور دقيقة (BigInt) — 0.1+0.2 = 3/10
-   الأخطاء كلها رسائل عربية واضحة من MathKit.ERR.
+   Les erreurs sont affichées en français à partir de MathKit.ERR.
    ========================================================================== */
 
 "use strict";
@@ -17,15 +17,15 @@
 
     if (typeof MathKit === "undefined"){
       const el = $("#calc-error");
-      if (el){ el.textContent = "تعذر تحميل مكتبة الحساب المحلية (vendor/mathkit/mathkit.js)"; el.hidden = false; }
+      if (el){ el.textContent = "Impossible de charger la bibliothèque de calcul locale (vendor/mathkit/mathkit.js)"; el.hidden = false; }
       return;
     }
     const MK = window.MathKit;
 
     const ybTitle = $("#t-title");
-    if (ybTitle) ybTitle.textContent = "الأدوات";
-    ybSetHeaderTitle("Outils — Calculatrice", "حاسبة الجبر: علمية · عقدية · متعددات حدود · كسور");
-    document.title = "الأدوات — الحاسبة — " + CONFIG.siteName;
+    if (ybTitle) ybTitle.textContent = "Calculatrice";
+    ybSetHeaderTitle("Outils — Calculatrice", "Calculatrice : scientifique · complexe · polynômes · fractions");
+    document.title = "Calculatrice — " + CONFIG.siteName;
 
     /* ---------- عناصر مشتركة ---------- */
     const errBox  = $("#calc-error");
@@ -36,7 +36,7 @@
     const angle = { sci: "rad", cx: "rad" };
 
     function showErr(msg){
-      errBox.textContent = msg || "خطأ غير متوقع";
+      errBox.textContent = msg || "Erreur inattendue";
       errBox.hidden = false;
     }
     function clearErr(){ errBox.hidden = true; }
@@ -64,7 +64,7 @@
         <li>
           <span class="h-expr">${escapeHTML(it.e)}</span>
           <span class="h-res">${escapeHTML(it.r)}</span>
-          <button class="h-reuse" data-h="${i}" title="إعادة استخدام">استعمل</button>
+          <button class="h-reuse" data-h="${i}" title="Réutiliser">Utiliser</button>
         </li>`).join("");
       $all("#calc-history-list .h-reuse").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -157,7 +157,7 @@
           if (kind === "ans"){
             const last = loadHist().find(it => it.m === mode && it.p);
             if (last){ input.value += last.p; input.focus(); }
-            else showToast("لا نتيجة سابقة بعد");
+            else showToast("Aucun résultat précédent");
             return;
           }
           const ins = kind === "fn" ? v : v;
@@ -316,7 +316,7 @@
           resBox.hidden = false;
           tex(resBox, html);
           const expr = `${$("#poly-a").value} [${op}] ${$("#poly-b").value}`;
-          const plain = resBox.textContent || "نتيجة متعددة الحدود";
+          const plain = resBox.textContent || "Résultat du polynôme";
           pushHist("poly", $("#poly-a").value, plain, plain);
         }catch(e){ showErr(e.message); }
       });
