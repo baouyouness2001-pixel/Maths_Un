@@ -118,6 +118,7 @@ const ICON_TOOLS= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
    يُبنى تلقائياً في كل الصفحات، ويظهر فقط على الشاشات الصغيرة (CSS).
    العناصر: الرئيسية — الدروس (يفتح القائمة) — الأدوات (الحاسبة) — عن الموقع */
 function buildBottomNav(){
+  const isFrench = document.documentElement.lang === "fr";
   const nav = document.getElementById("bottom-nav");
   if(!nav) return;
 
@@ -125,13 +126,13 @@ function buildBottomNav(){
   const onHome = (page === "index.html" || page === "");
 
   const items = [
-    { id:"home",  label:"الرئيسية", icon:ICON_HOME2, active:onHome,
+    { id:"home",  label:(document.documentElement.lang === "fr" ? "Accueil" : "الرئيسية"), icon:ICON_HOME2, active:onHome,
       href:"index.html" },
-    { id:"lessons",label:"الدروس",   icon:ICON_MENU,  active:false,
+    { id:"lessons",label:(document.documentElement.lang === "fr" ? "Cours" : "الدروس"),   icon:ICON_MENU,  active:false,
       href:null },   /* فتح القائمة الجانبية */
-    { id:"tools",  label:"الأدوات",  icon:ICON_TOOLS, active:(page === "tools.html"),
+    { id:"tools",  label:(document.documentElement.lang === "fr" ? "Outils" : "الأدوات"),  icon:ICON_TOOLS, active:(page === "tools.html"),
       href:"tools.html" },   /* صفحة الحاسبة: علمية، عقدية، متعددات حدود، كسور */
-    { id:"about",  label:"عن الموقع", icon:ICON_INFO,  active:(page === "about.html"),
+    { id:"about",  label:(document.documentElement.lang === "fr" ? "À propos" : "عن الموقع"), icon:ICON_INFO,  active:(page === "about.html"),
       href:"about.html" },
   ];
 
@@ -235,6 +236,7 @@ function buildFab(){
 
 /* ---------- القائمة الجانبية (Menu drawer) — تحترم أقفال الشوابتر ---------- */
 function buildMenu(){
+  const isFrench = document.documentElement.lang === "fr";
   const root = $("#menu-root");
   if(!root) return;
 
@@ -243,7 +245,7 @@ function buildMenu(){
 
     /* فقرات الشابتر: إن كان مقفولاً نعرض ملاحظة بدل روابط الفقرات */
     const secsHTML = locked
-      ? `<p class="menu-locked-note">${ICON_LOCK} هذا الشابتر مقفول برمز — اضغط على عنوانه لطلب رمز الفتح.</p>`
+      ? `<p class="menu-locked-note">${ICON_LOCK} Ce chapitre est verrouillé. Cliquez sur son titre pour demander le code d’accès.</p>`
       : (
           c.sections.map(s => `
             <a href="section.html?chap=${c.id}&sec=${s.id}">
@@ -251,7 +253,7 @@ function buildMenu(){
               <span class="ar">${s.ar}</span>
             </a>`).join("") +
           (c.pdfReady
-            ? `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} تحميل ملخص الشابتر PDF</a>`
+            ? `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} ${isFrench ? "Télécharger le résumé du chapitre (PDF)" : "تحميل ملخص الشابتر PDF"}</a>`
             : "")
         );
 
@@ -280,31 +282,31 @@ function buildMenu(){
           <b>${CONFIG.siteName}</b>
           
         </div>
-        <button class="icon-btn" id="menu-close" aria-label="إغلاق القائمة">
+        <button class="icon-btn" id="menu-close" aria-label="Fermer le menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="menu-body">
         <a class="menu-link" href="index.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-          الرئيسية
+          ${document.documentElement.lang === "fr" ? "Accueil" : "الرئيسية"}
         </a>
         <a class="menu-link" href="tools.html">
           ${ICON_TOOLS}
-          الأدوات والحاسبة
+          ${document.documentElement.lang === "fr" ? "Outils et calculatrice" : "الأدوات والحاسبة"}
         </a>
         <a class="menu-link" href="about.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          عن الموقع
+          ${document.documentElement.lang === "fr" ? "À propos" : "عن الموقع"}
         </a>
         <a class="menu-link" href="contact.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-          تواصل معي
+          ${document.documentElement.lang === "fr" ? "Contact" : "تواصل معي"}
         </a>
         <div class="menu-sep"></div>
         ${chaptersHTML}
-        <button class="menu-danger" id="menu-reset" type="button">تغيير الاسم / مسح بياناتي</button>
-        <p class="menu-note">بياناتك (الاسم، التقدم، النتائج، فتح الشوابتر) محفوظة في متصفحك فقط.</p>
+        <button class="menu-danger" id="menu-reset" type="button">Modifier mon nom / Effacer mes données</button>
+        <p class="menu-note">Vos données (nom, progression, résultats et chapitres déverrouillés) sont enregistrées uniquement dans votre navigateur.</p>
       </div>
     </aside>`;
 
@@ -335,7 +337,7 @@ function buildMenu(){
   /* كل رابط داخل القائمة يغلق القائمة */
   $all("#menu-panel a").forEach(a => a.addEventListener("click", closeMenu));
 
-  /* Task 2: إظهار «تحميل ملخص الشابتر PDF» في القائمة الجانبية تلقائياً
+  /* Task 2: إظهار «${isFrench ? "Télécharger le résumé du chapitre (PDF)" : "تحميل ملخص الشابتر PDF"}» في القائمة الجانبية تلقائياً
      بمجرد رفع الملف إلى assets/pdf (فحص pdfOnServer في js/data.js).
      الشابتر المقفول لا يُفحص — لا طلب شبكة ولا تسريب للمسار. */
   CHAPTERS.filter(c => !c.pdfReady && c.pdf).forEach(c => {
