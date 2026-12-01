@@ -36,7 +36,7 @@ const CHAPTERS = [
     titleFr: "Logique — Ensembles — Applications",
     titleAr: "المنطق، المجموعات والتطبيقات",
     pdf: "assets/pdf/Resume_Chap1_Youness_Baou.pdf",
-    pdfReady: false,               /* ← عندما ترفع ملف PDF حقيقي: غيّرها إلى true */
+    pdfReady: true,                /* PDF Chapitre 1 vérifié et publié dans assets/pdf */
     resume: "fiche.html?chap=chap1", /* ملخص داخل الموقع (فشيت مراجعة قابلة للطباعة PDF) */
     tools: { td: true, flashcards: true, qcm: true, fiche: true },
     sections: [
