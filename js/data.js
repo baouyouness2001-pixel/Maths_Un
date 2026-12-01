@@ -80,7 +80,7 @@ const CHAPTERS = [
     titleFr: "Espaces vectoriels",
     titleAr: "الفضاءات الاتجاهية",
     teacher: "",
-    pdf: "assets/pdf/Resume_Chap3_Youness_Baou.pdf",
+    pdf: "",                    /* لا يوجد PDF منشور لهذا الشابتر المقفول */
     pdfReady: false,
     resume: "",
     tools: { td: false, flashcards: false, qcm: false, fiche: false },
@@ -99,7 +99,7 @@ const CHAPTERS = [
     titleFr: "Matrices et systèmes linéaires",
     titleAr: "المصفوفات والأنظمة الخطية",
     teacher: "",
-    pdf: "assets/pdf/Resume_Chap4_Youness_Baou.pdf",
+    pdf: "",                    /* لا يوجد PDF منشور لهذا الشابتر المقفول */
     pdfReady: false,
     resume: "",
     tools: { td: false, flashcards: false, qcm: false, fiche: false },
