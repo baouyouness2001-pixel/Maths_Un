@@ -205,7 +205,7 @@ function buildFooter(){
           <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
           <div class="f-brand-t">
             <b>${CONFIG.siteName}</b>
-            <span>${CONFIG.module} — ${CONFIG.schoolAr} — ${CONFIG.academicYear}</span>
+            
           </div>
         </div>
         <div class="f-contact">
@@ -278,7 +278,7 @@ function buildMenu(){
         <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
         <div class="menu-head-titles">
           <b>${CONFIG.siteName}</b>
-          <span>${CONFIG.module} — ${CONFIG.academicYear}</span>
+          
         </div>
         <button class="icon-btn" id="menu-close" aria-label="إغلاق القائمة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -288,6 +288,10 @@ function buildMenu(){
         <a class="menu-link" href="index.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
           الرئيسية
+        </a>
+        <a class="menu-link" href="tools.html">
+          ${ICON_TOOLS}
+          الأدوات والحاسبة
         </a>
         <a class="menu-link" href="about.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
