@@ -316,6 +316,7 @@ body::-webkit-scrollbar-track{ background:transparent; }
   transition:background .15s ease;
 }
 .menu-link:hover{ background:var(--primary-soft); }
+.menu-link[type="button"]{ width:100%; border:0; background:transparent; color:inherit; text-align:inherit; font:inherit; cursor:pointer; }
 .menu-link svg{ width:19px; height:19px; flex:none; opacity:.75; }
 .menu-sep{ height:1px; background:var(--border); margin:12px 4px; }
 .menu-chap{ border:1px solid var(--border); border-radius:16px; margin-top:12px; overflow:hidden; background:var(--bg-soft); }
