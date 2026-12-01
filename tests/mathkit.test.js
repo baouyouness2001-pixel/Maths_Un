@@ -141,7 +141,7 @@ T("P15","poly","remainder of 3x^3+5x^2-2x+1 on x-1","7", () => {
 T("P16","poly","parse x^3 - 1","coeffs ok", () => polyStr(MK.Poly.parse("x^3 - 1")) === "-1, 0, 0, 1");
 TE("E09","poly","2y+1","استعمل الحرف x فقط كمتغير", () => MK.Poly.parse("2y+1"));
 TE("E10","poly","divmod by 0","لا يمكن القسمة على كثيرة الحدود المعدومة", () => MK.Poly.divmod(MK.Poly.parse("x"), MK.Poly.parse("0")));
-TE("E11","poly","(x^2+1)/(x-1) in expression","لا يمكن القسمة على كثيرة الحدود المعدومة", () => MK.Poly.parse("(x^2+1)/(x-1)"));
+TE("E11","poly","(x^2+1)/(x-1) in expression","ناتج القسمة ليس كثيرة حدود — القسمة غير تامة", () => MK.Poly.parse("(x^2+1)/(x-1)"));
 TE("E12","poly","(x+1","أغلق القوس", () => MK.Poly.parse("(x+1"));
 
 /* ================= 4) FRACTIONS (exact) ================= */

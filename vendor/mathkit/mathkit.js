@@ -30,6 +30,7 @@
     FRAC_POW:       "في الوضع الدقيق يجب أن يكون الأس عدداً صحيحاً",
     POLY_POW:       "أس كثيرة الحدود يجب أن يكون عدداً صحيحاً غير سالب",
     POLY_DIV0:      "لا يمكن القسمة على كثيرة الحدود المعدومة",
+    POLY_NON_EXACT_DIV: "ناتج القسمة ليس كثيرة حدود — القسمة غير تامة",
     COMPLEX_POW:    "الأُس العقدي مدعوم للأعداد الصحيحة فقط",
     BAD_NUMBER:     "عدد غير صحيح",
     FUNC_UNKNOWN:   "دالة غير معروفة",
@@ -689,7 +690,7 @@
         if (n.op === "*") return Poly.mul(a, b);
         if (n.op === "/") {
           var dm = Poly.divmod(a, b);
-          if (!Poly.isZero(dm.r)) fail("POLY_DIV0"); /* القسمة في التعبيرات دقيقة فقط */
+          if (!Poly.isZero(dm.r)) fail("POLY_NON_EXACT_DIV"); /* الناتج ليس كثيرة حدود */
           return dm.q;
         }
         if (n.op === "^") {
