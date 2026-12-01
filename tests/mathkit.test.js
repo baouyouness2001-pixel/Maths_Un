@@ -130,6 +130,19 @@ T("P13","poly","roots(x^2-2)","±1.41421356 approx",() => {
   return R.exact.length === 0 && R.approx.length === 2 &&
          near(R.approx[0].re, 1.4142135623730951, 1e-6) && R.approx.every(a => a.im === 0);
 });
+T("P17","poly","roots(x^3+x+1)","3 finite approximate roots with small residual",() => {
+  const P = MK.Poly.parse("x^3+x+1");
+  const R = MK.Poly.roots(P);
+  if (R.exact.length !== 0 || R.approx.length !== 3) return false;
+  return R.approx.every(z => {
+    if (!Number.isFinite(z.re) || !Number.isFinite(z.im)) return false;
+    const value = MK.Cx.add(
+      MK.Cx.add(MK.Cx.mul(MK.Cx.mul(z,z),z), z),
+      MK.Cx.make(1,0)
+    );
+    return MK.Cx.abs(value) < 1e-7;
+  });
+});
 T("P14","poly","eval x^2+1 at 2/3","13/9",  () => {
   const x = MK.Frac.div(MK.Frac.from("2"), MK.Frac.from("3"));
   return fracStr(MK.Poly.eval(MK.Poly.parse("x^2+1"), x)) === "13/9";
