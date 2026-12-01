@@ -551,27 +551,57 @@
     }
     return null;
   };
+  /* Durand–Kerner simultané : chaque racine est corrigée avec le produit
+     de ses différences par TOUTES les autres approximations. */
   Poly.durandKerner = function (p) {
     var deg = Poly.degree(p);
     var c = p.map(Frac.toNumber);
     var ln = c[deg];
     c = c.map(function (x) { return x / ln; });
+
+    /* Rayon de Cauchy : toutes les racines sont dans ce disque. */
+    var radius = 1;
+    for (var ci = 0; ci < deg; ci++) radius = Math.max(radius, 1 + Math.abs(c[ci]));
     var rootsArr = [];
-    var z0 = Cx.make(0.4, 0.9);
+    var phase = Math.atan2(0.9, 0.4);
     for (var k = 0; k < deg; k++) {
-      var zk = z0;
-      for (var it = 0; it < 600; it++) {
+      var theta = phase + 2 * Math.PI * (k + 0.25) / deg;
+      rootsArr.push(Cx.make(radius * Math.cos(theta), radius * Math.sin(theta)));
+    }
+
+    for (var it = 0; it < 1200; it++) {
+      var next = [];
+      var maxStep = 0;
+      for (var k2 = 0; k2 < deg; k2++) {
+        var zk = rootsArr[k2];
         var pv = Cx.make(0, 0);
         for (var i = deg; i >= 0; i--) pv = Cx.add(Cx.mul(pv, zk), Cx.make(c[i], 0));
         var prod = Cx.make(1, 0);
-        for (var j2 = 0; j2 < k; j2++) prod = Cx.mul(prod, Cx.sub(zk, rootsArr[j2]));
-        if (Cx.abs(prod) < 1e-14) break;
+        for (var j = 0; j < deg; j++) {
+          if (j !== k2) prod = Cx.mul(prod, Cx.sub(zk, rootsArr[j]));
+        }
+        if (Cx.abs(prod) < 1e-24) {
+          /* تفادي القسمة غير المستقرة إذا تقاربت نقطتان عددياً. */
+          next.push(zk);
+          continue;
+        }
         var step = Cx.div(pv, prod);
-        zk = Cx.sub(zk, step);
-        if (Cx.abs(step) < 1e-14) break;
+        var stepAbs = Cx.abs(step);
+        if (!isFinite(stepAbs)) {
+          next.push(zk);
+          continue;
+        }
+        if (stepAbs > radius * 4) {
+          step = Cx.mul(step, Cx.make(radius * 4 / stepAbs, 0));
+          stepAbs = radius * 4;
+        }
+        next.push(Cx.sub(zk, step));
+        if (stepAbs > maxStep) maxStep = stepAbs;
       }
-      rootsArr.push(zk);
+      rootsArr = next;
+      if (maxStep < 1e-12) break;
     }
+
     return rootsArr.map(function (z) {
       var re = Math.abs(z.re) < 1e-10 ? 0 : z.re;
       var im = Math.abs(z.im) < 1e-10 ? 0 : z.im;
