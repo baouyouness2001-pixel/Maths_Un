@@ -352,7 +352,7 @@
       return;
     }
 
-    document.title = "Chapitre " + chapter.num + " — " + section.fr + " — " + CONFIG.ownerFr;
+    document.title = "Chapitre " + chapter.num + " — " + section.fr + " — " + CONFIG.siteName;
     ybSetHeaderTitle(section.fr, section.ar);
 
     /* ---------- فتح/إغلاق الحلول ----------

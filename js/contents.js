@@ -28,7 +28,8 @@ const SECTION_FILES = {
   "chap1/fiche":      "js/content/chap1-fiche.js",
 
   /* ---------- الشابتر 2 : Polynômes et fractions rationnelles ---------- */
-  // "chap2/polynomes":      "js/content/chap2-polynomes.js",      ← بعد الشابتر 1
+  "chap2/qcm":        "js/content/chap2-qcm.js",        // QCM (22 سؤالاً)
+  "chap2/flashcards": "js/content/chap2-flashcards.js", // بطاقات مراجعة (29 بطاقة)
 
   /* ---------- الشابتر 3 : Espaces vectoriels ---------- */
 

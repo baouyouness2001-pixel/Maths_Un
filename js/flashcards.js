@@ -8,6 +8,7 @@
      - خلط البطاقات، تنقل سابق/تالي، تقدّم بالشريط
      - «عرفتها ✓» و «راجعها لاحقاً» يُحفظان في localStorage (yb-fc:chapX)
      - في نهاية المجموعة: ملخص ما عرفته وما يحتاج مراجعة
+     - اتجاه كل سطر يُحدَّد تلقائياً (فرنسي LTR / عربي RTL) — ش1 عربي و ش2 فرنسي
    ========================================================================== */
 
 "use strict";
@@ -26,18 +27,39 @@
   let cards = [];
   let cur = 0;
 
+  /* ---------- 1-ب) اكتشاف الاتجاه تلقائياً ----------
+     الشابتر 1 بطاقاته عربية (RTL) والشابتر 2 فرنسية (LTR):
+     ننظر إلى أول حرف له معنى في النص ونحدد الاتجاه، سطراً بسطر في الوجه الخلفي،
+     حتى لا تُقلَب الجمل الفرنسية داخل فقرة RTL ولا العكس. */
+  function autoDir(s){
+    const str = String(s || "");
+    for(const ch of str){
+      if(/[\u0600-\u06FF]/.test(ch)) return "rtl";
+      if(/[a-zA-Z]/.test(ch)) return "ltr";
+    }
+    return "rtl";
+  }
+
+  /* الوجه الخلفي: نعرض كل سطر باتجاهه الصحيح (تعريف فرنسي + شرح عربي...) */
+  function backHTML(a){
+    return String(a || "").split("\n")
+      .filter(line => line.trim() !== "")
+      .map(line => `<div class="fc-line" dir="${autoDir(line)}">${line}</div>`)
+      .join("");
+  }
+
   /* ---------- 2) بناء بطاقة واحدة (وجهان) ---------- */
   function cardHTML(card, idx){
     return `
       <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="بطاقة ${idx + 1}: اضغط لقلبها">
         <div class="fc-face fc-front">
-          <span class="fc-tag">${card.tag || ""}</span>
-          <div class="fc-q">${card.q}</div>
+          <span class="fc-tag" dir="${autoDir(card.tag)}">${card.tag || ""}</span>
+          <div class="fc-q" dir="${autoDir(card.q)}">${card.q}</div>
           <div class="fc-hint">${ICON_TURN} اضغط على البطاقة لقلبها وعرض الإجابة</div>
         </div>
         <div class="fc-face fc-back">
           <span class="fc-tag" style="color:var(--ex); background:var(--ex-bg); border-color:color-mix(in srgb, var(--ex) 30%, transparent);">الإجابة</span>
-          <div class="fc-a">${card.a}</div>
+          <div class="fc-a">${backHTML(card.a)}</div>
         </div>
         <span class="fc-corner">${idx + 1} / ${cards.length}</span>
       </div>`;

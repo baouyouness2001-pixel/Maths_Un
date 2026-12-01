@@ -1,0 +1,95 @@
+const { test, expect } = require("@playwright/test");
+
+const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:4173";
+
+test.describe("Uness UI smoke checks", () => {
+  test("first-visit gate, home cards, PDF links, menu and theme", async ({ page }) => {
+    await page.setViewportSize({ width: 1365, height: 900 });
+    await page.goto(`${BASE_URL}/`);
+    await expect(page.locator("#gate")).toBeVisible();
+    await page.locator("#name-input").fill("UI Tester");
+    await page.locator("#start-btn").click();
+    await expect(page.locator("#home")).toBeVisible({ timeout: 10000 });
+    await expect(page.locator("#welcome")).toBeHidden();
+    await expect(page.locator('.chap-card[data-chap="chap1"] a[download]')).toHaveAttribute("href", /Resume_Chap1_Youness_Baou\.pdf/);
+    await expect(page.locator('.chap-card[data-chap="chap2"] a[download]')).toHaveAttribute("href", /Resume_Chap2_Youness_Baou\.pdf/);
+    await expect(page.locator('.chap-card[data-chap="chap3"] a[href*="chap3"]')).toHaveCount(0);
+    await expect(page.locator('.chap-card[data-chap="chap4"] a[href*="chap4"]')).toHaveCount(0);
+    await expect(page.locator(".ad-card")).toBeVisible();
+    await page.locator("[data-ad-video-ph]").click();
+    await expect(page.locator("[data-ad-video] iframe")).toHaveAttribute("src", /instagram\.com/);
+    await page.locator("#menu-btn").click();
+    await expect(page.locator("#menu-panel")).toHaveClass(/show/);
+    await page.locator("#menu-close").click();
+    await page.locator("#theme-btn").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("#home")).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("yb-name"))).toBeTruthy();
+  });
+
+  test("Chapter 2 QCM answers and advances", async ({ page }) => {
+    await page.goto(`${BASE_URL}/qcm.html?chap=chap2`);
+    await expect(page.locator(".qcm-choice").first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator("#q-counter")).toContainText("1 / 22");
+    await page.locator(".qcm-choice").first().click();
+    await expect(page.locator("#qcm-explain")).toBeVisible();
+    await expect(page.locator("#qcm-next")).toBeVisible();
+    await page.locator("#qcm-next").click();
+    await expect(page.locator("#q-counter")).toContainText("2 / 22");
+  });
+
+  test("Chapter 2 flashcards flip and navigate", async ({ page }) => {
+    await page.goto(`${BASE_URL}/flashcards.html?chap=chap2`);
+    const card = page.locator("#fc-card");
+    await expect(card).toBeVisible({ timeout: 10000 });
+    await expect(card.locator(".fc-q")).toBeVisible();
+    await page.locator("#fc-flip").click();
+    await expect(card).toHaveClass(/flipped/);
+    await expect(card.locator(".fc-a")).toBeVisible();
+    await page.locator("#fc-next").click();
+    await expect(card.locator(".fc-corner")).toContainText("2 / 29");
+  });
+
+  test("calculator evaluates scientific, complex, polynomial and fraction inputs", async ({ page }) => {
+    await page.goto(`${BASE_URL}/tools.html`);
+    await page.locator("#sci-input").fill("2+3");
+    await page.locator("#sci-eq").click();
+    await expect(page.locator("#sci-result")).toBeVisible();
+    await expect(page.locator("#sci-result")).toContainText("5");
+
+    await page.locator('.calc-mode[data-mode="cx"]').click();
+    await page.locator("#cx-input").fill("(1+2i)*(3-i)");
+    await page.locator("#cx-eq").click();
+    await expect(page.locator("#cx-result")).toBeVisible();
+    await expect(page.locator("#cx-result")).toContainText("5");
+
+    await page.locator('.calc-mode[data-mode="poly"]').click();
+    await page.locator("#poly-a").fill("x^2+1");
+    await page.locator("#poly-b").fill("x+1");
+    await page.locator('[data-poly-op="add"]').click();
+    await expect(page.locator("#poly-result")).toBeVisible();
+    await expect(page.locator("#poly-result")).toContainText("X");
+
+    await page.locator('.calc-mode[data-mode="frac"]').click();
+    await page.locator("#frac-input").fill("1/2+1/3");
+    await page.locator("#frac-eq").click();
+    await expect(page.locator("#frac-result")).toBeVisible();
+    await expect(page.locator("#frac-result")).toContainText("5");
+  });
+
+  test("mobile layout has no horizontal overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE_URL}/`);
+    await page.locator("#name-input").fill("Mobile Tester");
+    await page.locator("#start-btn").click();
+    await expect(page.locator("#home")).toBeVisible({ timeout: 10000 });
+    const metrics = await page.evaluate(() => ({
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth
+    }));
+    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.width + 1);
+    await expect(page.locator(".chapters-grid")).toBeVisible();
+  });
+});
