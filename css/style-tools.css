@@ -4,7 +4,7 @@
      - صفحة البطاقات (flashcards.html): بطاقة تنقلب بالنقر
      - صفحة الاختبار (qcm.html): سؤال + اختيارات + تصحيح فوري
      - صفحة الفشيت (fiche.html): ملخص مراجعة قابل للطباعة PDF
-   يُحمَّل بعد style.css / style-step1.css في الصفحات المعنية.
+   يُحمّل بعد style.css / style-step1.css في الصفحات المعنية.
    ========================================================================== */
 
 /* ---------- 1) صف الأدوات داخل بطاقة الشابتر ---------- */
@@ -114,12 +114,18 @@
 .fc-front .fc-q{
   font-size:1.25rem; font-weight:800; line-height:1.8; color:var(--text);
 }
+/* اتجاه كل بطاقة/سطر يُحدَّد تلقائياً في flashcards.js (فرنسية LTR / عربية RTL) */
+.fc-front .fc-q[dir="ltr"]{ text-align:left; align-self:stretch; }
+.fc-front .fc-q[dir="rtl"]{ text-align:center; }
+.fc-back .fc-line[dir="ltr"]{ direction:ltr; text-align:left; }
+.fc-back .fc-line[dir="rtl"]{ direction:rtl; text-align:right; }
+.fc-back .fc-line + .fc-line{ margin-top:8px; }
 .fc-front .fc-hint{
   margin-top:16px; font-size:.75rem; color:var(--muted);
   display:flex; align-items:center; gap:6px;
 }
 .fc-front .fc-hint svg{ width:14px; height:14px; }
-.fc-back .fc-a{ font-size:1rem; line-height:1.95; color:var(--text); }
+.fc-back .fc-a{ font-size:1rem; line-height:1.95; color:var(--text); white-space:pre-line; }
 .fc-back .katex{ font-size:1.02em; }
 .fc-corner{
   position:absolute; top:12px; inset-inline-start:12px;
