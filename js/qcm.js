@@ -118,7 +118,7 @@
 
         /* الشرح */
         const ex = $("#qcm-explain");
-        ex.innerHTML = (ok ? "<b>Bonne réponse !</b> " : "<b>Mauvaise réponse.</b> ") + (Q.why || "");
+        ex.innerHTML = (ok ? "<b>Bonne réponse !</b> " : "<b>Mauvaise réponse.</b> ") + `<div class="qcm-explain-label" dir="rtl">الشرح بالعربية :</div><div dir="rtl" class="qcm-explain-ar">${Q.why || ""}</div>`;
         ex.hidden = false;
         $("#qcm-next").hidden = false;
         $("#t-fill").style.width = ((cur + 1) / questions.length * 100) + "%";
@@ -154,13 +154,13 @@
     document.title = "QCM — " + chapter.titleFr + " — " + CONFIG.siteName;
     ybSetHeaderTitle("QCM — Chapitre " + chapter.num, "Test à choix multiples");
     $("#t-title").textContent = "QCM — Chapitre " + chapter.num;
-    $("#t-title-ar").textContent = "QCM — Chapitre " + chapter.num;
+    $("#t-title-ar").textContent = "Test à choix multiples";
 
     /* الشابتر المقفول */
     if((typeof LockSys !== "undefined") && LockSys.isLocked(chapId)){
       $("#qcm-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">مقفول برمز</span>
+          <span class="ph-badge">Accès verrouillé</span>
           <h2 class="hand">Chapitre ${chapter.num} verrouillé</h2>
           <p>Déverrouillez d’abord le chapitre depuis la page d’accueil avec le code d’accès.</p>
           <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
@@ -174,7 +174,7 @@
     if(!src){
       $("#qcm-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">قريبًا</span>
+          <span class="ph-badge">Bientôt disponible</span>
           <h2 class="hand">Le QCM de ce chapitre n’est pas encore disponible</h2>
           <p>Le QCM sera ajouté lorsque le contenu du chapitre sera terminé.</p>
           <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
@@ -188,7 +188,7 @@
     s.onload = () => {
       const data = window.QCM_CONTENT;
       if(!data || !data.questions || !data.questions.length){
-        $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">فارغ</span><h2>Le fichier de questions est vide</h2></div>`;
+        $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">Vide</span><h2>Le fichier de questions est vide</h2></div>`;
         return;
       }
       questions = data.questions.slice();
@@ -197,7 +197,7 @@
       if(best !== null) showToast("Votre meilleur score précédent : " + best + "% — À vous de battre ce record !");
     };
     s.onerror = () => {
-      $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">خطأ</span><h2>Impossible de charger les questions</h2></div>`;
+      $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">Erreur</span><h2>Impossible de charger les questions</h2></div>`;
     };
     document.head.appendChild(s);
 
