@@ -1,5 +1,9 @@
 # Calculator tests — MathKit engine (vendor/mathkit/mathkit.js)
 
+## Automated verification
+
+GitHub Actions workflow `.github/workflows/mathkit-tests.yml` now runs on every push to `ad-and-chap2` and on relevant pull-request changes targeting `main`. It checks JavaScript syntax and runs `node tests/mathkit.test.js`. The latest run for the current branch head is being checked before final review.
+
 Run locally with Node (no dependencies):
 
 ```bash
@@ -72,7 +76,7 @@ used in the Chapitre 2 QCM (QF1–QF14).
 | 55 | P16 | `parse x^3 - 1` | coeffs ok | ok | ✅ PASS |
 | 56 | E09 | `2y+1` | error: استعمل الحرف x فقط كمتغير | استعمل الحرف x فقط كمتغير | ✅ PASS |
 | 57 | E10 | `divmod by 0` | error: لا يمكن القسمة على كثيرة الحدود المعدومة | لا يمكن القسمة على كثيرة الحدود المعدومة | ✅ PASS |
-| 58 | E11 | `(x^2+1)/(x-1) in expression` | error: لا يمكن القسمة على كثيرة الحدود المعدومة | لا يمكن القسمة على كثيرة الحدود المعدومة | ✅ PASS |
+| 58 | E11 | `(x^2+1)/(x-1) in expression` | error: ناتج القسمة ليس كثيرة حدود — القسمة غير تامة | ناتج القسمة ليس كثيرة حدود — القسمة غير تامة | ✅ PASS |
 | 59 | E12 | `(x+1` | error: أغلق القوس | أغلق القوس | ✅ PASS |
 | 60 | F01 | `1/3 + 1/6` | 1/2 | ok | ✅ PASS |
 | 61 | F02 | `0.1 + 0.2` | 3/10 | ok | ✅ PASS |
