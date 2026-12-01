@@ -376,6 +376,17 @@ function toggleMenu(){
   ($("#menu-panel") && $("#menu-panel").classList.contains("show")) ? closeMenu() : openMenu();
 }
 
+/* ---------- تغيير الاسم دون حذف التقدم ---------- */
+function changeMyName(){
+  const isFrench = document.documentElement.lang === "fr";
+  const ok = confirm(isFrench
+    ? "Voulez-vous changer votre nom ? Votre progression et vos résultats seront conservés."
+    : "واش بغيتي تبدل الاسم؟ التقدم والنتائج ديالك غادي يبقاو محفوظين.");
+  if(!ok) return;
+  lsDel("yb-name");
+  location.href = "index.html";
+}
+
 /* ---------- مسح البيانات الشخصية ---------- */
 function resetMyData(){
   const ok = confirm("سيتم مسح اسمك وتقدمك ونتائجك وملاحظاتك وأي فتح للشوابتر المقفولة من هذا المتصفح.\nالوضع الداكن يبقى كما هو.\nمتابعة؟");
