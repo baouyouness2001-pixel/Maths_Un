@@ -114,9 +114,9 @@ const ICON_HOME2= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
 const ICON_TOOLS= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>';
 
-/* ---------- شريط التنقل السفلي للهاتف (الخطوة 3) ----------
+/* ---------- شريط التنقل السفلي للهاتف ----------
    يُبنى تلقائياً في كل الصفحات، ويظهر فقط على الشاشات الصغيرة (CSS).
-   العناصر: الرئيسية — الدروس (يفتح القائمة) — الأدوات — عن الموقع */
+   العناصر: الرئيسية — الدروس (يفتح القائمة) — الأدوات (الحاسبة) — عن الموقع */
 function buildBottomNav(){
   const nav = document.getElementById("bottom-nav");
   if(!nav) return;
@@ -129,8 +129,8 @@ function buildBottomNav(){
       href:"index.html" },
     { id:"lessons",label:"الدروس",   icon:ICON_MENU,  active:false,
       href:null },   /* فتح القائمة الجانبية */
-    { id:"tools",  label:"الأدوات",  icon:ICON_TOOLS, active:false,
-      href: onHome ? "#chapters-grid" : "index.html#chapters-grid" },
+    { id:"tools",  label:"الأدوات",  icon:ICON_TOOLS, active:(page === "tools.html"),
+      href:"tools.html" },   /* صفحة الحاسبة: علمية، عقدية، متعددات حدود، كسور */
     { id:"about",  label:"عن الموقع", icon:ICON_INFO,  active:(page === "about.html"),
       href:"about.html" },
   ];
@@ -161,7 +161,7 @@ function buildBottomNav(){
   }
 }
 
-/* ---------- الهيدر (اسم الموقع Uness + اسم صاحب الموقع) ---------- */
+/* ---------- الهيدر (اسم الموقع Uness فقط — بدون أي أسماء شخصية) ---------- */
 function buildHeader(){
   const h = $("#site-header");
   if(!h) return;
@@ -172,7 +172,6 @@ function buildHeader(){
              onerror="this.onerror=null;this.src='assets/logo.jpg';">
         <span class="h-name">
           <b>${CONFIG.siteName}</b>
-          <span>${CONFIG.ownerFr} / ${CONFIG.ownerAr}</span>
         </span>
       </a>
       <div class="h-center" id="h-title"></div>
@@ -194,7 +193,8 @@ function ybSetHeaderTitle(fr, ar){
     ${ar ? `<div class="h-sec-ar">${ar}</div>` : ""}`;
 }
 
-/* ---------- الفوتر ---------- */
+/* ---------- الفوتر ----------
+   اسم المالك يظهر مرة واحدة فقط هنا، في الجملة الثابتة CONFIG.footerCredit */
 function buildFooter(){
   const f = $("#site-footer");
   if(!f) return;
@@ -204,7 +204,7 @@ function buildFooter(){
         <div class="f-brand">
           <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
           <div class="f-brand-t">
-            <b>${CONFIG.siteName} — ${CONFIG.ownerFr} / ${CONFIG.ownerAr}</b>
+            <b>${CONFIG.siteName}</b>
             <span>${CONFIG.module} — ${CONFIG.schoolAr} — ${CONFIG.academicYear}</span>
           </div>
         </div>
@@ -216,8 +216,8 @@ function buildFooter(){
           <a href="contact.html" title="صفحة التواصل">صفحة التواصل</a>
         </div>
       </div>
-      <div class="f-credit">ملخص أنشأه الطالب ${CONFIG.ownerFr} انطلاقاً من دروس الأستاذ ${CONFIG.courseProf} وسلاسل TD (${CONFIG.tdProf})</div>
-      <div class="f-copy">© ${CONFIG.academicYear} — ${CONFIG.siteName} — ${CONFIG.ownerFr} — جميع الحقوق محفوظة</div>
+      <div class="f-credit">${CONFIG.footerCredit}</div>
+      <div class="f-copy">© ${CONFIG.academicYear} — ${CONFIG.siteName} — جميع الحقوق محفوظة</div>
     </div>`;
 }
 
@@ -277,7 +277,7 @@ function buildMenu(){
       <div class="menu-head">
         <img src="${CONFIG.logo}" alt="Logo" onerror="this.onerror=null;this.src='assets/logo.jpg';">
         <div class="menu-head-titles">
-          <b>${CONFIG.siteName} — ${CONFIG.ownerFr}</b>
+          <b>${CONFIG.siteName}</b>
           <span>${CONFIG.module} — ${CONFIG.academicYear}</span>
         </div>
         <button class="icon-btn" id="menu-close" aria-label="إغلاق القائمة">
@@ -330,6 +330,22 @@ function buildMenu(){
 
   /* كل رابط داخل القائمة يغلق القائمة */
   $all("#menu-panel a").forEach(a => a.addEventListener("click", closeMenu));
+
+  /* Task 2: إظهار «تحميل ملخص الشابتر PDF» في القائمة الجانبية تلقائياً
+     بمجرد رفع الملف إلى assets/pdf (فحص pdfOnServer في js/data.js).
+     الشابتر المقفول لا يُفحص — لا طلب شبكة ولا تسريب للمسار. */
+  CHAPTERS.filter(c => !c.pdfReady && c.pdf).forEach(c => {
+    pdfOnServer(c).then(ok => {
+      if(!ok) return;
+      const list = document.querySelector(`.menu-chap[data-chap="${c.id}"] .menu-sec-list`);
+      if(list && !list.querySelector(".menu-pdf")){
+        list.insertAdjacentHTML("beforeend",
+          `<a class="menu-pdf" href="${c.pdf}" download>${ICON_DOC} تحميل ملخص الشابتر PDF</a>`);
+        const a = list.querySelector(".menu-pdf:last-child");
+        if(a) a.addEventListener("click", closeMenu);
+      }
+    });
+  });
 }
 
 function openMenu(){
