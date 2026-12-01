@@ -120,3 +120,23 @@
   #bottom-nav{ display:none !important; }
   body{ padding-bottom:0 !important; }
 }
+
+/* ---------- 7) تصحيح موضع القائمة الجانبية (menu drawer) ----------
+   المشكلة: القائمة كانت تُرسَخ بالخاصية المنطقية inset-inline-start، فتنقلب
+   جهتها في الصفحات الفرنسية (dir="ltr") — تُفتح من اليسار بدل اليمين.
+   الحل: تثبيت القائمة فيزيائياً على اليمين في كل الصفحات، مع الحفاظ على
+   تخطيطها الأصلي (direction:rtl) دون أي إعادة تصميم.
+   يُحمَّل هذا الملف بعد style.css في كل الصفحات — فالقواعد هنا تسبق وتفوز. */
+.menu-panel{
+  right:0; left:auto;
+  border-left:1px solid var(--border); border-right:0;
+  direction:rtl; /* تخطيط القائمة الأصلي نفسه على كل الصفحات */
+}
+
+/* الرياضيات داخل نص عربي (سؤال/خيار/شرح/بطاقة): اتجاه داخلي LTR + عزل bidi
+   — نفس نمط ‎.ar .katex‎ المطبق أعلاه، حتى لا تُقلَب رموز المعادلات
+   (مثل P⇒Q أو X²+2X−1) داخل الجمل العربية في صفحات QCM والبطاقات. */
+.qcm-q .katex, .q-choice-txt .katex, .qcm-explain-ar .katex,
+.fc-q .katex, .fc-line .katex{
+  direction:ltr; unicode-bidi:isolate;
+}
