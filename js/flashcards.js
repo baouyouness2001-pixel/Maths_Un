@@ -169,7 +169,7 @@
           <span class="ph-badge">Accès verrouillé</span>
           <h2 class="hand">Chapitre ${chapter.num} verrouillé</h2>
           <p>Déverrouillez d’abord le chapitre depuis la page d’accueil avec le code d’accès.</p>
-          <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+          <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
         </div>`;
       $("#fc-actions").style.display = "none";
       $("#fc-mark").style.display = "none";
@@ -186,7 +186,7 @@
           <span class="ph-badge">Bientôt disponible</span>
           <h2 class="hand">Les cartes de ce chapitre ne sont pas encore disponibles</h2>
           <p>Les cartes seront ajoutées lorsque le contenu du chapitre sera terminé.</p>
-          <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+          <a class="btn btn-primary" href="index.html">Retour à l’accueil</a>
         </div>`;
       $("#fc-actions").style.display = "none";
       $("#fc-mark").style.display = "none";
