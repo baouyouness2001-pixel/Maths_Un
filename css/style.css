@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Algèbre 1 — موقع يونس بعو — نظام التصميم الكامل (الخطوة 1)
+   Algèbre 1 — موقع Uness — نظام التصميم الكامل (الخطوة 1)
    الألوان مستمدة من اللوغو: كحلي #16265B / أحمر #E02027 / أصفر #F5B301
    الموقع RTL، الفروع الفرنسية والرياضيات LTR داخل صناديق مخصصة.
    ========================================================================== */
@@ -248,6 +248,13 @@ body::-webkit-scrollbar-track{ background:transparent; }
 .chap-titles{ min-width:0; }
 .chap-titles .fr{ direction:ltr; text-align:end; font-weight:700; font-size:.98rem; color:var(--text); line-height:1.4; }
 .chap-titles .ar{ font-size:.8rem; color:var(--muted); }
+/* سطر المدرّسين داخل بطاقة الشابتر (من data.js — لكل شابتر اسمه) */
+.chap-teacher{
+  font-size:.72rem; font-weight:700; color:var(--muted);
+  margin:-6px 0 10px; padding-inline-start:52px;
+  letter-spacing:.2px;
+}
+
 .chip-list{ display:flex; flex-wrap:wrap; gap:8px; }
 .chip{
   display:inline-flex; align-items:center; gap:6px;
