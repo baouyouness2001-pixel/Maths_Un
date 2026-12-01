@@ -36,7 +36,26 @@
     const angle = { sci: "rad", cx: "rad" };
 
     function showErr(msg){
-      errBox.textContent = msg || "Erreur inattendue";
+      const errorTranslations = {
+        "التعبير فارغ — اكتب عملياً أولاً":"L’expression est vide — saisissez un calcul.",
+        "رمز غير معروف في التعبير":"Symbole inconnu dans l’expression.",
+        "أغلق القوس":"Parenthèse fermante manquante.",
+        "التعبير غير مكتمل":"L’expression est incomplète.",
+        "تعبير غير صحيح — تحقق من الأرقام والعمليات":"Expression invalide — vérifiez les nombres et les opérations.",
+        "القسمة على صفر غير معرّفة":"La division par zéro n’est pas définie.",
+        "العاملي معرّف للأعداد الصحيحة غير السالبة فقط":"La factorielle est définie uniquement pour les entiers positifs ou nuls.",
+        "العاملي كبير جداً (الحد 170)":"Factorielle trop grande (limite : 170).",
+        "في الوضع الدقيق يجب أن يكون الأس عدداً صحيحاً":"En mode exact, l’exposant doit être un entier.",
+        "أس كثيرة الحدود يجب أن يكون عدداً صحيحاً غير سالب":"L’exposant du polynôme doit être un entier positif ou nul.",
+        "لا يمكن القسمة على كثيرة الحدود المعدومة":"Division par le polynôme nul impossible.",
+        "ناتج القسمة ليس كثيرة حدود — القسمة غير تامة":"Le quotient n’est pas un polynôme — la division n’est pas exacte.",
+        "الأُس العقدي مدعوم للأعداد الصحيحة فقط":"L’exposant complexe doit être un entier.",
+        "عدد غير صحيح":"Nombre invalide.",
+        "دالة غير معروفة":"Fonction inconnue.",
+        "استعمل الحرف x فقط كمتغير":"Utilisez uniquement x comme variable.",
+        "لا يمكن حساب النتيجة بهذه المدخلات":"Impossible de calculer le résultat avec ces données."
+      };
+      errBox.textContent = errorTranslations[msg] || msg || "Erreur inattendue";
       errBox.hidden = false;
     }
     function clearErr(){ errBox.hidden = true; }
@@ -190,11 +209,11 @@
       const r = MK.Sci.eval(src, { angle: angle.sci });
       let html = "";
       if (r.exact && !MK.Frac.isInt(r.exact)){
-        html += `<span class="calc-r-line"><span class="lbl">بالضبط</span>\\(${r.latexExact}\\)</span>`;
+        html += `<span class="calc-r-line"><span class="lbl">Exact</span>\\(${r.latexExact}\\)</span>`;
       }
-      html += `<span class="calc-r-line"><span class="lbl">القيمة</span>\\(${MK.fmt(r.value, 10)}\\)</span>`;
+      html += `<span class="calc-r-line"><span class="lbl">Valeur</span>\\(${MK.fmt(r.value, 10)}\\)</span>`;
       if (r.exact && MK.Frac.isInt(r.exact)){
-        html = `<span class="calc-r-line"><span class="lbl">الناتج</span>\\(${r.latexExact}\\)</span>`;
+        html = `<span class="calc-r-line"><span class="lbl">Résultat</span>\\(${r.latexExact}\\)</span>`;
       }
       const box = $("#sci-result");
       box.hidden = false;
@@ -213,11 +232,11 @@
       const argS = (angle.cx === "deg") ? MK.fmt(argV * 180 / Math.PI, 6) + "^\\circ" : MK.fmt(argV, 8);
       const con = MK.Cx.toLatex(MK.Cx.conj(z), 6);
       const html = `
-        <span class="calc-r-line"><span class="lbl">الصورة الجبرية</span>\\(z = ${alg}\\)</span>
-        <span class="calc-r-line"><span class="lbl">الصورة الأسية</span>\\(z = ${exp}\\)</span>
-        <span class="calc-r-line"><span class="lbl">النموذج</span>\\(|z| = ${mod}\\)</span>
-        <span class="calc-r-line"><span class="lbl">الأرج</span>\\(\\arg(z) = ${argS}\\)</span>
-        <span class="calc-r-line"><span class="lbl">المرافق</span>\\(\\bar{z} = ${con}\\)</span>`;
+        <span class="calc-r-line"><span class="lbl">Forme algébrique</span>\\(z = ${alg}\\)</span>
+        <span class="calc-r-line"><span class="lbl">Forme exponentielle</span>\\(z = ${exp}\\)</span>
+        <span class="calc-r-line"><span class="lbl">Module</span>\\(|z| = ${mod}\\)</span>
+        <span class="calc-r-line"><span class="lbl">Argument</span>\\(\\arg(z) = ${argS}\\)</span>
+        <span class="calc-r-line"><span class="lbl">Conjugué</span>\\(\\bar{z} = ${con}\\)</span>`;
       const box = $("#cx-result");
       box.hidden = false;
       tex(box, html);
@@ -240,8 +259,8 @@
           return `\\(\\zeta_{${k + 1}} = ${alg}\\)`;
         }).join("،&nbsp; ");
         const note = (r > 0)
-          ? `<span class="calc-note">الصيغة: \\(\\zeta_k = \\sqrt[${n}]{${MK.fmt(r, 8)}}\\,e^{i\\left(${MK.fmt(th, 6)}/ ${n} + 2k\\pi/${n}\\right)}\\) — الملحق §4.1</span>`
-          : `<span class="calc-note">المعدوم جذر وحيد هو نفسه.</span>`;
+          ? `<span class="calc-note">Formule : \\(\\zeta_k = \\sqrt[${n}]{${MK.fmt(r, 8)}}\\,e^{i\\left(${MK.fmt(th, 6)}/ ${n} + 2k\\pi/${n}\\right)}\\) — Annexe §4.1</span>`
+          : `<span class="calc-note">Zéro possède une seule racine : lui-même.</span>`;
         const box = $("#cx-roots-result");
         box.hidden = false;
         tex(box, `<span class="calc-r-line">${items}</span>` + note);
@@ -273,43 +292,43 @@
             const B = MK.Poly.parse($("#poly-b").value);
             const R = (op === "add") ? MK.Poly.add(A, B) : (op === "sub") ? MK.Poly.sub(A, B) : MK.Poly.mul(A, B);
             const sym = op === "add" ? "+" : op === "sub" ? "-" : "\\times";
-            html = `<span class="calc-r-line"><span class="lbl">الناتج</span>\\(${polyLatex(A)} ${sym} \\left(${polyLatex(B)}\\right) = ${polyLatex(R)}\\)</span>`;
+            html = `<span class="calc-r-line"><span class="lbl">Résultat</span>\\(${polyLatex(A)} ${sym} \\left(${polyLatex(B)}\\right) = ${polyLatex(R)}\\)</span>`;
             stepsBox.hidden = true;
           }
           else if (op === "div"){
             const B = MK.Poly.parse($("#poly-b").value);
             const dm = MK.Poly.divmod(A, B);
             html =
-              `<span class="calc-r-line"><span class="lbl">الخارج Q</span>\\(Q = ${polyLatex(dm.q)}\\)</span>` +
-              `<span class="calc-r-line"><span class="lbl">الباقي R</span>\\(R = ${polyLatex(dm.r)}\\)</span>` +
-              `<span class="calc-r-line"><span class="lbl">المطابقة</span>\\(A = B \\cdot Q + R\\)</span>`;
+              `<span class="calc-r-line"><span class="lbl">Quotient Q</span>\\(Q = ${polyLatex(dm.q)}\\)</span>` +
+              `<span class="calc-r-line"><span class="lbl">Reste R</span>\\(R = ${polyLatex(dm.r)}\\)</span>` +
+              `<span class="calc-r-line"><span class="lbl">Vérification</span>\\(A = B \\cdot Q + R\\)</span>`;
             stepsBox.hidden = false;
-            stepsBox.innerHTML = `<h4>خطوات القسمة الإقليدية</h4>` +
+            stepsBox.innerHTML = `<h4>Étapes de la division euclidienne</h4>` +
               dm.steps.map(s => `<div class="calc-step"><span class="calc-step-head">${s.head}</span>\\(${s.latex}\\)</div>`).join("");
             ybRenderMath(stepsBox);
           }
           else if (op === "gcd"){
             const B = MK.Poly.parse($("#poly-b").value);
             const G = MK.Poly.gcd(A, B);
-            html = `<span class="calc-r-line"><span class="lbl">القاسم المشترك الأعظم</span>\\(A \\wedge B = ${polyLatex(G.g)}\\)</span>` +
-                   `<span class="calc-note">وحيد القياس — وقاسموه المشتركون كلهم قواسمه (ش 22).</span>`;
+            html = `<span class="calc-r-line"><span class="lbl">Plus grand commun diviseur</span>\\(A \\wedge B = ${polyLatex(G.g)}\\)</span>` +
+                   `<span class="calc-note">Il est unitaire ; ses diviseurs communs divisent également ce PGCD.</span>`;
             stepsBox.hidden = false;
-            stepsBox.innerHTML = `<h4>خطوات خوارزمية إقليدس</h4>` +
+            stepsBox.innerHTML = `<h4>Étapes de l’algorithme d’Euclide</h4>` +
               G.steps.map(s => `<div class="calc-step"><span class="calc-step-head">${s.head}</span>\\(${s.latex}\\)</div>`).join("");
             ybRenderMath(stepsBox);
           }
           else if (op === "roots"){
             const R = MK.Poly.roots(A);
-            html = `<span class="calc-r-line"><span class="lbl">الجذور الدقيقة</span>${R.exact.length ? R.exact.map(x => `\\(${x.root}\\)` + (x.mult > 1 ? `<span class="lbl">(تعّدد ${x.mult})</span>` : "")).join("،&nbsp; ") : "—"}</span>`;
+            html = `<span class="calc-r-line"><span class="lbl">Racines exactes</span>${R.exact.length ? R.exact.map(x => `\\(${x.root}\\)` + (x.mult > 1 ? `<span class="lbl">(multiplicité : ${x.mult})</span>` : "")).join("،&nbsp; ") : "—"}</span>`;
             if (R.approx.length){
-              html += `<span class="calc-r-line"><span class="lbl">جذور تقريبية</span>${R.approx.map(x => {
+              html += `<span class="calc-r-line"><span class="lbl">Racines approchées</span>${R.approx.map(x => {
                 const zl = MK.Cx.toLatex({ re: x.re, im: x.im }, 6);
-                return `\\(${zl}\\)` + (x.mult > 1 ? `<span class="lbl">(تعّدد ${x.mult})</span>` : "");
+                return `\\(${zl}\\)` + (x.mult > 1 ? `<span class="lbl">(multiplicité : ${x.mult})</span>` : "");
               }).join("،&nbsp; ")}</span>`;
             }
             R.notes.forEach(nt => { html += `<span class="calc-note">\\(${nt}\\)</span>`; });
             if (!R.approx.length && !R.notes.length && R.exact.length){
-              html += `<span class="calc-note">كل الجذور دقيقة — يمكنك التحقق بإرجاع العوامل.</span>`;
+              html += `<span class="calc-note">Toutes les racines sont exactes — vérifiez en reconstituant les facteurs.</span>`;
             }
             stepsBox.hidden = true;
           }
@@ -338,7 +357,7 @@
         const v = MK.Poly.eval(A, x);
         const box = $("#poly-result");
         box.hidden = false;
-        tex(box, `<span class="calc-r-line"><span class="lbl">القيمة</span>\\(${polyLatex(A)}\\ \\text{عند}\\ x = ${MK.Frac.toLatex(x)} \\Rightarrow ${MK.Frac.toLatex(v)}\\)</span>`);
+        tex(box, `<span class="calc-r-line"><span class="lbl">Valeur</span>\\(${polyLatex(A)}\\ \\text{عند}\\ x = ${MK.Frac.toLatex(x)} \\Rightarrow ${MK.Frac.toLatex(v)}\\)</span>`);
         const plain = `${polyLatex(A)} at x=${MK.Frac.toLatex(x)} = ${MK.Frac.toLatex(v)}`;
         pushHist("poly", $("#poly-a").value, plain, plain);
       }catch(e){ showErr(e.message); }
@@ -353,8 +372,8 @@
       const box = $("#frac-result");
       box.hidden = false;
       tex(box,
-        `<span class="calc-r-line"><span class="lbl">بالضبط</span>\\(${r.latex}\\)</span>` +
-        `<span class="calc-r-line"><span class="lbl">عشرياً</span>\\(${dec}\\)</span>`);
+        `<span class="calc-r-line"><span class="lbl">Exact</span>\\(${r.latex}\\)</span>` +
+        `<span class="calc-r-line"><span class="lbl">Valeur décimale</span>\\(${dec}\\)</span>`);
       pushHist("frac", src, `\\(${r.latex}\\)`, FracPlain(r.frac));
     }
 
