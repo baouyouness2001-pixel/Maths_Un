@@ -27,7 +27,7 @@
   let cur = 0;
   let score = 0;
 
-  const LETTERS = ["أ", "ب", "ج", "د"];
+  const LETTERS = ["A", "B", "C", "D"];
 
   /* ---------- 2) شاشة النتيجة النهائية ---------- */
   function resultHTML(){
