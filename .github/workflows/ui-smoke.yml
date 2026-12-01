@@ -1,0 +1,36 @@
+name: UI smoke tests
+
+on:
+  push:
+    branches: [ad-and-chap2]
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "css/**"
+      - "js/**"
+      - "assets/**"
+      - "vendor/**"
+      - "tests/ui-smoke.spec.cjs"
+      - ".github/workflows/ui-smoke.yml"
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Start local static site
+        run: |
+          python3 -m http.server 4173 --directory . > /tmp/uness-http.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+      - name: Run desktop and mobile UI checks
+        run: npx playwright test tests/ui-smoke.spec.cjs --reporter=list
