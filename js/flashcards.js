@@ -2,9 +2,9 @@
    flashcards.js — محرك بطاقات المراجعة (الخطوة 4)
    يقرأ ?chap=chapX ثم يحمّل ملف البطاقات من js/content/chapX-flashcards.js
    ويجعل window.FC_CONTENT متاحاً بهذا الشكل:
-     { chap, cards: [ { sec, tag, q (السؤال), a (الإجابة) }, ... ] }
+     { chap, cards: [ { sec, tag, q (السؤال), a (Réponse) }, ... ] }
    الميزات:
-     - بطاقة تنقلب بالنقر (وجه السؤال / وجه الإجابة)
+     - بطاقة تنقلب بالنقر (وجه السؤال / وجه Réponse)
      - خلط البطاقات، تنقل سابق/تالي، تقدّم بالشريط
      - «عرفتها ✓» و «راجعها لاحقاً» يُحفظان في localStorage (yb-fc:chapX)
      - في نهاية المجموعة: ملخص ما عرفته وما يحتاج مراجعة
@@ -51,14 +51,14 @@
   /* ---------- 2) بناء بطاقة واحدة (وجهان) ---------- */
   function cardHTML(card, idx){
     return `
-      <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="بطاقة ${idx + 1}: اضغط لقلبها">
+      <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Carte ${idx + 1} : appuyez pour la retourner">
         <div class="fc-face fc-front">
           <span class="fc-tag" dir="${autoDir(card.tag)}">${card.tag || ""}</span>
           <div class="fc-q" dir="${autoDir(card.q)}">${card.q}</div>
-          <div class="fc-hint">${ICON_TURN} اضغط على البطاقة لقلبها وعرض الإجابة</div>
+          <div class="fc-hint">${ICON_TURN} Cliquez sur la carte pour afficher la réponse</div>
         </div>
         <div class="fc-face fc-back">
-          <span class="fc-tag" style="color:var(--ex); background:var(--ex-bg); border-color:color-mix(in srgb, var(--ex) 30%, transparent);">الإجابة</span>
+          <span class="fc-tag" style="color:var(--ex); background:var(--ex-bg); border-color:color-mix(in srgb, var(--ex) 30%, transparent);">Réponse</span>
           <div class="fc-a">${backHTML(card.a)}</div>
         </div>
         <span class="fc-corner">${idx + 1} / ${cards.length}</span>
@@ -83,7 +83,7 @@
     saveMarks(m);
     paintMark();
     paintScore();
-    showToast(kind === "known" ? "أحسنت! سجّلناها في «عرفتها»" : "تم تسجيلها في «راجعها لاحقاً»");
+    showToast(kind === "known" ? "Bravo ! Carte marquée comme connue." : "Carte ajoutée à la liste « À revoir ».");
   }
 
   function paintMark(){
@@ -102,9 +102,9 @@
     const knownN   = (m.known   || []).length;
     const unknownN = (m.unknown || []).length;
     $("#fc-score-row").innerHTML = `
-      <span class="fc-pill good">عرفتها: ${knownN}</span>
-      <span class="fc-pill bad">راجعها لاحقاً: ${unknownN}</span>
-      <span class="fc-pill">المجموع: ${cards.length}</span>`;
+      <span class="fc-pill good">Connues : ${knownN}</span>
+      <span class="fc-pill bad">À revoir : ${unknownN}</span>
+      <span class="fc-pill">Total : ${cards.length}</span>`;
   }
 
   /* ---------- 5) عرض البطاقة الحالية ---------- */
@@ -132,7 +132,7 @@
     if(cur === cards.length - 1){
       const m = loadMarks();
       const k = (m.known || []).length, u = (m.unknown || []).length;
-      showToast(`انتهت المجموعة — عرفتها ${k} وراجعها لاحقاً ${u}. اضغط «إعادة من الأول» لجلسة جديدة`);
+      showToast(`Série terminée — ${k} connues, ${u} à revoir. Cliquez sur « Recommencer » pour une nouvelle session.`);
     }
 
     /* تحويل الصيغ الرياضية */
@@ -151,24 +151,24 @@
       $("#fc-stage").innerHTML = `
         <div class="card ph-card">
           <span class="ph-badge">رابط غير صحيح</span>
-          <h2 class="hand">لا يوجد شابتر بهذا الاسم</h2>
+          <h2 class="hand">Ce chapitre n’existe pas</h2>
           <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
         </div>`;
       return;
     }
 
     document.title = "بطاقات " + chapter.titleFr + " — " + CONFIG.siteName;
-    ybSetHeaderTitle("Flashcards — Chapitre " + chapter.num, "بطاقات المراجعة");
+    ybSetHeaderTitle("Flashcards — Chapitre " + chapter.num, "Cartes de révision");
     $("#t-title").textContent = "Flashcards — Chapitre " + chapter.num;
-    $("#t-title-ar").textContent = "بطاقات مراجعة الشابتر " + chapter.num;
+    $("#t-title-ar").textContent = "Cartes de révision — Chapitre " + chapter.num;
 
     /* الشابتر المقفول: لا بطاقات */
     if((typeof LockSys !== "undefined") && LockSys.isLocked(chapId)){
       $("#fc-stage").innerHTML = `
         <div class="card ph-card">
           <span class="ph-badge">مقفول برمز</span>
-          <h2 class="hand">الشابتر ${chapter.num} مقفول</h2>
-          <p>افتح الشابتر من الرئيسية أولاً بإدخال رمز الفتح.</p>
+          <h2 class="hand">Chapitre ${chapter.num} verrouillé</h2>
+          <p>Déverrouillez d’abord le chapitre depuis la page d’accueil avec le code d’accès.</p>
           <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
         </div>`;
       $("#fc-actions").style.display = "none";
@@ -184,8 +184,8 @@
       $("#fc-stage").innerHTML = `
         <div class="card ph-card">
           <span class="ph-badge">قريبًا</span>
-          <h2 class="hand">بطاقات هذا الشابتر لم تُضف بعد</h2>
-          <p>تُضاف بطاقات المراجعة مع اكتمال محتوى كل شابتر، بنفس ترتيب الفقرات.</p>
+          <h2 class="hand">Les cartes de ce chapitre ne sont pas encore disponibles</h2>
+          <p>Les cartes seront ajoutées lorsque le contenu du chapitre sera terminé.</p>
           <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
         </div>`;
       $("#fc-actions").style.display = "none";
@@ -200,7 +200,7 @@
     s.onload = () => {
       const data = window.FC_CONTENT;
       if(!data || !data.cards || !data.cards.length){
-        $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">فارغ</span><h2>ملف البطاقات فارغ</h2></div>`;
+        $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">فارغ</span><h2>Le fichier de cartes est vide</h2></div>`;
         return;
       }
       /* نحفظ الترتيب الأصلي في _fileIndex حتى تعمل الحفظيات بعد الخلط */
@@ -209,7 +209,7 @@
       render();
     };
     s.onerror = () => {
-      $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">خطأ</span><h2>تعذر تحميل ملف البطاقات</h2></div>`;
+      $("#fc-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">خطأ</span><h2>Impossible de charger les cartes</h2></div>`;
     };
     document.head.appendChild(s);
 
@@ -230,14 +230,14 @@
       }
       cur = 0;
       render();
-      showToast("تم خلط البطاقات — حظاً موفقاً!");
+      showToast("Cartes mélangées — bonne révision !");
     });
 
     $("#restart-btn").addEventListener("click", () => {
       /* إعادة من الأول مع مسح العلامات? نحافظ على العلامات ونبدأ الجولة من الأول */
       cur = 0;
       render();
-      showToast("جولة جديدة من البطاقة الأولى");
+      showToast("Nouvelle session depuis la première carte");
     });
 
     /* أسهم الحاسوب */
