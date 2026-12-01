@@ -1,9 +1,11 @@
 const { test, expect } = require("@playwright/test");
 
+const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:4173";
+
 test.describe("Uness UI smoke checks", () => {
   test("first-visit gate, home cards, PDF links, menu and theme", async ({ page }) => {
     await page.setViewportSize({ width: 1365, height: 900 });
-    await page.goto("/");
+    await page.goto(`${BASE_URL}/`);
     await expect(page.locator("#gate")).toBeVisible();
     await page.locator("#name-input").fill("UI Tester");
     await page.locator("#start-btn").click();
@@ -28,7 +30,7 @@ test.describe("Uness UI smoke checks", () => {
   });
 
   test("Chapter 2 QCM answers and advances", async ({ page }) => {
-    await page.goto("/qcm.html?chap=chap2");
+    await page.goto(`${BASE_URL}/qcm.html?chap=chap2`);
     await expect(page.locator(".qcm-choice").first()).toBeVisible({ timeout: 10000 });
     await expect(page.locator("#q-counter")).toContainText("1 / 22");
     await page.locator(".qcm-choice").first().click();
@@ -39,7 +41,7 @@ test.describe("Uness UI smoke checks", () => {
   });
 
   test("Chapter 2 flashcards flip and navigate", async ({ page }) => {
-    await page.goto("/flashcards.html?chap=chap2");
+    await page.goto(`${BASE_URL}/flashcards.html?chap=chap2`);
     const card = page.locator("#fc-card");
     await expect(card).toBeVisible({ timeout: 10000 });
     await expect(card.locator(".fc-q")).toBeVisible();
@@ -51,7 +53,7 @@ test.describe("Uness UI smoke checks", () => {
   });
 
   test("calculator evaluates scientific, complex, polynomial and fraction inputs", async ({ page }) => {
-    await page.goto("/tools.html");
+    await page.goto(`${BASE_URL}/tools.html`);
     await page.locator("#sci-input").fill("2+3");
     await page.locator("#sci-eq").click();
     await expect(page.locator("#sci-result")).toBeVisible();
@@ -79,7 +81,7 @@ test.describe("Uness UI smoke checks", () => {
 
   test("mobile layout has no horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await page.goto(`${BASE_URL}/`);
     await page.locator("#name-input").fill("Mobile Tester");
     await page.locator("#start-btn").click();
     await expect(page.locator("#home")).toBeVisible({ timeout: 10000 });
