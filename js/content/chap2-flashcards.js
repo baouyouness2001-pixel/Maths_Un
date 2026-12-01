@@ -52,7 +52,7 @@ window.FC_CONTENT = {
     {
       sec: "polynomes", tag: "Dérivation",
       q: "Comment dérive-t-on un polynôme \\(P = \\sum a_k X^k\\) ?",
-      a: "\\(P' = \\sum_{k \\geq 1} k\\, a_k X^{k-1}\\). Propriétés : \\(\\deg(P^{(n)}) = \\deg P - n\\) si \\(n \\leq \\deg P\\) (sinon \\(P^{(n)} = 0\\)) ; \\((PQ)' = P'Q + PQ'\\) et la formule de Leibniz : \\(\\(PQ)^{(n)} = \\sum_{k=0}^{n} \\binom{n}{k} P^{(k)} Q^{(n-k)}\\).\nبالعربية: نشتق حداً حداً بالقاعدة \\(k a_k X^{k-1}\\)؛ ودرجة المشتقة \\(n\\)-ية \\(\\deg P - n\\)، والجداء بقاعدة لايبنتس. (ش 14-15 · §1.6)"
+      a: "\\(P' = \\sum_{k \\geq 1} k\\, a_k X^{k-1}\\). Propriétés : \\(\\deg(P^{(n)}) = \\deg P - n\\) si \\(n \\leq \\deg P\\) (sinon \\(P^{(n)} = 0\\)) ; \\((PQ)' = P'Q + PQ'\\) et la formule de Leibniz : \\((PQ)^{(n)} = \\sum_{k=0}^{n} \\binom{n}{k} P^{(k)} Q^{(n-k)}\\).\nبالعربية: نشتق حداً حداً بالقاعدة \\(k a_k X^{k-1}\\)؛ ودرجة المشتقة \\(n\\)-ية \\(\\deg P - n\\)، والجداء بقاعدة لايبنتس. (ش 14-15 · §1.6)"
     },
     {
       sec: "polynomes", tag: "Formule de Taylor",
