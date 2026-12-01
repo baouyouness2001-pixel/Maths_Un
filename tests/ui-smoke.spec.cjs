@@ -70,7 +70,7 @@ test.describe("Uness UI smoke checks", () => {
     await page.locator("#poly-b").fill("x+1");
     await page.locator('[data-poly-op="add"]').click();
     await expect(page.locator("#poly-result")).toBeVisible();
-    await expect(page.locator("#poly-result")).toContainText("x");
+    await expect(page.locator("#poly-result")).toContainText("X");
 
     await page.locator('.calc-mode[data-mode="frac"]').click();
     await page.locator("#frac-input").fill("1/2+1/3");
