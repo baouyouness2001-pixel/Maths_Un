@@ -283,14 +283,22 @@ body::-webkit-scrollbar-track{ background:transparent; }
 
 /* ---------- 9) القائمة الجانبية (Menu drawer) ---------- */
 .menu-backdrop{
-  position:fixed; inset:0; z-index:80;
+  position:fixed; inset:0; z-index:104; /* فوق الشريط السفلي (96) وزر واتساب (100) — تحت نافذة القفل (110) */
   background:rgba(10,14,30,.5);
   backdrop-filter:blur(3px);
   opacity:0; pointer-events:none; transition:opacity .25s ease;
 }
 .menu-backdrop.show{ opacity:1; pointer-events:auto; }
 .menu-panel{
-  position:fixed; top:0; bottom:0; inset-inline-start:0; z-index:90;
+  /* تثبيت صلب على حافة الشاشة: نضيف مرساة فعلية (right/left) إلى جانب
+     المرساة المنطقية inset-inline-start، حتى لا يفقد العنصر تثبيته الجانبي
+     في الصفحات dir="ltr" أو في أي متصفح لا يدعم الخصائص المنطقية —
+     حينها يسقط position:fixed على موقعه الساكن وسط الصفحة.
+     z-index فوق شريط الهاتف وزر واتساب وتحت نافذة القفل (110)
+     والترحيب (150) ورسالة Toast (120). */
+  position:fixed; top:0; bottom:0; inset-inline-start:0;
+  right:0; left:auto;
+  z-index:105;
   width:min(400px, 92vw);
   background:var(--card); border-inline-end:1px solid var(--border);
   transform:translateX(110%); /* RTL: ينزلق من اليمين */
