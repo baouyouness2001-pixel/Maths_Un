@@ -14,18 +14,18 @@ window.QCM_CONTENT = {
     /* ---------- Logique ---------- */
     {
       sec: "raisonnement",
-      q: "إذا كانت \\(P\\) خاطئة، فعبارة \\(P \\Rightarrow Q\\) تكون:",
+      q: "Si \\(P\\) est fausse, la proposition \\(P \\Rightarrow Q\\) est :",
       choices: [
-        "خاطئة دائماً",
-        "صحيحة تلقائياً",
-        "صحيحة فقط إذا كان \\(Q\\) خاطئاً",
+        "fausse toujours",
+        "vraie automatiquement",
+        "vraie seulement si \\(Q\\) est faux",
       ],
       correct: 1,
       why: "الاستلزام \\(P \\Rightarrow Q\\) هو \\((\\text{NON } P)\\ \\text{OU}\\ Q\\). إذا كانت \\(P\\) خاطئة فإن \\((\\text{NON } P)\\) صحيحة، فيكون الاتحاد صحيحاً تلقائياً — هذا خطأ شائع في أسئلة جدول الصواب. (الفقرة: Raisonnement)"
     },
     {
       sec: "raisonnement",
-      q: "نفي الاستلزام \\(P \\Rightarrow Q\\) هو:",
+      q: "La négation de l'implication \\(P \\Rightarrow Q\\) est :",
       choices: [
         "\\((\\text{NON } P)\\ \\text{ET}\\ (\\text{NON } Q)\\)",
         "\\(P\\ \\text{ET}\\ (\\text{NON } Q)\\)",
@@ -36,22 +36,22 @@ window.QCM_CONTENT = {
     },
     {
       sec: "raisonnement",
-      q: "المتضادة (contraposée) لـ \\(P \\Rightarrow Q\\) هي \\((\\text{NON } Q) \\Rightarrow (\\text{NON } P)\\). هذه المتضادة:",
+      q: "La contraposée de \\(P \\Rightarrow Q\\) est \\((\\text{NON } Q) \\Rightarrow (\\text{NON } P)\\). Cette contraposée :",
       choices: [
-        "تكافئ الاستلزام الأصلي دائماً",
-        "لا علاقة لها بالأصل",
-        "تكافئ العكس \\(Q \\Rightarrow P\\)",
+        "équivaut toujours à l'implication originale",
+        "n'a aucun lien avec l'originale",
+        "équivaut à la réciproque \\(Q \\Rightarrow P\\)",
       ],
       correct: 0,
       why: "الخاصية المركزية: \\(P \\Rightarrow Q\\) صحيحة إذا وفقط إذا كانت متضادتها صحيحة — وهذا هو المبرر القانوني لطريقة الإثبات بالتضاد. أما العكس فلا يكافئ الأصل. (الفقرة: Raisonnement + Grands types)"
     },
     {
       sec: "raisonnement",
-      q: "لإثبات \\(P \\Leftrightarrow Q\\) في ورقة الامتحان، الصواب:",
+      q: "Pour démontrer \\(P \\Leftrightarrow Q\\) sur une copie d'examen, ce qui est correct :",
       choices: [
-        "إثبات \\(P \\Rightarrow Q\\) فقط مع مثال توضيحي",
-        "إثبات الاتجاهين \\(\\Rightarrow\\) ثم \\(\\Leftarrow\\) كخطوتين منفصلتين",
-        "إثبات العكس \\(Q \\Rightarrow P\\) فقط",
+        "démontrer uniquement \\(P \\Rightarrow Q\\) avec un exemple illustratif",
+        "démontrer les deux sens \\(\\Rightarrow\\) puis \\(\\Leftarrow\\) comme deux étapes séparées",
+        "démontrer uniquement la réciproque \\(Q \\Rightarrow P\\)",
       ],
       correct: 1,
       why: "\\(P \\Leftrightarrow Q\\) هي اختصار \\((P \\Rightarrow Q)\\ \\text{ET}\\ (Q \\Rightarrow P)\\)، فيجب إثبات الاتجاهين معاً — اتجاه واحد لا يكفي أبداً. (الفقرة: Raisonnement)"
@@ -60,14 +60,14 @@ window.QCM_CONTENT = {
     /* ---------- Ensembles ---------- */
     {
       sec: "ensembles",
-      q: "إذا كان \\(E = \\{1, 2\\}\\) فإن عدد أجزاء \\(\\mathcal{P}(E)\\) هو:",
+      q: "Si \\(E = \\{1, 2\\}\\), le nombre d'éléments de \\(\\mathcal{P}(E)\\) est :",
       choices: ["2", "3", "4"],
       correct: 2,
       why: "\\(\\mathcal{P}(E) = \\{\\varnothing, \\{1\\}, \\{2\\}, \\{1,2\\}\\}\\): فارغة + أحاديتان (singletons) + المجموعة نفسها = 4 أجزاء. نتصرف بالتصنيف حسب عدد العناصر حتى لا ننسى أياً منها. (الفقرة: Opérations sur les ensembles)"
     },
     {
       sec: "ensembles",
-      q: "العبارة \\(A \\subset B\\) تكافئ:",
+      q: "La proposition \\(A \\subset B\\) équivaut à :",
       choices: [
         "\\(A \\cup B = A\\)",
         "\\(A \\cup B = B\\)",
@@ -78,7 +78,7 @@ window.QCM_CONTENT = {
     },
     {
       sec: "ensembles",
-      q: "خاصية التوزيع الصحيحة هي:",
+      q: "La propriété de distributivité correcte est :",
       choices: [
         "\\(A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)\\)",
         "\\(A \\cap (B \\cup C) = A \\cup (B \\cap C)\\)",
@@ -89,7 +89,7 @@ window.QCM_CONTENT = {
     },
     {
       sec: "ensembles",
-      q: "متممة المتممة: \\(\\complement_E(\\complement_E F)\\) تساوي:",
+      q: "Le complémentaire du complémentaire : \\(\\complement_E(\\complement_E F)\\) vaut :",
       choices: ["\\(\\varnothing\\)", "\\(F\\)", "\\(E\\)"],
       correct: 1,
       why: "\\(\\complement_E(\\complement_E F) = F\\) — نتيجة مباشرة لقاعدة «نفي النفي يعيد الأصل» \\((\\text{non}((\\text{non } P)) \\Leftrightarrow P\\). (الفقرة: Opérations sur les ensembles)"
@@ -98,22 +98,22 @@ window.QCM_CONTENT = {
     /* ---------- Démonstrations ---------- */
     {
       sec: "demonstrations",
-      q: "في برهان بالتراجع (récurrence) نسيان التمهيد (initialisation) يجعل البرهان:",
+      q: "Dans une démonstration par récurrence, oublier l'initialisation rend la démonstration :",
       choices: [
-        "صحيحاً إذا كانت الحالة الأولى بديهية",
-        "غير صحيح — التمهيد خطوة إجبارية",
-        "صحيحاً لأن التوارث وحده كافٍ",
+        "correcte si le premier cas est évident",
+        "incorrecte — l'initialisation est une étape obligatoire",
+        "correcte car l'hérédité seule suffit",
       ],
       correct: 1,
       why: "لا بداية بلا درجة انطلاق: التمهيد يثبت \\(P(n_0)\\) والتوارث ينقل الصحة درجة درجة. تراجع بلا initialisation ليس برهاناً — والمُصحِّح يخصّص له نقطة مستقلة. (الفقرة: Grands types de démonstrations)"
     },
     {
       sec: "demonstrations",
-      q: "لإثبات «لا يوجد» أو «مستحيل» (مثل \\(\\sqrt{3} \\notin \\mathbb{Q}\\)) الطريقة الأنسب عادة هي:",
+      q: "Pour démontrer une « non-existence » ou une « impossibilité » (comme \\(\\sqrt{3} \\notin \\mathbb{Q}\\)), la méthode la plus adaptée en général est :",
       choices: [
-        "التراجع (récurrence)",
-        "التحليل والتركيب (analyse-synthèse)",
-        "البرهان بالخلف (l'absurde)",
+        "la récurrence",
+        "l'analyse-synthèse",
+        "le raisonnement par l'absurde",
       ],
       correct: 2,
       why: "قاعدة الاختيار: إثبات استحالة ← خلف. نفترض العكس ثم نخرج بتناقض من الشكل \\(Q\\ \\text{ET}\\ (\\text{NON } Q)\\). (الفقرة: Grands types de démonstrations)"
@@ -122,18 +122,18 @@ window.QCM_CONTENT = {
     /* ---------- Applications ---------- */
     {
       sec: "applications",
-      q: "التطبيق \\(u : E \\to F\\) حقن (injectif) يعني:",
+      q: "L'application \\(u : E \\to F\\) est injective signifie :",
       choices: [
-        "كل عنصر من \\(F\\) له أصل على الأقل",
-        "كل عنصر من \\(F\\) له أكثر من أصل مستحيلة: \\(u(x_1) = u(x_2) \\Rightarrow x_1 = x_2\\)",
-        "كل عنصر من \\(F\\) له أصل واحد بالضبط",
+        "chaque élément de \\(F\\) a au moins un antécédent",
+        "chaque élément de \\(F\\) a au plus un antécédent : \\(u(x_1) = u(x_2) \\Rightarrow x_1 = x_2\\)",
+        "chaque élément de \\(F\\) a exactement un antécédent",
       ],
       correct: 1,
       why: "الحقن = au plus un antécédent (على الأكثر أصل واحد). السرجية = au moins (على الأقل). والتقابل = بالضبط واحد. الثلاثية تحفظ بهذا الترتيب. (الفقرة: Applications)"
     },
     {
       sec: "applications",
-      q: "إذا كان \\(u\\) و \\(v\\) تقابلين، فإن معاكس المركب هو:",
+      q: "Si \\(u\\) et \\(v\\) sont bijectives, l'inverse de la composée est :",
       choices: [
         "\\((v \\circ u)^{-1} = v^{-1} \\circ u^{-1}\\)",
         "\\((v \\circ u)^{-1} = u^{-1} \\circ v^{-1}\\)",
@@ -144,11 +144,11 @@ window.QCM_CONTENT = {
     },
     {
       sec: "applications",
-      q: "الرمز \\(u^{-1}(B)\\) عندما \\(B \\subset F\\) (الصورة العكسية للمجموعة B):",
+      q: "Le symbole \\(u^{-1}(B)\\) lorsque \\(B \\subset F\\) (l'image réciproque de l'ensemble B) :",
       choices: [
-        "يُعرَّف فقط عندما يكون u تقابلاً",
-        "يُعرَّف لكل تطبيق u حتى لو لم يكن تقابلاً",
-        "يساوي دائماً \\(\\varnothing\\)",
+        "n'est défini que lorsque u est bijective",
+        "est défini pour toute application u, même non bijective",
+        "vaut toujours \\(\\varnothing\\)",
       ],
       correct: 1,
       why: "\\(u^{-1}(B) = \\{x \\in E \\mid u(x) \\in B\\}\\) مجموعة أصول، معرَّفة لكل تطبيق — لا تخلط بينها وبين التطبيق المعاكس \\(u^{-1}\\) الذي يستوجب التقابل. أخطر لبس في فقرة التطبيقات. (الفقرة: Applications)"
@@ -157,33 +157,33 @@ window.QCM_CONTENT = {
     /* ---------- Relations ---------- */
     {
       sec: "relations",
-      q: "علاقة التكافؤ تتطلب الخصائص:",
+      q: "Une relation d'équivalence exige les propriétés :",
       choices: [
-        "متابكية + لامتناظرة + انتقالية",
-        "متابكية + تناظرية + انتقالية",
-        "تناظرية + انتقالية فقط",
+        "réflexive + antisymétrique + transitive",
+        "réflexive + symétrique + transitive",
+        "symétrique + transitive seulement",
       ],
       correct: 1,
       why: "التكافؤ: réflexive + symétrique + transitive. أما الترتيب فالفارق كلمة واحدة: symétrique ← antisymétrique. (الفقرة: Relations binaires)"
     },
     {
       sec: "relations",
-      q: "علاقة الاحتواء \\(\\subset\\) على \\(\\mathcal{P}(E)\\) هي علاقة ترتيب:",
+      q: "La relation d'inclusion \\(\\subset\\) sur \\(\\mathcal{P}(E)\\) est une relation d'ordre :",
       choices: [
-        "كلي (total)",
-        "جزئي (partial) — مثل \\(\\{1\\)\\} و \\(\\{2\\}\\) غير قابلتين للمقارنة",
-        "ليست علاقة ترتيب أصلاً",
+        "total",
+        "partiel — par exemple \\(\\{1\\)\\} et \\(\\{2\\}\\) ne sont pas comparables",
+        "n'est pas une relation d'ordre du tout",
       ],
       correct: 1,
       why: "الاحتواء ترتيب جزئي: يوجد زوجان غير قابلين للمقارنة مثل \\(\\{1\\}\\) و \\(\\{2\\}\\) — لا يحتوي أي منهما الآخر. بينما \\(\\le\\) على \\(\\mathbb{R}\\) ترتيب كلي. (الفقرة: Relations binaires)"
     },
     {
       sec: "relations",
-      q: "أصناف التكافؤ لعلاقة تكافؤ على E تشكل دائماً:",
+      q: "Les classes d'équivalence d'une relation d'équivalence sur E forment toujours :",
       choices: [
-        "مجموعة أجزاء متقاطعة تغطي E",
-        "تقسيماً (partition): غير فارغة، متباينة اثنين اثنين، واتحادها E",
-        "مجموعة \\(\\mathcal{P}(E)\\) كاملة",
+        "une famille de parties qui se chevauchent et recouvrent E",
+        "une partition : non vides, deux à deux disjointes, et d'union E",
+        "tout l'ensemble \\(\\mathcal{P}(E)\\)",
       ],
       correct: 1,
       why: "النظرية المركزية: أصناف التكافؤ تشكل تقسيماً — كل عنصر في صنف واحد بالضبط (بفضل المتابكية)، وصنفان إما يتساويان أو يتباعدان. (الفقرة: Relations binaires)"
