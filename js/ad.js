@@ -48,7 +48,6 @@
       "مرحباً يونس، أنا " + adName() + "، أريد الاستفسار عن خدمات Unessstudy.",
       "الخدمة المطلوبة: ...\nتفاصيل الطلب: ..."
     ];
-    if (offerActive) lines.push(CONFIG.AD_MSG_DISCOUNT);
     return lines.join("\n");
   }
 
