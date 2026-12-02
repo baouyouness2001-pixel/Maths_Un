@@ -11,6 +11,12 @@ test.describe("Uness UI smoke checks", () => {
     await page.locator("#start-btn").click();
     await expect(page.locator("#home")).toBeVisible({ timeout: 10000 });
     await expect(page.locator("#welcome")).toBeHidden();
+    await expect(page.locator(".soon")).toContainText("البحث داخل الموقع");
+    await expect(page.locator(".soon")).toContainText("Programmation en langage C");
+    await expect(page.locator(".soon")).not.toContainText("محتوى الشابتر 2");
+    await expect(page.locator(".soon")).not.toContainText("QCM لكل فقرة");
+    await expect(page.locator(".soon")).not.toContainText("Mode Examen");
+    await expect(page.locator(".soon")).not.toContainText("تُبنى بعد إكمال محتوى الشوابتر");
     await expect(page.locator('.chap-card[data-chap="chap1"] a[download]')).toHaveAttribute("href", /Resume_Chap1_Youness_Baou\.pdf/);
     await expect(page.locator('.chap-card[data-chap="chap2"] a[download]')).toHaveAttribute("href", /Resume_Chap2_Youness_Baou\.pdf/);
     await expect(page.locator('.chap-card[data-chap="chap3"] a[href*="chap3"]')).toHaveCount(0);
@@ -21,6 +27,7 @@ test.describe("Uness UI smoke checks", () => {
     await page.locator("#menu-btn").click();
     await expect(page.locator("#menu-panel")).toHaveClass(/show/);
     await page.locator("#menu-close").click();
+    await expect(page.locator("#menu-panel")).toHaveCSS("pointer-events", "none");
     await page.locator("#theme-btn").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.reload();

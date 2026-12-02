@@ -2,17 +2,9 @@ name: UI smoke tests
 
 on:
   push:
-    branches: [ad-and-chap2]
+    branches: [main]
   pull_request:
     branches: [main]
-    paths:
-      - "*.html"
-      - "css/**"
-      - "js/**"
-      - "assets/**"
-      - "vendor/**"
-      - "tests/ui-smoke.spec.cjs"
-      - ".github/workflows/ui-smoke.yml"
 
 jobs:
   browser-smoke:

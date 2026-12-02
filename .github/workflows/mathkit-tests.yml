@@ -2,14 +2,9 @@ name: MathKit tests
 
 on:
   push:
-    branches: [ad-and-chap2]
+    branches: [main]
   pull_request:
     branches: [main]
-    paths:
-      - "vendor/mathkit/**"
-      - "tests/**"
-      - "js/calculator.js"
-      - ".github/workflows/mathkit-tests.yml"
 
 jobs:
   mathkit:

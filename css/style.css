@@ -293,13 +293,21 @@ body::-webkit-scrollbar-track{ background:transparent; }
   position:fixed; top:0; bottom:0; inset-inline-start:0; z-index:90;
   width:min(400px, 92vw);
   background:var(--card); border-inline-end:1px solid var(--border);
-  transform:translateX(110%); /* RTL: ينزلق من اليمين */
-  transition:transform .3s cubic-bezier(.22,.9,.3,1);
+  transform:translateX(110%);
+  visibility:hidden;
+  pointer-events:none;
+  transition:transform .3s cubic-bezier(.22,.9,.3,1), visibility 0s linear .3s;
   display:flex; flex-direction:column;
   box-shadow:var(--shadow);
 }
+/* The closed drawer must not cover or intercept the page beneath it. */
 [dir="rtl"] .menu-panel{ transform:translateX(110%); }
-.menu-panel.show{ transform:translateX(0) !important; }
+.menu-panel.show{
+  transform:translateX(0) !important;
+  visibility:visible;
+  pointer-events:auto;
+  transition:transform .3s cubic-bezier(.22,.9,.3,1), visibility 0s;
+}
 .menu-head{
   display:flex; align-items:center; gap:12px;
   padding:16px 18px; border-bottom:1px solid var(--border);
