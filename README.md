@@ -1,8 +1,8 @@
-# Maths_Un — Algèbre 1
+# Unesstudy — Algèbre 1
 
 موقع تعليمي لمادة **Algèbre 1 (M112)** — FST Errachidia، جامعة مولاي إسماعيل، السنة الجامعية 2026/2027.
 
-**الموقع المنشور:** https://baouyouness2001-pixel.github.io/Maths_Un/
+**الموقع المنشور:** https://baouyouness2001-pixel.github.io/Unesstudy/
 
 ## بدء الاستخدام
 - افتح `index.html` مباشرة في المتصفح، أو افتح رابط الموقع المنشور.
