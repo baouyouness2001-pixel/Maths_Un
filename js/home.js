@@ -14,9 +14,13 @@
 
 (function(){
 
-  /* ---------- ملء المعلومات الثابتة ---------- */
+  /* ---------- ملء المعلومات الثابتة ----------
+     ملاحظة: سطرا «gate-tag» و«gate-sub2» حُذفا من شاشة الدخول،
+     لذا صار العنصر #gate-year غير موجود — الحارس يمنع خطأ JS
+     كان سيُوقف بقيّة دالة الإقلاع (زر «ابدأ» وحقول الأحداث). */
   function fillStatic(){
-    $("#gate-year").textContent = CONFIG.academicYear;
+    const gateYear = $("#gate-year");
+    if(gateYear) gateYear.textContent = CONFIG.academicYear;
     $("#hero-year").textContent = CONFIG.academicYear;
   }
 
@@ -124,7 +128,7 @@
      كل أداة تظهر نشطة فقط إذا كانت متوفرة فعلاً في data.js. */
   function toolBtnHTML(c, key, labelFr, labelAr, href, icon, locked){
     const state = (c.tools && c.tools[key] !== undefined) ? c.tools[key] : false;
-    /* "hidden" → لا زر إطلاقاً (مثل TD والفشيت في الشابتر 2) */
+    /* "hidden" → لا زر إطلاقاً (مثل TD في الشابتر 2) */
     if(state === "hidden") return "";
     const ok = !locked && !!state;
     return ok
