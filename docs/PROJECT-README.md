@@ -3,7 +3,7 @@
 موقع تعليمي ثابت (Static) لمادة **Algèbre 1 (M112)** — FST الراشيدية، جامعة مولاي إسماعيل.
 السنة الجامعية: **2026/2027** — يعمل **بدون إنترنت** بعد أول زيارة، بلا حساب وبلا إعلانات.
 
-الرابط المباشر: https://baouyouness2001-pixel.github.io/Maths_Un/
+الرابط المباشر: https://baouyouness2001-pixel.github.io/Unesstudy/
 
 ---
 
@@ -74,7 +74,7 @@
 ## 5) بنية المشروع
 
 ```
-Maths_Un/
+Unesstudy/
 ├── index.html          ← الرئيسية + شاشة الدخول بالاسم + بطاقات الشوابتر
 ├── section.html        ← صفحة الفقرة (السلايدات + أزرار الأدوات)
 ├── flashcards.html     ← بطاقات المراجعة
@@ -134,7 +134,7 @@ Maths_Un/
 ## 7) النشر
 
 الموقع منشور حالياً على **GitHub Pages**:
-`https://baouyouness2001-pixel.github.io/Maths_Un/`
+`https://baouyouness2001-pixel.github.io/Unesstudy/`
 
 لتحديث الموقع: ارفع الملفات المعدلة إلى المستودع (Edit أو Upload files) وانتظر دقيقة
 حتى يعاد البناء تلقائياً.
