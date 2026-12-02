@@ -93,3 +93,121 @@ test.describe("Uness UI smoke checks", () => {
     await expect(page.locator(".chapters-grid")).toBeVisible();
   });
 });
+
+test.describe("Side menu anchoring and French flashcard badges", () => {
+  const ARABIC = /[\u0600-\u06FF]/;
+
+  async function openMenuAndGetRect(page) {
+    await page.locator("#menu-btn").click();
+    await expect(page.locator("#menu-panel")).toHaveClass(/show/);
+    // The drawer slides in with a 0.3s transform transition: poll until it
+    // rests flush with the right edge instead of measuring mid-animation.
+    await expect.poll(async () => page.evaluate(() => {
+      const r = document.getElementById("menu-panel").getBoundingClientRect();
+      return Math.abs(r.right - document.documentElement.clientWidth) + Math.abs(r.top);
+    }), { timeout: 3000, message: "menu panel should rest flush with the right edge" }).toBeLessThanOrEqual(1);
+    return page.evaluate(() => {
+      const r = document.getElementById("menu-panel").getBoundingClientRect();
+      return {
+        top: r.top, bottom: r.bottom, left: r.left, right: r.right,
+        width: r.width, height: r.height,
+        vw: document.documentElement.clientWidth,
+        vh: document.documentElement.clientHeight
+      };
+    });
+  }
+
+  test("menu drawer is a full-height side panel flush with the right edge (desktop, RTL home)", async ({ page }) => {
+    await page.setViewportSize({ width: 1365, height: 900 });
+    await page.goto(`${BASE_URL}/`);
+    await page.locator("#name-input").fill("Menu Tester");
+    await page.locator("#start-btn").click();
+    await expect(page.locator("#home")).toBeVisible({ timeout: 10000 });
+    const r = await openMenuAndGetRect(page);
+    expect(Math.abs(r.top), "panel touches the top edge").toBeLessThanOrEqual(1);
+    expect(Math.abs(r.bottom - r.vh), "panel spans the full height").toBeLessThanOrEqual(1);
+    expect(Math.abs(r.right - r.vw), "panel is flush with the right edge (RTL)").toBeLessThanOrEqual(1);
+    expect(r.width).toBeGreaterThan(200);
+    await page.locator("#menu-close").click();
+    await expect(page.locator("#menu-panel")).not.toHaveClass(/show/);
+  });
+
+  test("hidden menu panel never strands in the middle of LTR pages (tools, QCM, flashcards)", async ({ page }) => {
+    await page.setViewportSize({ width: 1365, height: 900 });
+    for (const path of ["tools.html", "qcm.html?chap=chap1", "flashcards.html?chap=chap1"]) {
+      await page.goto(`${BASE_URL}/${path}`);
+      await expect(page.locator("#menu-btn")).toBeVisible({ timeout: 10000 });
+      const hidden = await page.evaluate(() => {
+        const r = document.getElementById("menu-panel").getBoundingClientRect();
+        return { left: r.left, right: r.right, vw: document.documentElement.clientWidth };
+      });
+      expect(hidden.left, `hidden panel must be fully off-screen on ${path}`).toBeGreaterThanOrEqual(hidden.vw - 1);
+      const shown = await openMenuAndGetRect(page);
+      expect(Math.abs(shown.top), `panel top edge on ${path}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(shown.bottom - shown.vh), `panel full height on ${path}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(shown.right - shown.vw), `panel flush right edge on ${path}`).toBeLessThanOrEqual(1);
+      await page.locator("#menu-close").click();
+      await expect(page.locator("#menu-panel")).not.toHaveClass(/show/);
+    }
+  });
+
+  test("menu drawer stays a full-height side panel on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE_URL}/tools.html`);
+    await expect(page.locator("#menu-btn")).toBeVisible({ timeout: 10000 });
+    const r = await openMenuAndGetRect(page);
+    expect(Math.abs(r.top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(r.bottom - r.vh)).toBeLessThanOrEqual(1);
+    expect(Math.abs(r.right - r.vw)).toBeLessThanOrEqual(1);
+    expect(r.width, "mobile panel width = min(400px, 92vw)").toBeGreaterThan(250);
+    await page.locator("#menu-close").click();
+  });
+
+  test("flashcard mark badges display in French on both chapters", async ({ page }) => {
+    for (const chap of ["chap1", "chap2"]) {
+      await page.goto(`${BASE_URL}/flashcards.html?chap=${chap}`);
+      const card = page.locator("#fc-card");
+      await expect(card).toBeVisible({ timeout: 10000 });
+      await page.locator("#fc-flip").click();
+      await expect(card).toHaveClass(/flipped/);
+      const markRow = page.locator("#fc-mark");
+      if (await markRow.isHidden()) await card.click();
+      await expect(markRow).toBeVisible();
+      await page.locator("#fc-known").click();
+      await expect(card).toHaveClass(/known/);
+      let badge = await page.evaluate(() => getComputedStyle(document.querySelector("#fc-card .fc-front"), "::after").content);
+      expect(badge, "known badge is French").toContain("Je connais");
+      expect(badge, "known badge has no Arabic").not.toMatch(ARABIC);
+      await page.locator("#fc-unknown").click();
+      await expect(card).toHaveClass(/unknown/);
+      badge = await page.evaluate(() => getComputedStyle(document.querySelector("#fc-card .fc-front"), "::after").content);
+      expect(badge, "unknown badge is French").toContain("À revoir");
+      expect(badge, "unknown badge has no Arabic").not.toMatch(ARABIC);
+    }
+  });
+
+  test("QCM explanation below the question stays Arabic", async ({ page }) => {
+    await page.goto(`${BASE_URL}/qcm.html?chap=chap2`);
+    await expect(page.locator(".qcm-choice").first()).toBeVisible({ timeout: 10000 });
+    await page.locator(".qcm-choice").first().click();
+    await expect(page.locator("#qcm-explain")).toBeVisible();
+    const txt = await page.locator(".qcm-explain-ar").innerText();
+    expect(txt.trim().length, "Arabic explanation is present").toBeGreaterThan(0);
+    expect(txt).toMatch(ARABIC);
+  });
+
+  test("key pages load with no console errors and no failed requests", async ({ page }) => {
+    const consoleErrors = [];
+    const failed = [];
+    page.on("console", m => { if (m.type() === "error") consoleErrors.push(m.text()); });
+    page.on("response", r => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
+    for (const path of ["", "tools.html", "qcm.html?chap=chap1", "qcm.html?chap=chap2",
+                        "flashcards.html?chap=chap1", "flashcards.html?chap=chap2",
+                        "fiche.html?chap=chap1", "fiche.html?chap=chap2"]) {
+      await page.goto(`${BASE_URL}/${path}`);
+      await page.waitForTimeout(300);
+    }
+    expect(failed, "no request should fail with 4xx/5xx").toEqual([]);
+    expect(consoleErrors, "no console errors").toEqual([]);
+  });
+});
