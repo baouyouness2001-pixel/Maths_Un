@@ -1,78 +1,139 @@
-# Repository Agent Instructions
+# AGENTS.md — Mandatory Development, Testing & Deployment Rules
 
-These instructions apply to every task in this repository. Read this file before inspecting or changing code.
+These rules apply to every task in this repository and are binding for every agent or developer working on it. Read this file before every task and keep these instructions active for all future changes.
 
-## Mission
-Deliver correct, tested, safely integrated changes to the live Algebra 1 learning website. Editing or committing code alone does not complete a task. Preserve the existing site, content, visual design, and working features unless the user explicitly requests a change.
+- Repository: https://github.com/baouyouness2001-pixel/Maths_Un
+- Live website: https://baouyouness2001-pixel.github.io/Maths_Un/
 
-## 1. Understand before editing
-- Inspect the current branch, working tree, latest main commit, relevant files, and existing workflows before starting.
-- Read the complete relevant implementation and its callers before changing it.
-- Trace HTML elements, IDs, selectors, imports, data registrations, routes, assets, and event handlers affected by the change.
-- Do not assume an element or file exists. Check for null DOM references and handle optional elements safely.
-- Identify possible regressions and dependencies before editing.
-- Do not introduce a new framework, build system, dependency, or package manager unless the task requires it.
+Your responsibility is NOT just to modify code. Your responsibility is to deliver working, tested and safely deployed changes.
 
-## 2. Git safety
-- Never commit directly to main. Create a focused task branch from the latest main.
-- Keep changes small and limited to the requested scope. Do not overwrite unrelated work or blindly merge divergent branches.
-- Review the complete diff before opening a PR. Remove accidental files, generated artifacts, secrets, and unrelated edits.
-- Open a PR targeting main and verify its base/head and mergeability.
-- Do not force-push, rewrite shared history, delete branches, or bypass failing checks.
-- Create a backup branch before risky migrations or broad refactors.
-- Merge only after required checks pass and the diff has been reviewed. If checks fail, diagnose and fix the cause; never weaken or delete a test merely to obtain a green result.
+## 1. Permanent project instructions
+- Create and keep this root-level `AGENTS.md` file containing these rules.
+- Read and follow it before every task.
+- Keep these instructions active for all future changes.
+- Update it only when necessary, without removing important safeguards.
 
-## 3. Required checks before merge
-Use the checks that actually exist in this repository; do not claim a build command exists when no package/build configuration is present.
+## 2. Before changing anything
+- Inspect the existing project structure and understand how the relevant feature works.
+- Read all related files before editing.
+- Identify dependencies and possible side effects.
+- Check the current Git branch and latest commit.
+- Never assume that an element, function, selector or file exists without verifying it.
+- Preserve existing features and design unless the user explicitly requests changes.
 
-At minimum, when application code or site content changes:
-1. Run JavaScript syntax checks on affected JS files (and the repository-wide syntax check where available).
-2. Run the existing MathKit test suite when relevant; preferably run all existing automated tests.
-3. Run the Playwright UI smoke suite.
-4. Test the changed feature and nearby user flows.
-5. Check browser console errors and failed network requests.
-6. Check desktop and mobile layouts, including horizontal overflow.
-7. Check for missing assets, broken links, invalid selectors, missing DOM elements, and runtime initialization failures.
-8. Review the final diff and ensure no unrelated files changed.
+## 3. Safe Git workflow
+- NEVER work directly on `main`.
+- Create a dedicated branch for every task.
+- Make small, focused commits.
+- Never merge a heavily diverged branch blindly.
+- Before merging, inspect the complete diff and check for unrelated changes.
+- Create a backup before risky or large changes.
+- Use Pull Requests and verify that they are mergeable.
+- Never force-push or overwrite existing work without explicit authorization.
 
-For HTML/CSS/content-only changes, run the browser smoke suite and relevant link/content checks. For workflow/configuration changes, validate the workflow syntax and inspect the Actions run.
+## 4. Mandatory testing before merging
 
-If a test cannot be run, state exactly why and leave the PR unmerged unless the user explicitly authorizes a documented exception.
+After every code change:
 
-## 4. Regression checklist
-Choose checks relevant to the change, and protect existing functionality:
-- Welcome screen, name input, and start button.
-- Homepage cards and navigation/menu.
-- Chapter 1 and Chapter 2 fiches, exercises, QCM, and flashcards.
-- Calculator, MathKit, and tools.
-- PDF links and existing learning content.
-- Desktop and mobile responsive behavior.
-Do not state that unrelated features were tested unless they were actually tested.
+1. Check JavaScript syntax and imports.
+2. Check for missing files, missing elements, invalid selectors and undefined variables.
+3. Check that all modified features initialize correctly.
+4. Run all available project tests.
+5. Run the production build.
+6. Launch the website locally.
+7. Test the website using a real browser (Playwright or equivalent).
+8. Test both desktop and mobile layouts.
+9. Check browser Console for JavaScript errors.
+10. Check Network for missing files, failed requests and 404 errors.
+11. Test the affected feature and important existing features.
 
-## 5. Deployment and live verification
-- After merge, verify the GitHub Pages deployment workflow/run and its final status.
-- Open the production site at https://baouyouness2001-pixel.github.io/Maths_Un/.
-- Verify that the deployed commit includes the intended change and test the affected feature on production.
-- Check production console/network errors when browser access is available.
-- A successful deployment only proves deployment completed; it does not prove the website is functionally correct.
-- If production verification fails, investigate and fix through a new branch, then redeploy and verify again.
+Pay special attention to initialization errors: one missing HTML element must not crash the entire application.
 
-## 6. Honesty and completion criteria
-Never say "fixed", "tested", "merged", or "deployed" unless the corresponding action/result has been verified. Never invent test results.
-A task is complete only when the implementation is reviewed, required tests pass, the PR is safely merged, deployment succeeds, and the live change is verified. If any step remains incomplete, report the task as incomplete and name the blocker.
+If a test fails:
+- DO NOT merge.
+- Identify the actual cause.
+- Fix it.
+- Run the failed test again.
+- Repeat until all required checks pass.
 
-## 7. Final report
-For every task, report:
-- What changed and which files changed.
-- Branch and PR link.
-- Exact checks run and pass/fail/skipped status.
-- Whether desktop/mobile browser tests passed.
-- Whether merge and deployment succeeded.
-- Whether the production website was verified.
-- Any remaining risks or blockers.
+Never disable or weaken a test just to make it pass.
 
-## 8. Project-specific constraints
-- This is a static website hosted on GitHub Pages. Do not assume npm scripts or a package.json exist; inspect the repository first.
+## 5. Regression protection
+
+Before merging, verify that unrelated features still work, including:
+
+- Homepage and welcome screen.
+- Name input and start button.
+- Main navigation and menu.
+- Chapter 1 and Chapter 2.
+- Fiches, exercises and QCM.
+- French flashcards.
+- Calculator and MathKit.
+- PDF access and existing content.
+
+Only test features relevant to the project, but never assume that existing functionality is unaffected.
+
+## 6. Deployment verification
+
+After merging:
+
+- Verify that GitHub Pages deployment completed successfully.
+- Open the actual production website.
+- Verify that the latest changes are visible.
+- Test the affected feature again on the deployed website.
+- Check the browser Console and Network.
+- Confirm that the deployed version corresponds to the latest `main` commit.
+
+A successful deployment does NOT automatically mean that the website works correctly.
+
+If the production website is broken:
+- Investigate immediately.
+- Fix the issue through a new branch.
+- Test the fix.
+- Deploy again.
+- Verify the production website again.
+
+## 7. Strict honesty
+
+NEVER say:
+- "Done" when you only edited files.
+- "Fixed" when you have not tested the fix.
+- "Everything works" when browser tests are incomplete.
+- "Deployed successfully" without checking the deployment result.
+
+If you cannot perform a required test, explain exactly what prevented it. Never invent test results.
+
+## 8. Final report
+
+After every task, provide:
+
+- What was changed.
+- Files modified.
+- Branch and Pull Request.
+- Tests performed and their actual results.
+- Whether browser tests passed.
+- Whether deployment succeeded.
+- Whether the live website was verified.
+- Any remaining problems.
+
+## MOST IMPORTANT RULE
+
+A task is NOT complete just because the code was changed or committed.
+
+A task is complete ONLY when:
+1. The implementation is correct.
+2. Required tests pass.
+3. Existing functionality is preserved.
+4. The changes are safely merged.
+5. Deployment succeeds.
+6. The actual live website is verified.
+
+Your priority is website stability, correctness and safety — NOT speed.
+
+## Appendix — Project-specific constraints (kept from the original instructions)
+
+- This is a static website hosted on GitHub Pages (deploy from `main`). Do not assume npm scripts or a package.json exist; inspect the repository first. The automated checks currently available are `node --check` syntax checks, `node tests/mathkit.test.js`, and the Playwright UI suite `npx playwright test tests/ui-smoke.spec.cjs` (see `.github/workflows/`). "Run the production build" therefore means: verify the static site serves correctly from a local server and that GitHub Pages deploys the latest `main`.
 - Keep the existing plain HTML/CSS/JavaScript architecture unless explicitly asked to change it.
-- Preserve the French QCM and flashcards and existing chapter content.
+- Content locks (`locked: true` for chapters 3 and 4 in `js/config.js`) must never be unlocked.
+- Preserve the French QCM and flashcards UI and the Arabic explanations below QCM questions.
 - Never expose credentials, tokens, private user data, or secrets in source code, logs, commits, or reports.
