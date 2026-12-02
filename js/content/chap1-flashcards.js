@@ -15,171 +15,171 @@ window.FC_CONTENT = {
     /* ---------- Logique (الاستدلال) ---------- */
     {
       sec: "raisonnement", tag: "Logique — Implication",
-      q: "ما معنى \\(P \\Rightarrow Q\\) بالضبط؟",
-      a: "\\(P \\Rightarrow Q\\) هي اختصار \\((\\text{NON } P)\\ \\text{OU}\\ Q\\).\nعملياً: إذا كان \\(P\\) صحيحاً فلا بد أن يكون \\(Q\\) صحيحاً؛ وإذا كان \\(P\\) خاطئاً فالاستلزام صحيح تلقائياً ولا يطالبك بشيء."
+      q: "Que signifie exactement \\(P \\Rightarrow Q\\) ?",
+      a: "\\(P \\Rightarrow Q\\) est l'abréviation de \\((\\text{NON } P)\\ \\text{OU}\\ Q\\).\nConcrètement : si \\(P\\) est vraie, alors \\(Q\\) doit être vraie ; si \\(P\\) est fausse, l'implication est automatiquement vraie et n'exige rien de vous."
     },
     {
       sec: "raisonnement", tag: "Logique — Négation",
-      q: "ما نفي الاستلزام \\(P \\Rightarrow Q\\)؟",
-      a: "نفيه هو: \\(P\\ \\text{ET}\\ (\\text{NON } Q)\\).\nأي يكفي مثال واحد يكون فيه \\(P\\) صحيحاً و \\(Q\\) خاطئاً في نفس الوقت لهدم الاستلزام."
+      q: "Quelle est la négation de l'implication \\(P \\Rightarrow Q\\) ?",
+      a: "Sa négation est : \\(P\\ \\text{ET}\\ (\\text{NON } Q)\\).\nAutrement dit, un seul exemple où \\(P\\) est vraie et \\(Q\\) fausse en même temps suffit à démolir l'implication."
     },
     {
       sec: "raisonnement", tag: "Logique — Équivalence",
-      q: "ما معنى \\(P \\Leftrightarrow Q\\)؟ وكيف نثبتها؟",
-      a: "هي اختصار \\((P \\Rightarrow Q)\\ \\text{ET}\\ (Q \\Rightarrow P)\\).\nلإثباتها نثبت الاتجاهين معاً كخطوتين منفصلتين بعنوانين — إثبات اتجاه واحد لا يكفي أبداً."
+      q: "Que signifie \\(P \\Leftrightarrow Q\\) ? Et comment la démontrer ?",
+      a: "C'est l'abréviation de \\((P \\Rightarrow Q)\\ \\text{ET}\\ (Q \\Rightarrow P)\\).\nPour la démontrer, on démontre les deux sens, comme deux étapes séparées avec leurs titres — démontrer un seul sens ne suffit jamais."
     },
     {
       sec: "raisonnement", tag: "Logique — Contraposée",
-      q: "ما المتضادة (contraposée) لـ \\(P \\Rightarrow Q\\)؟ وهل تكافئها؟",
-      a: "المتضادة هي \\((\\text{NON } Q) \\Rightarrow (\\text{NON } P)\\).\nنعم تكافئ الأصل دائماً: \\(P \\Rightarrow Q\\) صحيحة إذا وفقط إذا كانت متضادتها صحيحة."
+      q: "Quelle est la contraposée de \\(P \\Rightarrow Q\\) ? Équivaut-elle à l'implication ?",
+      a: "La contraposée est \\((\\text{NON } Q) \\Rightarrow (\\text{NON } P)\\).\nOui, elle équivaut toujours à l'originale : \\(P \\Rightarrow Q\\) est vraie si et seulement si sa contraposée est vraie."
     },
     {
       sec: "raisonnement", tag: "Logique — Réciproque",
-      q: "ما العكس (réciproque) لـ \\(P \\Rightarrow Q\\)؟ وهل تكافئها؟",
-      a: "العكس هو \\(Q \\Rightarrow P\\).\nلا تكافئ الأصل تلقائياً — مثال: \\(x = 2\\) يستلزم \\(x^2 = 4\\) لكن عكسه خاطئ لأن \\(x\\) قد يكون \\(-2\\)."
+      q: "Quelle est la réciproque de \\(P \\Rightarrow Q\\) ? Équivaut-elle à l'implication ?",
+      a: "La réciproque est \\(Q \\Rightarrow P\\).\nElle n'équivaut pas automatiquement à l'originale — exemple : \\(x = 2\\) implique \\(x^2 = 4\\), mais sa réciproque est fausse car \\(x\\) pourrait être \\(-2\\)."
     },
     {
       sec: "raisonnement", tag: "Logique — Quantificateurs",
-      q: "ما نفي «\\(\\forall\\)» وما نفي «\\(\\exists\\)»؟",
-      a: "نفي «لكل» هو «يوجد»: \\(\\forall\\) ← \\(\\exists\\).\nونفي «يوجد» هو «لكل»: \\(\\exists\\) ← \\(\\forall\\).\nوفي النفي يتبدل «و» مع «أو»."
+      q: "Quelle est la négation de « \\(\\forall\\) » et celle de « \\(\\exists\\) » ?",
+      a: "La négation de « pour tout » est « il existe » : \\(\\forall\\) devient \\(\\exists\\).\nLa négation de « il existe » est « pour tout » : \\(\\exists\\) devient \\(\\forall\\).\nEt sous la négation, « ET » s'échange avec « OU »."
     },
     {
       sec: "raisonnement", tag: "Logique — Prédicats",
-      q: "ما نفي «\\(\\forall x \\in E,\\ P(x) \\Rightarrow Q(x)\\)»؟",
-      a: "نفيها: \\(\\exists x \\in E,\\ P(x)\\ \\text{ET}\\ (\\text{NON } Q(x))\\).\nأي يوجد مثال يكون فيه الأول صحيحاً والثاني خاطئاً."
+      q: "Quelle est la négation de « \\(\\forall x \\in E,\\ P(x) \\Rightarrow Q(x)\\) » ?",
+      a: "Sa négation : \\(\\exists x \\in E,\\ P(x)\\ \\text{ET}\\ (\\text{NON } Q(x))\\).\nAutrement dit, il existe un exemple où la première est vraie et la seconde fausse."
     },
 
     /* ---------- Ensembles (المجموعات) ---------- */
     {
       sec: "ensembles", tag: "Ensembles — Inclusion",
-      q: "ماذا يعني \\(F \\subset E\\)؟",
-      a: "يعني \\(\\forall x \\in F,\\ x \\in E\\): كل عنصر من \\(F\\) موجود في \\(E\\).\nلا يُشترط أن تكون \\(F\\) أصغر — قد تساوي \\(E\\)."
+      q: "Que signifie \\(F \\subset E\\) ?",
+      a: "Cela signifie \\(\\forall x \\in F,\\ x \\in E\\) : chaque élément de \\(F\\) appartient à \\(E\\).\nIl n'est pas exigé que \\(F\\) soit plus petite — elle peut égaler \\(E\\)."
     },
     {
       sec: "ensembles", tag: "Ensembles — Égalité",
-      q: "كيف نثبت أن \\(E = F\\)؟",
-      a: "بالتضمين المزدوج: نثبت \\(E \\subset F\\) ثم \\(F \\subset E\\).\n\\(E = F \\Leftrightarrow (E \\subset F\\ \\text{ET}\\ F \\subset E)\\) — اتجاه واحد لا يكفي أبداً."
+      q: "Comment démontrer que \\(E = F\\) ?",
+      a: "Par double inclusion : on démontre \\(E \\subset F\\) puis \\(F \\subset E\\).\n\\(E = F \\Leftrightarrow (E \\subset F\\ \\text{ET}\\ F \\subset E)\\) — un seul sens ne suffit jamais."
     },
     {
       sec: "ensembles", tag: "Ensembles — Union / Inter",
-      q: "ترجمة العضوية: \\(x \\in E \\cup F\\) و \\(x \\in E \\cap F\\)؟",
-      a: "\\(x \\in E \\cup F \\Leftrightarrow x \\in E\\ \\text{OU}\\ x \\in F\\) (يكفي واحدة).\n\\(x \\in E \\cap F \\Leftrightarrow x \\in E\\ \\text{ET}\\ x \\in F\\) (الاثنتان معاً).\n«union» = أو، و«inter» = و."
+      q: "Traduction de l'appartenance : \\(x \\in E \\cup F\\) et \\(x \\in E \\cap F\\) ?",
+      a: "\\(x \\in E \\cup F \\Leftrightarrow x \\in E\\ \\text{OU}\\ x \\in F\\) (une seule suffit).\n\\(x \\in E \\cap F \\Leftrightarrow x \\in E\\ \\text{ET}\\ x \\in F\\) (les deux à la fois).\n« union » = OU, et « inter » = ET."
     },
     {
       sec: "ensembles", tag: "Ensembles — Disjoints",
-      q: "متى تكون المجموعتان E و F منفصلتين (disjoints)؟",
-      a: "إذا كان \\(E \\cap F = \\varnothing\\): لا يشتركان في أي عنصر."
+      q: "Quand les ensembles E et F sont-ils disjoints ?",
+      a: "Lorsque \\(E \\cap F = \\varnothing\\) : ils n'ont aucun élément en commun."
     },
     {
       sec: "ensembles", tag: "Ensembles — Distributivité",
-      q: "اذكر خاصيتي التوزيع في المجموعات.",
-      a: "1) \\(A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)\\)\n2) \\(A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)\\)\nالتقاطع يتوزع على الاتحاد والاتحاد يتوزع على التقاطع."
+      q: "Énoncer les deux propriétés de distributivité dans les ensembles.",
+      a: "1) \\(A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)\\)\n2) \\(A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)\\)\nL'intersection se distribue sur l'union, et l'union se distribue sur l'intersection."
     },
     {
       sec: "ensembles", tag: "Ensembles — Différence",
-      q: "ما تعريف \\(E \\setminus F\\)؟ وما صيغته بالمتممة؟",
-      a: "\\(x \\in E \\setminus F \\Leftrightarrow x \\in E\\ \\text{ET}\\ x \\notin F\\).\nوعندما \\(F \\subset E\\) نسميها متممة \\(F\\) في \\(E\\): \\(\\complement_E F\\).\nالصيغة المفيدة: \\(E \\setminus F = E \\cap \\complement_E F\\)."
+      q: "Quelle est la définition de \\(E \\setminus F\\) ? Et sa forme avec le complémentaire ?",
+      a: "\\(x \\in E \\setminus F \\Leftrightarrow x \\in E\\ \\text{ET}\\ x \\notin F\\).\nLorsque \\(F \\subset E\\), on l'appelle le complémentaire de \\(F\\) dans \\(E\\) : \\(\\complement_E F\\).\nForme utile : \\(E \\setminus F = E \\cap \\complement_E F\\)."
     },
     {
       sec: "ensembles", tag: "Ensembles — Complémentaire",
-      q: "ما قيمة متممة المتممة \\(\\complement_E(\\complement_E F)\\)؟",
-      a: "\\(\\complement_E(\\complement_E F) = F\\).\nنفس قاعدة «نفي النفي يعيد الأصل» من فقرة الاستدلال."
+      q: "Que vaut le complémentaire du complémentaire \\(\\complement_E(\\complement_E F)\\) ?",
+      a: "\\(\\complement_E(\\complement_E F) = F\\).\nC'est la même règle que « la négation de la négation redonne l'original » de la partie raisonnement."
     },
     {
       sec: "ensembles", tag: "Ensembles — P(E)",
-      q: "ما هو \\(\\mathcal{P}(E)\\)؟",
-      a: "مجموعة أجزاء \\(E\\): كل عنصر فيها هو مجموعة داخل \\(E\\).\n\\(F \\in \\mathcal{P}(E) \\Leftrightarrow F \\subset E\\).\nانتبه: عنصر من جهة ومجموعة من جهة أخرى."
+      q: "Qu'est-ce que \\(\\mathcal{P}(E)\\) ?",
+      a: "L'ensemble des parties de \\(E\\) : chaque élément est un ensemble inclus dans \\(E\\).\n\\(F \\in \\mathcal{P}(E) \\Leftrightarrow F \\subset E\\).\nAttention : élément d'un côté, ensemble de l'autre."
     },
     {
-      sec: "ensembles", tag: "Ensembles — P(E) عدد الأجزاء",
-      q: "إذا كان \\(E = \\{1, 2\\}\\) اكتب \\(\\mathcal{P}(E)\\).",
-      a: "\\(\\mathcal{P}(E) = \\{\\varnothing, \\{1\\}, \\{2\\}, \\{1,2\\}\\}\\) — 4 أجزاء.\nنصنفها حسب عدد العناصر: فارغة، ثم أحادية (singletons)، ثم \\(E\\) نفسها."
+      sec: "ensembles", tag: "Ensembles — P(E) : nombre de parties",
+      q: "Si \\(E = \\{1, 2\\}\\), écrire \\(\\mathcal{P}(E)\\).",
+      a: "\\(\\mathcal{P}(E) = \\{\\varnothing, \\{1\\}, \\{2\\}, \\{1,2\\}\\}\\) — 4 parties.\nOn les classe par nombre d'éléments : la partie vide, puis les singletons, puis \\(E\\) lui-même."
     },
 
     /* ---------- Démonstrations (البراهين) ---------- */
     {
       sec: "demonstrations", tag: "Preuves — Contraposée",
-      q: "متى نستعمل البرهان بالمتضادة؟",
-      a: "عندما يكون نفي الفرضية أسهل: بدل إثبات \\(P \\Rightarrow Q\\) نثبت \\((\\text{NON } Q) \\Rightarrow (\\text{NON } P)\\).\nمثال: «\\(n^2\\) فردي يستلزم \\(n\\) فردي» تُثبت بالافتراض أن \\(n\\) زوجي."
+      q: "Quand utilise-t-on la démonstration par contraposée ?",
+      a: "Lorsque la négation de l'hypothèse est plus simple : au lieu de démontrer \\(P \\Rightarrow Q\\), on démontre \\((\\text{NON } Q) \\Rightarrow (\\text{NON } P)\\).\nExemple : « \\(n^2\\) impair implique \\(n\\) impair » se démontre en supposant \\(n\\) pair."
     },
     {
       sec: "demonstrations", tag: "Preuves — Absurde",
-      q: "ما مبدأ البرهان بالخلف (l'absurde)؟",
-      a: "نفترض أن المطلوب خاطئاً (نفترض \\(\\text{NON } P\\))، ثم نخرج بتناقض واضح من الشكل \\(Q\\ \\text{ET}\\ (\\text{NON } Q)\\).\nالتناقض يعني أن الفرضية الخاطئة ساقطة، إذن \\(P\\) صحيحة.\nمثال: إثبات أن \\(\\sqrt{3} \\notin \\mathbb{Q}\\)."
+      q: "Quel est le principe du raisonnement par l'absurde ?",
+      a: "On suppose que l'énoncé voulu est faux (on suppose \\(\\text{NON } P\\)), puis on aboutit à une contradiction claire de la forme \\(Q\\ \\text{ET}\\ (\\text{NON } Q)\\).\nLa contradiction signifie que l'hypothèse fausse tombe, donc \\(P\\) est vraie.\nExemple : démontrer que \\(\\sqrt{3} \\notin \\mathbb{Q}\\)."
     },
     {
       sec: "demonstrations", tag: "Preuves — Analyse-Synthèse",
-      q: "ما خطوتا التحليل والتركيب (analyse-synthèse)؟",
-      a: "التحليل: نضيّق البحث — «الحل إن وُجد لا بد أن يكون على هذه الصورة».\nالتركيب: نتحقق أن كل مرشح خرج من التحليل هو حل فعلاً.\nنسيان التركيب هو الخطأ القاتل في هذه الطريقة."
+      q: "Quelles sont les deux étapes de l'analyse-synthèse ?",
+      a: "L'analyse : on restreint la recherche — « la solution, si elle existe, doit nécessairement être de cette forme ».\nLa synthèse : on vérifie que chaque candidat issu de l'analyse est réellement une solution.\nOublier la synthèse est l'erreur fatale de cette méthode."
     },
     {
       sec: "demonstrations", tag: "Preuves — Récurrence",
-      q: "ما خطوتا البرهان بالتراجع (récurrence)؟",
-      a: "1) التمهيد (initialisation): نتحقق أن \\(P(n_0)\\) صحيحة.\n2) التوارث (hérédité): لكل \\(n \\ge n_0\\): إذا كانت \\(P(n)\\) صحيحة فإن \\(P(n+1)\\) صحيحة.\nلا تتخطَّ التمهيد أبداً ولو بدا واضحاً."
+      q: "Quelles sont les deux étapes d'une démonstration par récurrence ?",
+      a: "1) L'initialisation : on vérifie que \\(P(n_0)\\) est vraie.\n2) L'hérédité : pour tout \\(n \\ge n_0\\) : si \\(P(n)\\) est vraie alors \\(P(n+1)\\) est vraie.\nNe sautez jamais l'initialisation, même si elle paraît évidente."
     },
     {
-      sec: "demonstrations", tag: "Preuves — اختيار الطريقة",
-      q: "قاعدة سريعة لاختيار طريقة الإثبات؟",
-      a: "نفي بسيط ← متضادة.\nإثبات استحالة ← خلف (absurde).\nتحديد كل الحلول ← تحليل وتركيب.\nخاصية عن كل الأعداد الطبيعية ← تراجع."
+      sec: "demonstrations", tag: "Preuves — Choix de la méthode",
+      q: "Règle rapide pour choisir la méthode de démonstration ?",
+      a: "Négation simple → contraposée.\nDémontrer une impossibilité → l'absurde.\nDéterminer toutes les solutions → analyse-synthèse.\nPropriété valable pour tout entier naturel → récurrence."
     },
 
     /* ---------- Applications (التطبيقات) ---------- */
     {
       sec: "applications", tag: "Applications — Définition",
-      q: "ما هو التطبيق (application) من E إلى F؟",
-      a: "قاعدة تعطي كل \\(x \\in E\\) عنصراً واحداً فقط من \\(F\\):\n\\(\\forall x \\in E,\\ \\exists!\\, y \\in F,\\ y = u(x)\\).\nلا عنصر بلا صورة، ولا عنصر بصورتين."
+      q: "Qu'est-ce qu'une application de E vers F ?",
+      a: "Une règle qui associe à chaque \\(x \\in E\\) un unique élément de \\(F\\) :\n\\(\\forall x \\in E,\\ \\exists!\\, y \\in F,\\ y = u(x)\\).\nAucun élément sans image, et aucun élément avec deux images."
     },
     {
       sec: "applications", tag: "Applications — Injectivité",
-      q: "متى يكون التطبيق حقناً (injectif)؟",
-      a: "عندما: \\(u(x_1) = u(x_2) \\Rightarrow x_1 = x_2\\).\nأي كل عنصر من \\(F\\) له أكثر من أصل مستحيلة (au plus un antécédent).\nللهدم يكفي عنصران مختلفان بنفس الصورة."
+      q: "Quand une application est-elle injective ?",
+      a: "Lorsque : \\(u(x_1) = u(x_2) \\Rightarrow x_1 = x_2\\).\nAutrement dit, chaque élément de \\(F\\) a au plus un antécédent.\nPour réfuter, il suffit de deux éléments distincts ayant la même image."
     },
     {
       sec: "applications", tag: "Applications — Surjectivité",
-      q: "متى يكون التطبيق سرجياً (surjectif)؟",
-      a: "عندما: \\(\\forall y \\in F,\\ \\exists x \\in E,\\ y = u(x)\\).\nأي كل عنصر من \\(F\\) له أصل على الأقل (au moins un antécédent).\nللهدم يكفي عنصر في \\(F\\) بلا أصل — مثال \\(x^2\\) والعدد \\(-1\\)."
+      q: "Quand une application est-elle surjective ?",
+      a: "Lorsque : \\(\\forall y \\in F,\\ \\exists x \\in E,\\ y = u(x)\\).\nAutrement dit, chaque élément de \\(F\\) a au moins un antécédent.\nPour réfuter, il suffit d'un élément de \\(F\\) sans antécédent — exemple \\(x^2\\) et le nombre \\(-1\\)."
     },
     {
       sec: "applications", tag: "Applications — Bijectivité",
-      q: "متى يكون التطبيق تقابلاً (bijectif)؟",
-      a: "إذا كان حقناً وسرجياً معاً: كل عنصر من \\(F\\) له أصل واحد بالضبط.\nوجود المعاكس \\(u^{-1}\\) مشروط بالتقابل — لا يُكتب \\(u^{-1}\\) قبل إثباته."
+      q: "Quand une application est-elle bijective ?",
+      a: "Si elle est à la fois injective et surjective : chaque élément de \\(F\\) a exactement un antécédent.\nL'existence de l'inverse \\(u^{-1}\\) est conditionnée par la bijectivité — on n'écrit pas \\(u^{-1}\\) avant de l'avoir démontrée."
     },
     {
       sec: "applications", tag: "Applications — Composée",
-      q: "كيف نقرأ \\(v \\circ u\\) وما معاكسه؟",
-      a: "نقرأه من اليمين إلى اليسار: نطبّق \\(u\\) أولاً ثم \\(v\\).\nوعندما يكون الاثنان تقابلين: \\((v \\circ u)^{-1} = u^{-1} \\circ v^{-1}\\)\nقاعدة المشدّين: الترتيب ينعكس — كتابته بنفس الترتيب خطأ شهير."
+      q: "Comment lire \\(v \\circ u\\) et quel est son inverse ?",
+      a: "On le lit de droite à gauche : on applique \\(u\\) d'abord, puis \\(v\\).\nEt lorsque les deux sont bijectives : \\((v \\circ u)^{-1} = u^{-1} \\circ v^{-1}\\)\nRègle « chaussettes-chaussures » : l'ordre s'inverse — l'écrire dans le même ordre est une erreur célèbre."
     },
     {
       sec: "applications", tag: "Applications — Image réciproque",
-      q: "ما هي \\(u^{-1}(B)\\) عندما \\(B \\subset F\\)؟ وهل تحتاج التقابل؟",
-      a: "هي مجموعة الأصول: \\(u^{-1}(B) = \\{x \\in E \\mid u(x) \\in B\\}\\).\nمعرَّفة لكل تطبيق حتى لو لم يكن تقابلاً — لا تخلط بينها وبين التطبيق المعاكس \\(u^{-1}\\).\nوهي تحافظ على العمليات: اتحاد، تقاطع، ومتممة."
+      q: "Qu'est-ce que \\(u^{-1}(B)\\) lorsque \\(B \\subset F\\) ? Nécessite-t-elle la bijectivité ?",
+      a: "C'est l'ensemble des antécédents : \\(u^{-1}(B) = \\{x \\in E \\mid u(x) \\in B\\}\\).\nElle est définie pour toute application, même non bijective — ne la confondez pas avec l'application réciproque \\(u^{-1}\\).\nEt elle préserve les opérations : union, intersection et complémentaire."
     },
 
     /* ---------- Relations (العلاقات) ---------- */
     {
       sec: "relations", tag: "Relations — Équivalence",
-      q: "ما الخصائص الثلاث لعلاقة التكافؤ؟",
-      a: "1) انعكاسية (réflexive): \\(x\\,R\\,x\\)\n2) تناظرية (symétrique): \\(x\\,R\\,y \\Rightarrow y\\,R\\,x\\)\n3) انتقالية (transitive): \\((x\\,R\\,y\\ \\text{et}\\ y\\,R\\,z) \\Rightarrow x\\,R\\,z\\)"
+      q: "Quelles sont les trois propriétés d'une relation d'équivalence ?",
+      a: "1) Réflexivité : \\(x\\,R\\,x\\)\n2) Symétrie : \\(x\\,R\\,y \\Rightarrow y\\,R\\,x\\)\n3) Transitivité : \\((x\\,R\\,y\\ \\text{et}\\ y\\,R\\,z) \\Rightarrow x\\,R\\,z\\)"
     },
     {
       sec: "relations", tag: "Relations — Ordre",
-      q: "ما الفرق بين علاقة الترتيب وعلاقة التكافؤ؟",
-      a: "الفرق كلمة واحدة: التناظرية استُبدلت باللامتناظرة (antisymétrique):\n\\((x\\,R\\,y\\ \\text{et}\\ y\\,R\\,x) \\Rightarrow x = y\\).\nترتيب كلي إذا كان كل عنصرين قابلين للمقارنة، وإلا فهو جزئي (مثل الاحتواء على \\(\\mathcal{P}(E)\\))."
+      q: "Quelle est la différence entre une relation d'ordre et une relation d'équivalence ?",
+      a: "La différence tient en un mot : la symétrie est remplacée par l'antisymétrie :\n\\((x\\,R\\,y\\ \\text{et}\\ y\\,R\\,x) \\Rightarrow x = y\\).\nL'ordre est total si deux éléments quelconques sont comparables, sinon il est partiel (comme l'inclusion sur \\(\\mathcal{P}(E)\\))."
     },
     {
       sec: "relations", tag: "Relations — Congruence",
-      q: "ما التطابق بالنسبة إلى n (congruence modulo n)؟",
-      a: "\\(x \\equiv y\\ [n] \\Leftrightarrow n\\) يقسم \\(x - y\\) أي \\(\\exists k \\in \\mathbb{Z},\\ x - y = kn\\).\nهي علاقة تكافؤ على \\(\\mathbb{Z}\\) — وأصنافها بالعدد \\(n\\).\nحيل الإثبات: المتابكية بـ \\(k=0\\)، التناظرية بـ \\(-k\\)، الانتقالية بالجمع."
+      q: "Qu'est-ce que la congruence modulo n ?",
+      a: "\\(x \\equiv y\\ [n] \\Leftrightarrow n\\) divise \\(x - y\\), c'est-à-dire \\(\\exists k \\in \\mathbb{Z},\\ x - y = kn\\).\nC'est une relation d'équivalence sur \\(\\mathbb{Z}\\) — avec exactement \\(n\\) classes.\nAstuces de démonstration : la réflexivité avec \\(k=0\\), la symétrie avec \\(-k\\), la transitivité par addition."
     },
     {
       sec: "relations", tag: "Relations — Classes",
-      q: "ما هو صنف العنصر \\(\\mathrm{cl}(x)\\)؟ ومتى يتساوى صنفان؟",
-      a: "\\(\\mathrm{cl}(x) = \\{y \\in E \\mid x\\,R\\,y\\}\\): كل من يشبه \\(x\\).\nثلاث صيغ مكافئة: \\(x\\,R\\,y\\) ⇔ \\(y \\in \\mathrm{cl}(x)\\) ⇔ \\(\\mathrm{cl}(x) = \\mathrm{cl}(y)\\).\nولتساوي صنفين يكفي أن يشتركا في عنصر واحد."
+      q: "Qu'est-ce que la classe \\(\\mathrm{cl}(x)\\) d'un élément ? Et quand deux classes sont-elles égales ?",
+      a: "\\(\\mathrm{cl}(x) = \\{y \\in E \\mid x\\,R\\,y\\}\\) : tous ceux qui ressemblent à \\(x\\).\nTrois formulations équivalentes : \\(x\\,R\\,y\\) ⇔ \\(y \\in \\mathrm{cl}(x)\\) ⇔ \\(\\mathrm{cl}(x) = \\mathrm{cl}(y)\\).\nEt pour que deux classes soient égales, il suffit qu'elles partagent un seul élément."
     },
     {
       sec: "relations", tag: "Relations — Partition",
-      q: "ما علاقة أصناف التكافؤ بالتقسيم (partition)؟",
-      a: "نظرية مركزية: أصناف علاقة التكافؤ تشكل تقسيماً للمجموعة.\nوالتقسيم: أجزاء غير فارغة، متباينة اثنين اثنين، واتحادها كل المجموعة.\nكل عنصر في صندوق واحد بالضبط — لا فائض ولا تداخل."
+      q: "Quel est le lien entre les classes d'équivalence et la partition ?",
+      a: "Théorème central : les classes d'une relation d'équivalence forment une partition de l'ensemble.\nEt une partition : des parties non vides, deux à deux disjointes, et d'union tout l'ensemble.\nChaque élément est dans exactement une boîte — ni surplus ni chevauchement."
     },
 
   ],
