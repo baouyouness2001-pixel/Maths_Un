@@ -403,3 +403,13 @@
   .ad-title-ico .ad-ico{ width:52px; height:36px; }
   .ad-video iframe{ min-height:260px; }
 }
+
+/* ---------- 13) صورة إعلان Unessstudy الجديدة ---------- */
+.ad-card .ad-sheet{padding:0;overflow:hidden;background:none;border:0;box-shadow:none;}
+.ad-card .ad-sheet::before{display:none;}
+.ad-banner-wrap{position:relative;width:100%;overflow:hidden;border-radius:var(--radius);line-height:0;background:var(--navy);box-shadow:var(--shadow);}
+.ad-banner-image{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;}
+.ad-wa-hotspot{position:absolute;left:75.2%;top:87.4%;width:24.3%;height:12.1%;display:block;border-radius:999px;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;}
+.ad-wa-hotspot:focus-visible{outline:3px solid #25d366;outline-offset:2px;}
+.ad-card .ad-video{margin-top:18px;}
+@media (max-width:768px){.ad-card .ad-sheet{padding:0;}.ad-banner-wrap{border-radius:12px;}.ad-wa-hotspot{left:75.2%;top:87.4%;width:24.3%;height:12.1%;}}

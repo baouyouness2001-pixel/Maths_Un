@@ -45,10 +45,9 @@
 
   function adMsg(){
     var lines = [
-      "مرحباً يونس، أنا " + adName() + "، " + CONFIG.AD_MSG_INTRO,
-      CONFIG.AD_MSG_FIELDS
+      "مرحباً يونس، أنا " + adName() + "، أريد الاستفسار عن خدمات Unessstudy.",
+      "الخدمة المطلوبة: ...\nتفاصيل الطلب: ..."
     ];
-    if (offerActive) lines.push(CONFIG.AD_MSG_DISCOUNT);
     return lines.join("\n");
   }
 
@@ -233,39 +232,19 @@
 
   function bigCardHTML(){
     return `
-    <section class="ad-card" id="ad-card" aria-label="خدمة تحويل الملفات إلى ملخصات">
+    <section class="ad-card" id="ad-card" aria-label="خدمات Unessstudy الدراسية">
       <div class="ad-sheet">
-        <span class="ad-fold" aria-hidden="true"></span>
-        <span class="ad-fold-flap" aria-hidden="true"></span>
-        <span class="ad-tape" aria-hidden="true"></span>
-        <span class="ad-sticky hand" aria-hidden="true">${CONFIG.AD_NEW_BADGE}</span>
-
-        <div class="ad-body">
-          <div class="ad-text">
-            <h3 class="ad-title ad-anim"><span class="ad-title-ico">${IC_DOC2SITE}</span>${CONFIG.AD_TITLE}</h3>
-            <p class="ad-sub ad-anim">${CONFIG.AD_SUBTITLE}</p>
-            <ul class="ad-points ad-anim">${packagesHTML()}</ul>
-            <div class="ad-offer ad-anim">${offerHTML()}</div>
-            <div class="ad-cta ad-anim">
-              <div class="ad-cta-row">
-                <a class="btn btn-wa btn-big" data-ad-wa href="${adLink()}" target="_blank" rel="noopener">
-                  ${IC_WA}<span>${CONFIG.AD_BTN_TEXT}</span>
-                </a>
-                <a class="btn btn-ghost btn-big" href="${CONFIG.AD_SECOND_BTN_HREF}" target="_blank" rel="noopener">
-                  ${CONFIG.AD_SECOND_BTN_TEXT}
-                </a>
-              </div>
-              <p class="ad-note">${CONFIG.AD_NOTE_RIGHTS}</p>
-            </div>
-          </div>
-          <div class="ad-preview ad-anim">${previewSVG()}</div>
+        <div class="ad-banner-wrap">
+          <img class="ad-banner-image" src="assets/uness-services-banner.png"
+               alt="إعلان خدمات Unessstudy: ملخصات PDF وعروض PowerPoint وتمارين مصححة واختبارات QCM"
+               loading="lazy" decoding="async">
+          <a class="ad-wa-hotspot" data-ad-wa href="${adLink()}" target="_blank" rel="noopener"
+             aria-label="تواصل مع Unessstudy عبر WhatsApp"></a>
         </div>
-
         ${videoHTML()}
       </div>
     </section>`;
   }
-
   function miniBarHTML(){
     return `
     <div class="ad-mini" data-ad-mini>
@@ -341,7 +320,7 @@
     if (home && soon && !document.getElementById("ad-card")){
       soon.insertAdjacentHTML("afterend", bigCardHTML());
       initReveal(document.getElementById("ad-card"));
-      var v = document.querySelector("[data-ad-video]");
+      var v = document.querySelector("#ad-card [data-ad-video]");
       if (v) bindVideo(v);
     }
 
@@ -350,7 +329,7 @@
     if (note && !document.getElementById("ad-card-contact")){
       note.insertAdjacentHTML("beforebegin", bigCardHTML().replace('id="ad-card"', 'id="ad-card-contact"'));
       initReveal(document.getElementById("ad-card-contact"));
-      var vc = document.querySelector("[data-ad-video]");
+      var vc = document.querySelector("#ad-card-contact [data-ad-video]");
       if (vc) bindVideo(vc);
     }
 
