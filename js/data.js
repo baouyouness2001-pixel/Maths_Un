@@ -64,8 +64,8 @@ const CHAPTERS = [
     pdf: "assets/pdf/Resume_Chap2_Youness_Baou.pdf",
     pdfReady: true,
     resume: "",
-    /* الشابتر 2: لا تمارين TD ولا فشيت — تُخفى الأداتان كلياً */
-    tools: { td: "hidden", flashcards: true, qcm: true, fiche: "hidden" },
+    /* الشابتر 2: لا تمارين TD؛ الفشيت وQCM والبطاقات متاحة */
+    tools: { td: "hidden", flashcards: true, qcm: true, fiche: true },
     sections: [
       { id: "polynomes",    fr: "Polynômes à une indéterminée",       ar: "المتعددات الحدودية" },
       { id: "factorisation",fr: "Factorisation irréductible sur R/C", ar: "التحليل إلى عوامل لا تقبل التحليل" },
