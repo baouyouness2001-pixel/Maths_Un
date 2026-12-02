@@ -16,7 +16,10 @@
 
   /* ---------- ملء المعلومات الثابتة ---------- */
   function fillStatic(){
-    $("#gate-year").textContent = CONFIG.academicYear;
+    /* gate-year was removed from the welcome screen; keep this optional
+       so a missing decorative element cannot stop the whole app boot. */
+    const gateYear = $("#gate-year");
+    if(gateYear) gateYear.textContent = CONFIG.academicYear;
     $("#hero-year").textContent = CONFIG.academicYear;
   }
 
