@@ -403,3 +403,46 @@
   .ad-title-ico .ad-ico{ width:52px; height:36px; }
   .ad-video iframe{ min-height:260px; }
 }
+
+
+/* ---------- الإعلان المصوّر الجديد Unessstudy ---------- */
+.ad-banner{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  border-radius:var(--radius);
+  background:var(--navy);
+  box-shadow:var(--shadow);
+  isolation:isolate;
+}
+.ad-banner img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:900 / 503;
+  object-fit:contain;
+}
+.ad-banner-wa{
+  position:absolute;
+  z-index:2;
+  right:1%;
+  bottom:1.5%;
+  width:24%;
+  height:18%;
+  border-radius:999px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.ad-banner-wa:focus-visible{
+  outline:3px solid #25d366;
+  outline-offset:3px;
+}
+@media (max-width:480px){
+  .ad-banner{ border-radius:12px; }
+  .ad-banner-wa{
+    right:1%;
+    bottom:1.5%;
+    width:25%;
+    height:18%;
+  }
+}

@@ -233,36 +233,18 @@
 
   function bigCardHTML(){
     return `
-    <section class="ad-card" id="ad-card" aria-label="خدمة تحويل الملفات إلى ملخصات">
-      <div class="ad-sheet">
-        <span class="ad-fold" aria-hidden="true"></span>
-        <span class="ad-fold-flap" aria-hidden="true"></span>
-        <span class="ad-tape" aria-hidden="true"></span>
-        <span class="ad-sticky hand" aria-hidden="true">${CONFIG.AD_NEW_BADGE}</span>
-
-        <div class="ad-body">
-          <div class="ad-text">
-            <h3 class="ad-title ad-anim"><span class="ad-title-ico">${IC_DOC2SITE}</span>${CONFIG.AD_TITLE}</h3>
-            <p class="ad-sub ad-anim">${CONFIG.AD_SUBTITLE}</p>
-            <ul class="ad-points ad-anim">${packagesHTML()}</ul>
-            <div class="ad-offer ad-anim">${offerHTML()}</div>
-            <div class="ad-cta ad-anim">
-              <div class="ad-cta-row">
-                <a class="btn btn-wa btn-big" data-ad-wa href="${adLink()}" target="_blank" rel="noopener">
-                  ${IC_WA}<span>${CONFIG.AD_BTN_TEXT}</span>
-                </a>
-                <a class="btn btn-ghost btn-big" href="${CONFIG.AD_SECOND_BTN_HREF}" target="_blank" rel="noopener">
-                  ${CONFIG.AD_SECOND_BTN_TEXT}
-                </a>
-              </div>
-              <p class="ad-note">${CONFIG.AD_NOTE_RIGHTS}</p>
-            </div>
-          </div>
-          <div class="ad-preview ad-anim">${previewSVG()}</div>
-        </div>
-
-        ${videoHTML()}
+    <section class="ad-card" id="ad-card" aria-label="إعلان خدمات Unessstudy">
+      <div class="ad-banner">
+        <img
+          src="assets/uness-services-banner.webp"
+          alt="إعلان Unessstudy: تحويل PDF إلى ملخصات، عروض PowerPoint، تمارين مصححة واختبارات QCM. تواصل عبر واتساب على الرقم +212 600 622 694."
+          width="900" height="503"
+          loading="lazy" decoding="async">
+        <a class="ad-banner-wa" data-ad-wa href="${adLink()}"
+           target="_blank" rel="noopener"
+           aria-label="تواصل مع Unessstudy عبر واتساب"></a>
       </div>
+      ${videoHTML()}
     </section>`;
   }
 
