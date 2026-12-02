@@ -9,6 +9,8 @@
      - عداد وشريط تقدم، نتيجة نهائية بحلقة نسبة نجاح
      - حفظ أفضل نتيجة في localStorage (yb-qcm:chapX)
      - خلط ترتيب الأسئلة في كل جولة
+   ملاحظة (واجهة فرنسية): كل نصوص الواجهة بالفرنسية حسب الطلب،
+   بينما الشرح أسفل كل سؤال (why) يبقى بالعربية كما ورد في ملف الأسئلة.
    ========================================================================== */
 
 "use strict";
@@ -27,7 +29,7 @@
   let cur = 0;
   let score = 0;
 
-  const LETTERS = ["أ", "ب", "ج", "د"];
+  const LETTERS = ["A", "B", "C", "D"];
 
   /* ---------- 2) شاشة النتيجة النهائية ---------- */
   function resultHTML(){
@@ -37,14 +39,14 @@
     if(isBest) lsSet(bestKey, pct);
 
     let msg;
-    if(pct === 100)      msg = "علامة كاملة! تحكّم ممتاز في الشابتر";
-    else if(pct >= 70)   msg = "نتيجة جيدة جداً — راجع الأسئلة التي أخطأت فيها فقط";
-    else if(pct >= 40)   msg = "بداية جيدة — أعد قراءة الفقرات التي أشرنا إليها في الشرح";
-    else                 msg = "لا بأس! أعد قراءة الدرس ثم أعد الاختبار — التكرار يعلم";
+    if(pct === 100)      msg = "Note parfaite ! Excellente maîtrise du chapitre";
+    else if(pct >= 70)   msg = "Très bon résultat — revoyez uniquement les questions où vous vous êtes trompé";
+    else if(pct >= 40)   msg = "Bon début — relisez les sections indiquées dans l'explication";
+    else                 msg = "Pas grave ! Relisez le cours puis refaites le QCM — la répétition est la clé";
 
     return `
       <div class="qcm-card qcm-result">
-        ${(!isBest && best !== null) ? `<span class="qcm-best">أفضل نتيجة سابقة: ${best}%</span>` : (isBest ? `<span class="qcm-best">رقم قياسي جديد ✓</span>` : "")}
+        ${(!isBest && best !== null) ? `<span class="qcm-best">Meilleur score précédent : ${best}%</span>` : (isBest ? `<span class="qcm-best">Nouveau record ✓</span>` : "")}
         <div class="qcm-score-ring">
           <svg viewBox="0 0 130 130" aria-hidden="true">
             <circle class="ring-bg"  cx="65" cy="65" r="54"></circle>
@@ -54,11 +56,11 @@
           </svg>
           <span class="score-txt">${pct}%</span>
         </div>
-        <h2 class="hand">النتيجة: ${score} من ${questions.length}</h2>
+        <h2 class="hand">Score : ${score} / ${questions.length}</h2>
         <p>${msg}</p>
         <div class="qr-actions">
-          <button id="qr-retry" class="btn btn-primary btn-big">إعادة الاختبار</button>
-          <a class="btn btn-ghost btn-big" href="index.html">العودة للرئيسية</a>
+          <button id="qr-retry" class="btn btn-primary btn-big">Recommencer le QCM</button>
+          <a class="btn btn-ghost btn-big" href="index.html">Retour à l'accueil</a>
         </div>
       </div>`;
   }
@@ -70,7 +72,7 @@
     if(cur >= questions.length){
       stage.innerHTML = resultHTML();
       $("#t-fill").style.width = "100%";
-      $("#q-counter").textContent = "انتهى";
+      $("#q-counter").textContent = "Terminé";
       /* حركة حلقة النتيجة */
       requestAnimationFrame(() => {
         const rv = stage.querySelector(".ring-val");
@@ -94,7 +96,7 @@
         </div>
         <div class="qcm-explain" id="qcm-explain" hidden></div>
         <button id="qcm-next" class="btn btn-primary qcm-next" hidden>
-          ${cur === questions.length - 1 ? "عرض النتيجة" : "السؤال التالي"}
+          ${cur === questions.length - 1 ? "Voir le résultat" : "Question suivante"}
         </button>
       </div>`;
 
@@ -116,9 +118,9 @@
         });
         if(!ok) btn.classList.add("wrong");
 
-        /* الشرح */
+        /* الشرح (بالعربية كما ورد في ملف الأسئلة) */
         const ex = $("#qcm-explain");
-        ex.innerHTML = (ok ? "<b>أحسنت!</b> " : "<b>غير صحيح.</b> ") + (Q.why || "");
+        ex.innerHTML = (ok ? "<b>Bien joué !</b> " : "<b>Incorrect.</b> ") + (Q.why || "");
         ex.hidden = false;
         $("#qcm-next").hidden = false;
         $("#t-fill").style.width = ((cur + 1) / questions.length * 100) + "%";
@@ -144,26 +146,26 @@
     if(!chapter){
       $("#qcm-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">رابط غير صحيح</span>
-          <h2 class="hand">لا يوجد شابتر بهذا الاسم</h2>
-          <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+          <span class="ph-badge">Lien invalide</span>
+          <h2 class="hand">Aucun chapitre ne porte ce nom</h2>
+          <a class="btn btn-primary" href="index.html">Retour à l'accueil</a>
         </div>`;
       return;
     }
 
     document.title = "QCM — " + chapter.titleFr + " — " + CONFIG.siteName;
-    ybSetHeaderTitle("QCM — Chapitre " + chapter.num, "اختبار سريع");
+    ybSetHeaderTitle("QCM — Chapitre " + chapter.num, "");
     $("#t-title").textContent = "QCM — Chapitre " + chapter.num;
-    $("#t-title-ar").textContent = "اختبار سريع على الشابتر " + chapter.num;
+    $("#t-title-ar").textContent = "Test rapide du chapitre " + chapter.num;
 
     /* الشابتر المقفول */
     if((typeof LockSys !== "undefined") && LockSys.isLocked(chapId)){
       $("#qcm-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">مقفول برمز</span>
-          <h2 class="hand">الشابتر ${chapter.num} مقفول</h2>
-          <p>افتح الشابتر من الرئيسية أولاً بإدخال رمز الفتح.</p>
-          <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+          <span class="ph-badge">Verrouillé par code</span>
+          <h2 class="hand">Le chapitre ${chapter.num} est verrouillé</h2>
+          <p>Déverrouillez d'abord le chapitre depuis l'accueil en saisissant le code.</p>
+          <a class="btn btn-primary" href="index.html">Retour à l'accueil</a>
         </div>`;
       $("#q-restart").style.display = "none";
       return;
@@ -174,10 +176,10 @@
     if(!src){
       $("#qcm-stage").innerHTML = `
         <div class="card ph-card">
-          <span class="ph-badge">قريبًا</span>
-          <h2 class="hand">اختبار هذا الشابتر لم يُضف بعد</h2>
-          <p>يُضاف QCM مع اكتمال محتوى كل شابتر، بنفس ترتيب الفقرات.</p>
-          <a class="btn btn-primary" href="index.html">العودة للرئيسية</a>
+          <span class="ph-badge">Bientôt</span>
+          <h2 class="hand">Le QCM de ce chapitre n'est pas encore disponible</h2>
+          <p>Le QCM est ajouté au fur et à mesure de l'achèvement du contenu de chaque chapitre, dans l'ordre des sections.</p>
+          <a class="btn btn-primary" href="index.html">Retour à l'accueil</a>
         </div>`;
       $("#q-restart").style.display = "none";
       return;
@@ -188,16 +190,16 @@
     s.onload = () => {
       const data = window.QCM_CONTENT;
       if(!data || !data.questions || !data.questions.length){
-        $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">فارغ</span><h2>ملف الأسئلة فارغ</h2></div>`;
+        $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">Vide</span><h2>Le fichier de questions est vide</h2></div>`;
         return;
       }
       questions = data.questions.slice();
       const best = lsGet(bestKey, null);
       startQuiz();
-      if(best !== null) showToast("أفضل نتيجة سابقة لك: " + best + "% — هل تكسرها؟");
+      if(best !== null) showToast("Votre meilleur score : " + best + "% — saurez-vous le battre ?");
     };
     s.onerror = () => {
-      $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">خطأ</span><h2>تعذر تحميل ملف الأسئلة</h2></div>`;
+      $("#qcm-stage").innerHTML = `<div class="card ph-card"><span class="ph-badge">Erreur</span><h2>Impossible de charger le fichier de questions</h2></div>`;
     };
     document.head.appendChild(s);
 

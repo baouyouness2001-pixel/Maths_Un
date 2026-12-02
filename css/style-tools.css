@@ -153,11 +153,11 @@
   font-size:.7rem; font-weight:800; padding:3px 12px; border-radius:99px;
 }
 .fc-card.known .fc-front::after{
-  content:"عرفتها ✓";
+  content:"Je sais ✓";
   color:var(--ex); background:var(--ex-bg); border:1px solid var(--ex);
 }
 .fc-card.unknown .fc-front::after{
-  content:"راجعها لاحقاً";
+  content:"À revoir";
   color:var(--err); background:var(--err-bg); border:1px solid var(--err);
 }
 
