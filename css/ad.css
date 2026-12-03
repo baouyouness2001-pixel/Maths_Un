@@ -7,7 +7,8 @@
   border-radius:16px;background:var(--card,#fff);line-height:0
 }
 .ad-banner-image{
-  display:block;width:100%;height:100%;object-fit:contain;object-position:center
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  animation:none!important;transform:none!important;transition:none!important
 }
 .ad-banner-hotspot{
   position:absolute;z-index:2;display:block;border-radius:10px;

@@ -20,7 +20,7 @@
         <div class="ad-banner-frame">
           <img class="ad-banner-image" src="assets/uness-services-banner.png"
                alt="Unesstudy — خدمات دراسية: ملخصات PDF، اختبارات QCM، مواقع دراسية خاصة، وعروض تقديمية أكاديمية"
-               width="2048" height="1152" loading="lazy" decoding="async">
+               width="2048" height="1152" loading="eager" fetchpriority="high" decoding="async">
           <a class="ad-banner-hotspot ad-banner-whatsapp" href="https://wa.me/${whatsapp}"
              target="_blank" rel="noopener" aria-label="تواصل عبر واتساب على الرقم ${phone}"></a>
           <a class="ad-banner-hotspot ad-banner-email" href="mailto:${email}"

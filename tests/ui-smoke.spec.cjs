@@ -25,6 +25,10 @@ test.describe("Uness UI smoke checks", () => {
     const banner=page.locator(".ad-banner");
     await expect(banner).toBeVisible();
     await expect(banner.locator("img")).toHaveAttribute("src","assets/uness-services-banner.png");
+    await expect(banner.locator("img")).toHaveAttribute("loading","eager");
+    await expect(banner.locator("img")).toHaveAttribute("fetchpriority","high");
+    await expect(banner.locator("img")).toHaveCSS("animation-name","none");
+    await expect(banner.locator("img")).toHaveCSS("transform","none");
     await expect(banner.locator(".ad-banner-whatsapp")).toHaveAttribute("href","https://wa.me/212600622694");
     await expect(banner.locator(".ad-banner-email")).toHaveAttribute("href","mailto:baouyouness3@gmail.com");
     await expect(page.locator(".ad-card, .ad-mini")).toHaveCount(0);
