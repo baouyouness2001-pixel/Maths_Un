@@ -22,8 +22,11 @@ test.describe("Uness UI smoke checks", () => {
     await expect(page.locator('.chap-card[data-chap="chap3"] a[href*="chap3"]')).toHaveCount(0);
     await expect(page.locator('.chap-card[data-chap="chap4"] a[href*="chap4"]')).toHaveCount(0);
     await expect(page.locator(".ad-card")).toBeVisible();
-    await page.locator("[data-ad-video-ph]").click();
-    await expect(page.locator("[data-ad-video] iframe")).toHaveAttribute("src", /instagram\.com/);
+    const instagramLink = page.locator("[data-ad-video-link]");
+    await expect(instagramLink).toBeVisible();
+    await expect(instagramLink).toHaveAttribute("href", /instagram\.com\/reel\//);
+    await expect(instagramLink).toHaveAttribute("target", "_blank");
+    await expect(page.locator("[data-ad-video] iframe")).toHaveCount(0);
     await page.locator("#menu-btn").click();
     await expect(page.locator("#menu-panel")).toHaveClass(/show/);
     await page.locator("#menu-close").click();
