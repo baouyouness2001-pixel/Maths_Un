@@ -403,3 +403,15 @@
   .ad-title-ico .ad-ico{ width:52px; height:36px; }
   .ad-video iframe{ min-height:260px; }
 }
+
+
+/* Instagram: البطاقة ظاهرة تلقائياً والرابط يفتح المنشور مباشرة */
+a.ad-video-ph{
+  box-sizing:border-box;
+  color:var(--text);
+  text-decoration:none;
+}
+a.ad-video-ph:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
