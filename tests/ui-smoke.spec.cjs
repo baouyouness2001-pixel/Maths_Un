@@ -11,7 +11,8 @@ test.describe("Uness UI smoke checks", () => {
     await expect(page.locator("#home")).toBeVisible({ timeout: 10000 });
     await expect(page.locator("#welcome")).toBeHidden();
     await expect(page.locator(".soon")).toContainText("البحث داخل الموقع");
-    await expect(page.locator(".soon")).toContainText("Programmation en langage C");
+    await expect(page.locator(".soon")).toContainText("Algorithme et Programmation en langage C — قريباً");
+    await expect(page.locator(".soon")).toContainText("مساعد بالذكاء الاصطناعي — قريباً");
     await expect(page.locator(".soon")).not.toContainText("محتوى الشابتر 2");
     await expect(page.locator(".soon")).not.toContainText("QCM لكل فقرة");
     await expect(page.locator(".soon")).not.toContainText("Mode Examen");
