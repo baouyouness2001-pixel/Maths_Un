@@ -51,7 +51,7 @@ test.describe("Uness UI smoke checks", () => {
     await expect(page.locator("main .ad-banner")).toBeVisible();
     await expect(page.locator("main .ad-banner-whatsapp")).toHaveAttribute("href","https://wa.me/212600622694");
     await expect(page.locator("main .ad-banner-email")).toHaveAttribute("href","mailto:baouyouness3@gmail.com");
-    await expect(page.locator("main [data-ad-video-link]")).toHaveAttribute("href",/instagram\\.com\\/reel\\/DgFS92AC_5Y/);
+    await expect(page.locator("main [data-ad-video-link]")).toHaveAttribute("href","https://www.instagram.com/reel/DgFS92AC_5Y/");
   });
 
   test("Chapter 2 QCM answers and advances", async ({ page }) => {
