@@ -189,14 +189,15 @@
     return `<span class="ad-soldout">${CONFIG.AD_SOLDOUT_TEXT}</span>`;
   }
 
-  /* بطاقة فيديو Instagram: مرسومة محلياً، ولا شيء خارجي قبل النقر */
+  /* بطاقة Instagram: تظهر مباشرة، والنقرة الواحدة تفتح المنشور الأصلي */
   function videoHTML(){
     if (!CONFIG.AD_VIDEO_URL) return "";
     return `
     <div class="ad-video" data-ad-video>
       <div class="ad-video-head">${IC_DOC2SITE}<span>${CONFIG.AD_VIDEO_HINT}</span></div>
-      <button type="button" class="ad-video-ph" data-ad-video-ph
-              aria-label="تشغيل الفيديو من Instagram">
+      <a class="ad-video-ph" data-ad-video-link
+         href="${CONFIG.AD_VIDEO_URL}" target="_blank" rel="noopener"
+         aria-label="شاهد الفيديو مباشرة على Instagram">
         <span class="ad-video-phone" aria-hidden="true">
           <span class="ad-video-notch"></span>
           <span class="ad-video-screen">
@@ -206,30 +207,11 @@
           </span>
         </span>
         <span class="ad-video-play">${IC_PLAY}</span>
-        <span class="ad-video-txt">اضغط لمشاهدة الفيديو — Instagram</span>
-      </button>
-      <a class="ad-video-fallback" href="${CONFIG.AD_VIDEO_URL}" target="_blank" rel="noopener">
-        ${CONFIG.AD_VIDEO_FALLBACK}
+        <span class="ad-video-txt">شاهد الفيديو مباشرة على Instagram — نقرة واحدة</span>
       </a>
     </div>`;
   }
 
-  function bindVideo(root){
-    var ph = root.querySelector("[data-ad-video-ph]");
-    if(!ph) return;
-    ph.addEventListener("click", function(){
-      var box = root;
-      var url = CONFIG.AD_VIDEO_URL.replace(/\/+$/, "") + "/embed";
-      var ifr = document.createElement("iframe");
-      ifr.setAttribute("src", url);
-      ifr.setAttribute("title", CONFIG.AD_VIDEO_HINT || "فيديو تعريفي");
-      ifr.setAttribute("allowfullscreen", "");
-      ifr.setAttribute("frameborder", "0");
-      ifr.setAttribute("scrolling", "no");
-      box.classList.add("loaded");
-      ph.replaceWith(ifr);
-    });
-  }
 
   function bigCardHTML(){
     return `
