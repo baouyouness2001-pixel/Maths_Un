@@ -30,7 +30,7 @@ test.describe("Uness UI smoke checks", () => {
 
     const instagramLink=page.locator("[data-ad-video-link]");
     await expect(instagramLink).toBeVisible();
-    await expect(instagramLink).toHaveAttribute("href",/instagram\\.com\\/reel\\/DgFS92AC_5Y/);
+    await expect(instagramLink).toHaveAttribute("href","https://www.instagram.com/reel/DgFS92AC_5Y/");
     await expect(instagramLink).toHaveAttribute("target","_blank");
     await expect(page.locator("[data-ad-video] iframe")).toHaveCount(0);
 
