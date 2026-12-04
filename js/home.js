@@ -168,7 +168,6 @@
     /* صف الأدوات: TD / Flashcards / QCM / Fiche (الخطوة 4) */
     const toolsRow = `
       <div class="tool-row">
-        ${toolBtnHTML(c, "td",         "TD",           "تمارين مصححة", `section.html?chap=${c.id}&sec=exercices`, T_ICONS.td, locked)}
         ${toolBtnHTML(c, "flashcards", "Flashcards",   "بطاقات مراجعة", `flashcards.html?chap=${c.id}`,            T_ICONS.fc, locked)}
         ${toolBtnHTML(c, "qcm",        "QCM",          "اختبار سريع",   `qcm.html?chap=${c.id}`,                   T_ICONS.qcm, locked)}
         ${toolBtnHTML(c, "fiche",      "Fiche",        "ملخص مراجعة",   `fiche.html?chap=${c.id}`,                 T_ICONS.fich, locked)}
