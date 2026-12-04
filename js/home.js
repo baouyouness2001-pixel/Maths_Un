@@ -154,7 +154,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             <span>${s.fr}</span>
           </span>`).join("")
-      : c.sections.map(s => {
+      : c.sections.filter(s => !(c.id === "chap1" && s.id === "exercices")).map(s => {
           const hasContent = !!SECTION_FILES[c.id + "/" + s.id];
           return hasContent
             ? `<a class="chip" href="section.html?chap=${c.id}&sec=${s.id}">
@@ -168,6 +168,7 @@
     /* صف الأدوات: TD / Flashcards / QCM / Fiche (الخطوة 4) */
     const toolsRow = `
       <div class="tool-row">
+        ${toolBtnHTML(c, "td",         "TD",           "تمارين مصححة",   `section.html?chap=${c.id}&sec=exercices`, T_ICONS.td, locked)}
         ${toolBtnHTML(c, "flashcards", "Flashcards",   "بطاقات مراجعة", `flashcards.html?chap=${c.id}`,            T_ICONS.fc, locked)}
         ${toolBtnHTML(c, "qcm",        "QCM",          "اختبار سريع",   `qcm.html?chap=${c.id}`,                   T_ICONS.qcm, locked)}
         ${toolBtnHTML(c, "fiche",      "Fiche",        "ملخص مراجعة",   `fiche.html?chap=${c.id}`,                 T_ICONS.fich, locked)}
