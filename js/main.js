@@ -215,6 +215,8 @@ function buildFooter(){
           <a href="tel:${CONFIG.phoneIntl}" title="اتصال">${ICON_PHONE} اتصال</a>
           <a href="about.html" title="عن الموقع">عن الموقع</a>
           <a href="contact.html" title="صفحة التواصل">صفحة التواصل</a>
+          <a href="privacy.html" title="سياسة الخصوصية">سياسة الخصوصية</a>
+          <a href="terms.html" title="شروط الاستخدام">شروط الاستخدام</a>
         </div>
       </div>
       <div class="f-credit">${CONFIG.footerCredit}</div>
